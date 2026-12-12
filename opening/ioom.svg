@@ -1,0 +1,1532 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-720 0 1440 810" width="100%" height="100%" role="group" aria-labelledby="name story" style="display:block">
+  <title id="name">Ioom PDF</title>
+  <desc id="story">小熊转身追逐飘落的纸，在画面偏左处接住第三张纸并停下。脚边出现圆形黑洞，小熊回头看它。漩涡突然消失，留下一个小黑盒。Ioom PDF 的七个字母逐个滚入，随后出现 GitHub 链接。下滑后，小熊在三层书架上找到一本书，翻开书收好三页纸，转身把小黑盒变成篮球。它运球两次，高高跃起，在空中转一整圈后投篮，球穿过篮网，篮框收起，小熊举手跃起庆祝，落地后从中央消失，在灵动岛里出现。</desc>
+  <defs>
+    <clipPath id="pageEdge" clipPathUnits="userSpaceOnUse">
+      <rect id="paperWindow" x="0" y="-300" width="600" height="420"/>
+    </clipPath>
+    <radialGradient id="shadow">
+      <stop stop-color="#252528" stop-opacity=".45"/>
+      <stop offset=".46" stop-color="#404046" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#777780" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coat" cx=".34" cy=".22" r=".81">
+      <stop stop-color="#242427"/><stop offset=".69" stop-color="#111113"/><stop offset=".92" stop-color="#080809"/><stop offset="1" stop-color="#111113"/>
+    </radialGradient>
+    <radialGradient id="paw" cx=".38" cy=".2" r=".85">
+      <stop stop-color="#1a1a1c"/><stop offset="1" stop-color="#050506"/>
+    </radialGradient>
+    <linearGradient id="snout" x2=".33" y2="1">
+      <stop stop-color="#fff"/><stop offset=".68" stop-color="#fdfdfd"/><stop offset="1" stop-color="#efeff1"/>
+    </linearGradient>
+    <linearGradient id="lid" x2="1" y2=".4">
+      <stop stop-color="#38383b"/><stop offset="1" stop-color="#28282a"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".2" y2="1">
+      <stop stop-color="#1c1c1d"/><stop offset="1" stop-color="#111112"/>
+    </linearGradient>
+    <radialGradient id="tailFur" cx=".37" cy=".28" r=".72">
+      <stop stop-color="#343438"/><stop offset="1" stop-color="#101012"/>
+    </radialGradient>
+    <radialGradient id="well">
+      <stop offset=".4"/><stop offset=".88" stop-color="#101012"/><stop offset="1"/>
+    </radialGradient>
+    <!-- Expand just the composite silhouette, never the individual joints. -->
+    <filter id="rim" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="32" result="edge"/>
+      <feColorMatrix in="edge" type="matrix" values="0 0 0 0 1
+                                                    0 0 0 0 1
+                                                    0 0 0 0 1
+                                                    0 0 0 10 -0.7" result="white"/>
+      <feMerge><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect id="backdrop" x="-5000" y="-5000" width="10000" height="10000" fill="#fff"/>
+  <rect id="island" display="none" fill="#000" aria-hidden="true"/>
+  <g id="stage">
+    <g id="floor" fill="url(#shadow)">
+      <ellipse id="ambient" rx="1" ry="1"/>
+      <ellipse id="contact" rx="1" ry="1"/>
+      <ellipse id="leftContact" rx="1" ry="1"/>
+      <ellipse id="rightContact" rx="1" ry="1"/>
+      <ellipse id="boxContact" rx="1" ry="1"/>
+    </g>
+    <!-- All props share a ground plane. The ball and net have front and back layers. -->
+    <g id="courtBack" display="none" pointer-events="none" stroke="#111" fill="white" stroke-linejoin="round" stroke-linecap="round">
+      <g id="shelf" stroke-width="4.3">
+        <ellipse cx="84" cy="-8" rx="101" ry="11" transform="rotate(-5 84 -8)" fill="url(#shadow)" stroke="none" opacity=".7"/>
+        <!-- The case recedes to the left. Its open face is turned toward the bear. -->
+        <path d="M2-217Q2-228 13-230L112-247Q119-248 126-245L159-234Q165-232 165-223L163-31Q163-23 155-22L55-5Q46-3 38-6L9-16Q2-18 2-26Z" fill="#e3e3e3"/>
+        <path d="M5-225Q7-229 14-230L113-247Q119-248 126-245L159-234Q166-231 157-229L53-211Q46-210 39-213L8-222Q4-223 5-225Z"/>
+        <path d="M11-207V-38Q11-33 17-31L32-26" stroke-width="2.5" stroke="#bababa" fill="none"/>
+        <g id="shelfFace">
+          <rect x="6" y="-23" width="14" height="23" rx="6" fill="#171717"/>
+          <rect x="135" y="-23" width="14" height="23" rx="6" fill="#171717"/>
+          <rect x="0" y="-214" width="156" height="205" rx="10"/>
+          <g id="cubbies" stroke-width="3.5" fill="#f6f6f6"/>
+          <g id="spines" stroke-width="2.85"/>
+          <g id="lips" stroke-width="3.6"/>
+        </g>
+      </g>
+      <g id="basket">
+        <path d="M59-48H153M60-3L150 23" stroke-width="17" fill="none"/>
+        <path d="M59-48H153M60-3L150 23" stroke-width="8" stroke="#eee" fill="none"/>
+        <g transform="matrix(1 -.24 0 1 49 2)">
+          <rect x="0" y="-98" width="31" height="124" rx="10" fill="#191919" stroke-width="4.8"/>
+          <rect x="6" y="-98" width="26" height="124" rx="9" stroke-width="4.6"/>
+          <rect x="14" y="-59" width="10" height="45" rx="4" stroke-width="3"/>
+        </g>
+        <path d="M38 0L55-2" stroke-width="12"/>
+        <path d="M-43 0C-43-14 43-14 43 0" stroke-width="7.5"/>
+        <path id="meshRear" stroke-width="1.9" stroke="#888" fill="none"/>
+      </g>
+      <ellipse id="ballShade" fill="url(#shadow)" stroke="none" rx="38" ry="6"/>
+      <g id="behindPlayer"/>
+    </g>
+    <!-- Model units follow the 1254 × 1254 Ioom mark. The soles meet y=1148. -->
+    <g id="bear" transform="translate(-150 296) scale(.25)">
+      <path id="sleeves" fill="#000" display="none"/>
+      <g id="legs" fill="url(#paw)">
+        <path id="leg0" d="M490 1010L490 1102" stroke="#000" stroke-width="92" stroke-linecap="round"/>
+        <path id="leg1" d="M715 1010L715 1102" stroke="#000" stroke-width="92" stroke-linecap="round"/>
+        <path id="foot0" d="M-46 -22 Q-51 17 -36 33 Q-26 49 1 46 C36 46 47 38 47 -16 Q0 -64 -46 -22Z"/>
+        <path id="foot1" d="M-47 -19 C-48 37 -33 45 -2 45 Q27 48 39 33 Q50 20 47 -22 Q0 -65 -47 -19Z"/>
+      </g>
+      <g id="upper">
+        <g id="far"/>
+        <path id="chest" fill="url(#coat)" d="M395 808 Q390 900 381 997 C380 1082 422 1119 501 1114 Q606 1105 714 1116 C795 1116 826 1056 823 981 L809 795 Q611 652 395 808Z"/>
+        <ellipse id="tail" fill="url(#tailFur)" rx="65" ry="59" display="none"/>
+        <g id="elbows" fill="none" stroke="#101011" stroke-width="119" stroke-linecap="round">
+          <path id="arm0" d="M461 830 Q366 936 347 1015"/>
+          <path id="arm1" d="M745 830 Q844 934 864 1015"/>
+        </g>
+        <!-- Paths follow the outline and negative spaces of docs/images/ioom-pdf-logo.png. -->
+        <g id="head">
+          <path id="ear0" fill="url(#coat)" d="M493 219Q450 163 435 153 420 144 413 141 405 138 386 137 366 136 354 138 341 140 326 147 310 154 297 163 283 172 269 188 256 205 245 222 235 239 229 256 223 273 222 289 222 304 223 313 224 321 226 328 229 334 245 352 261 370 274 382 286 393 287 396 L287 399 C354 456 465 422 495 349 Q530 272 493 219Z"/>
+          <path id="ear1" fill="url(#coat)" d="M952 408Q1009 355 1016 344 1022 333 1025 325 1027 317 1027 304 1027 291 1024 280 1021 268 1019 252 1017 235 1013 228 1008 220 992 199 976 179 957 164 938 150 921 141 904 132 900 131 896 130 889 131 881 131 871 134 860 137 843 145 825 154 810 167 795 180 781 198 767 216 762 216 L758 215 C714 281 753 379 821 411 Q894 445 952 408Z"/>
+          <path id="skull" fill="url(#coat)" d="M758 215Q662 191 648 189 634 187 618 187 602 187 575 193 548 199 533 204 517 209 508 214 498 218 496 218 L493 219 Q363 267 287 399 L287 399Q258 446 251 462 244 478 239 509 235 540 234 574 232 607 234 619 236 631 239 644 243 657 251 678 259 698 283 734 307 769 312 775 317 780 328 789 339 797 366 813 393 829 394 831 L395 833 Q616 937 826 834 L826 834Q827 826 848 813 868 799 889 781 910 762 941 721 972 680 975 676 977 671 981 659 985 647 987 638 989 629 992 608 994 587 994 568 993 549 991 532 989 514 988 506 986 498 969 453 L952 408 Q883 251 758 215Z"/>
+          <g id="features">
+            <g fill="#fff">
+              <path id="eye0" fill="#fff" d="M503 359.7Q500 359.9 495.1 362.5 490.2 365 485.9 370.5 481.7 376 479.7 382 477.8 388 477.4 394.5 476.9 401 478.4 408 479.9 415 482.8 420.5 485.8 426 488.4 428.5 491 431 493.5 432.6 496 434.1 498.5 434.8 501 435.4 504 435.5 507 435.5 509.5 434.8 512 434.2 514.5 432.7 517 431.3 521.1 426.7 525.3 422 527.8 416 530.2 410 530.8 400.5 531.4 391 529.7 384.5 528 378 526 374.5 524.1 371 522.1 368.5 520 366 515.5 363.3 511 360.6 508.5 360 506 359.5 503 359.7 Z"/>
+              <path id="eye1" fill="#fff" d="M702 360.7Q699 360.8 696.5 361.7 694 362.6 691.5 364.2 689 365.9 685.4 370.4 681.7 375 679.6 381 677.5 387 677 394.5 676.5 402 678.2 409.5 679.9 417 682.9 422 685.9 427 688 429 690.1 431 693.1 432.7 696 434.5 700.5 435 705 435.6 709.5 434 714 432.5 716.7 430.2 719.4 428 721.3 425.5 723.2 423 725.8 416.5 728.4 410 729 402 729.6 394 727.8 386.5 726 379.1 722.5 373.5 719.1 368 714.5 364.9 710 361.8 707.5 361.2 705 360.6 702 360.7 Z"/>
+            </g>
+            <path id="happyEyes" display="none" d="M465 407Q499 342 535 405M663 405Q698 342 734 407"
+              stroke="#fff" stroke-linecap="round" stroke-width="31" fill="none"/>
+            <g id="muzzle">
+              <path id="cheeks" fill="url(#snout)" d="M600 428Q591 428 578 431 565 435 553 440 541 446 530 453 518 461 510 470 502 479 492 494 483 509 475 526 468 542 465 554 463 565 463 582 463 599 465 608 468 617 475 632 483 647 497 661 511 675 518 680 525 685 537 691 549 696 558 699 567 701 583 703 599 705 617 705 635 704 642 703 649 701 665 695 680 689 688 685 695 681 704 674 712 667 721 655 729 643 734 632 739 620 742 605 744 590 743 580 742 569 741 563 739 557 732 542 725 527 716 512 707 497 699 486 690 476 680 467 669 458 651 447 633 436 621 432 609 428 600 428 Z"/>
+              <path id="nose" fill="#000" d="M596.5 462.8Q588 462.9 581 463.8 574 464.7 569 466.2 564 467.6 559.5 470.2 555 472.8 552.3 475.9 549.7 479 548.6 483 547.6 487 548.2 491.5 548.7 496 550.7 500 552.7 504 556.3 507.6 560 511.2 563.5 513.3 567 515.3 572 516.9 577 518.4 585.5 519.4 594 520.3 603 520.3 612 520.4 620 518.4 628 516.5 631.5 514.4 635 512.4 638 509.5 641 506.6 643.6 501.3 646.2 496 646.5 492 646.7 488 645.4 483.5 644.1 479 641.5 475.9 639 472.8 634.9 470.4 630.9 468 625.9 466.3 621 464.7 613 463.7 605 462.7 596.5 462.8 Z"/>
+            </g>
+          </g>
+        </g>
+        <g id="held" stroke="#0a0a0b" stroke-width="14" stroke-linejoin="round" fill="#fff">
+          <path id="sheet0"/><path id="sheet1"/><path id="sheet2"/>
+        </g>
+        <g id="paws" fill="url(#paw)">
+          <path id="hand0" d="M-92 -15 C-92 -51 -45 -61 9 -59 C63 -57 105 -31 102 0 C99 38 51 61 1 61 Q-94 61 -92 -15Z"/>
+          <path id="hand1" d="M90 -21 Q90 -61 9 -56 C-43 -55 -89 -31 -84 8 C-80 43 -47 64 0 64 Q88 60 90 -21Z"/>
+        </g>
+      </g>
+    </g>
+    <g id="vortex" display="none">
+      <!-- The rim stays circular. Only the light inside it spins. -->
+      <circle r="93" fill="url(#well)"/>
+      <g id="whirl" fill="none" stroke-linecap="round">
+        <path d="M-79 3 A79 79 0 0 1 51 -60 C97 -15 22 45 -9 19" stroke="#868689" stroke-width="5"/>
+        <path d="M73 23 C46 102 -65 77 -62 11 C-60 -37 3 -51 25 -15" stroke="#4c4c50" stroke-width="8"/>
+        <path d="M49 66 Q13 90 -27 76" stroke="#949497" stroke-width="3"/>
+      </g>
+      <circle r="41"/>
+    </g>
+    <g id="box" display="none">
+      <path d="M-60 -28L-7 -60L60 -46L58 25L12 61L-59 45Z" fill="#080809" stroke="#0a0a0b" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-59 -27L-7 -59L60 -46L13 -12Z" fill="url(#lid)"/>
+      <path d="M-60 -27L13 -12L12 60L-59 45Z" fill="url(#side)"/>
+    </g>
+    <g id="courtFront" display="none" pointer-events="none" fill="#fff" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+      <g id="storyArms"/>
+      <g id="bookBase" stroke-width="2.8">
+        <path d="M-2-34Q25-38 53-34L55 34Q25 31-2 36Z" fill="#111"/>
+        <path d="M0-31Q19-37 51-32L52 30Q29 26 0 33Z"/>
+        <path d="M8-25Q24-29 45-26M9-20L36-22M9 23Q25 20 44 22" fill="none" stroke-width="1.3"/>
+        <path id="bookMark" d="M38 27L39 45L43 41L48 44L47 28Z" fill="#111" stroke-width="1.4"/>
+      </g>
+      <g id="inserts" clip-path="url(#pageEdge)"/>
+      <g id="bookTop" stroke-width="2.6">
+        <g id="cover">
+          <path d="M0-34Q24-38 53-34L54 34Q28 31 0 36Z" fill="#161616"/>
+          <g id="bookLabel" stroke="white">
+            <path d="M8-29L9 29M13-22Q28-24 46-22M14 23Q28 20 46 22" fill="none" stroke-width="1.6"/>
+            <path d="M21-6L29-7L32-14L35-7L43-6L37 0L39 8L32 4L25 8L26 0Z" stroke-width="1"/>
+          </g>
+          <g id="inside" stroke-width="2">
+            <path d="M1-30Q29-37 50-31L50 31Q26 27 1 34Z"/>
+            <path d="M7-21Q23-26 42-23M7-15Q25-19 43-17M8-9L32-12M8 0Q24-4 42-2M8 6L39 4M8 12L32 10" fill="none" stroke-width="1.6"/>
+          </g>
+        </g>
+        <path id="binding" d="M-5-34Q0-37 6-34L7 35Q-1 37-6 34Z" fill="#181818"/>
+        <path d="M-3-26H4M-3-22H4M-3 26H4" stroke="white" stroke-width="1.8"/>
+      </g>
+      <g id="ballFront">
+        <g id="orb">
+          <circle r="23" stroke-width="3.3"/>
+          <path d="M-23 0H23M0-23V23M-15-17C-5-10-5 10-15 17M15-17C5-10 5 10 15 17" fill="none" stroke-width="2.6"/>
+        </g>
+      </g>
+      <g id="storyHands"/>
+      <g id="swish" fill="none">
+        <path id="meshFront" stroke-width="2.7"/>
+        <path d="M-43 0C-43 14 43 14 43 0" stroke-width="8"/>
+        <path d="M-40 1C-25 13 25 13 40 1" stroke="#fff" stroke-width="2"/>
+        <path id="scoreLines" d="M-52-2L-65-9M-56 7L-73 7M-51 13L-61 21M21-21L26-33M9-22L10-38" stroke-width="3.4"/>
+      </g>
+      <path id="found" d="M-22-1L-34-9M-10-8L-17-22M3-9L6-23M13-2L23-10" stroke-width="3.5"/>
+      <path id="bounceLines" d="M-26-7L-34-14M-29-2H-42M26-6L34-12M30-2H44" stroke-width="2.6"/>
+      <g id="hooray" stroke-width="4" fill="none">
+        <path d="M-46-9L-58-25M-32-17L-36-36M-16-22L-14-34"/>
+        <path d="M78 5Q89 5 91-10Q93 5 104 5Q93 7 91 19Q89 7 78 5Z" stroke-width="3.2"/>
+        <path d="M-111 24Q-102 23-101 13Q-100 23-91 24Q-100 26-101 36Q-102 26-111 24Z" stroke-width="3"/>
+      </g>
+      <g id="pops" fill="#111" stroke="none"/>
+    </g>
+  </g>
+  <g id="menu" display="none">
+    <g id="brand" role="button" aria-label="Ioom PDF" tabindex="-1">
+      <rect width="110" height="38" y="-19" rx="8" fill="transparent"/>
+    </g>
+  </g>
+  <!-- Maple Mono NF CN Bold outlines, one per rolling letter. See fonts/OFL.txt. -->
+  <g id="signature" pointer-events="none" fill="#191919" fill-rule="evenodd" display="none">
+    <path id="letter0" d="M59.22 56.69H64.66Q66.58 56.69 67.61 57.68Q68.63 58.68 68.63 60.6Q68.63 62.52 67.61 63.51Q66.58 64.5 64.66 64.5H45.34Q43.42 64.5 42.39 63.51Q41.37 62.52 41.37 60.6Q41.37 58.68 42.39 57.68Q43.42 56.69 45.34 56.69H50.78V25.59H45.34Q43.42 25.59 42.39 24.56Q41.37 23.54 41.37 21.62Q41.37 19.76 42.39 18.77Q43.42 17.78 45.34 17.78H64.66Q66.58 17.78 67.61 18.77Q68.63 19.76 68.63 21.62Q68.63 23.54 67.61 24.56Q66.58 25.59 64.66 25.59H59.22Z"/>
+    <path id="letter1" d="M93.4 65.14Q89.5 65.14 86.65 63.7Q83.8 62.26 81.88 59.76Q79.96 57.27 79.03 53.94Q78.1 50.61 78.1 46.9Q78.1 43.12 79.03 39.83Q79.96 36.53 81.85 34.04Q83.74 31.54 86.62 30.1Q89.5 28.66 93.4 28.66Q97.3 28.66 100.18 30.1Q103.06 31.54 104.95 34Q106.84 36.47 107.77 39.8Q108.7 43.12 108.7 46.9Q108.7 50.61 107.77 53.94Q106.84 57.27 104.95 59.76Q103.06 62.26 100.18 63.7Q97.3 65.14 93.4 65.14ZM93.4 57.78Q95.13 57.78 96.44 56.95Q97.75 56.12 98.58 54.61Q99.42 53.11 99.83 51.12Q100.25 49.14 100.25 46.9Q100.25 44.6 99.86 42.61Q99.48 40.63 98.62 39.16Q97.75 37.68 96.47 36.85Q95.19 36.02 93.4 36.02Q91.61 36.02 90.33 36.85Q89.05 37.68 88.18 39.19Q87.32 40.69 86.94 42.68Q86.55 44.66 86.55 46.9Q86.55 49.14 86.97 51.12Q87.38 53.11 88.22 54.61Q89.05 56.12 90.36 56.95Q91.67 57.78 93.4 57.78Z"/>
+    <path id="letter2" d="M131.8 65.14Q127.9 65.14 125.05 63.7Q122.2 62.26 120.28 59.76Q118.36 57.27 117.43 53.94Q116.5 50.61 116.5 46.9Q116.5 43.12 117.43 39.83Q118.36 36.53 120.25 34.04Q122.14 31.54 125.02 30.1Q127.9 28.66 131.8 28.66Q135.7 28.66 138.58 30.1Q141.46 31.54 143.35 34Q145.24 36.47 146.17 39.8Q147.1 43.12 147.1 46.9Q147.1 50.61 146.17 53.94Q145.24 57.27 143.35 59.76Q141.46 62.26 138.58 63.7Q135.7 65.14 131.8 65.14ZM131.8 57.78Q133.53 57.78 134.84 56.95Q136.15 56.12 136.98 54.61Q137.82 53.11 138.23 51.12Q138.65 49.14 138.65 46.9Q138.65 44.6 138.26 42.61Q137.88 40.63 137.02 39.16Q136.15 37.68 134.87 36.85Q133.59 36.02 131.8 36.02Q130.01 36.02 128.73 36.85Q127.45 37.68 126.58 39.19Q125.72 40.69 125.34 42.68Q124.95 44.66 124.95 46.9Q124.95 49.14 125.37 51.12Q125.78 53.11 126.62 54.61Q127.45 56.12 128.76 56.95Q130.07 57.78 131.8 57.78Z"/>
+    <path id="letter3" d="M157.53 65.14Q155.67 65.14 154.62 64.08Q153.56 63.03 153.56 60.92V32.18Q153.56 30.39 154.68 29.52Q155.8 28.66 157.4 28.66Q159.19 28.66 160.25 29.59Q161.3 30.52 161.3 32.18V33.72Q161.88 31.35 163.29 30Q164.7 28.66 167.38 28.66Q170.2 28.66 171.64 30.2Q173.08 31.73 173.4 33.72Q173.85 31.67 175.38 30.16Q176.92 28.66 179.86 28.66Q181.59 28.66 182.9 29.24Q184.22 29.81 185.05 30.87Q185.88 31.92 186.3 33.43Q186.71 34.93 186.71 36.79V60.92Q186.71 63.03 185.69 64.08Q184.66 65.14 182.87 65.14Q181.08 65.14 179.99 64.05Q178.9 62.96 178.9 60.85V39.03Q178.9 37.75 178.33 36.76Q177.75 35.76 176.41 35.76Q175.13 35.76 174.58 36.72Q174.04 37.68 174.04 39.03V61.24Q174.04 63.22 172.95 64.18Q171.86 65.14 170.2 65.14Q168.54 65.14 167.45 64.18Q166.36 63.22 166.36 61.24V39.03Q166.36 37.75 165.82 36.76Q165.27 35.76 163.86 35.76Q162.58 35.76 161.98 36.72Q161.37 37.68 161.37 39.03V60.85Q161.37 62.96 160.34 64.05Q159.32 65.14 157.53 65.14Z"/>
+    <path id="letter4" d="M240.98 45.56V60.92Q240.98 63.09 239.93 64.12Q238.87 65.14 236.7 65.14Q234.58 65.14 233.56 64.12Q232.54 63.09 232.54 60.92V23.8Q232.54 20.72 234.01 19.25Q235.48 17.78 238.55 17.78H248.22Q251.35 17.78 254.2 18.68Q257.05 19.57 259.22 21.33Q261.4 23.09 262.65 25.68Q263.9 28.28 263.9 31.67Q263.9 35 262.62 37.59Q261.34 40.18 259.19 41.94Q257.05 43.7 254.2 44.63Q251.35 45.56 248.22 45.56ZM240.98 38H248.22Q249.69 38 251 37.62Q252.31 37.24 253.3 36.44Q254.3 35.64 254.84 34.45Q255.38 33.27 255.38 31.67Q255.38 28.47 253.27 26.9Q251.16 25.33 248.22 25.33H243.99Q242.46 25.33 241.72 26.1Q240.98 26.87 240.98 28.34Z"/>
+    <path id="letter5" d="M276.38 64.5Q273.56 64.5 272.18 63.12Q270.81 61.75 270.81 58.93V23.35Q270.81 20.53 272.18 19.16Q273.56 17.78 276.38 17.78H283.29Q288.73 17.78 292.25 19.6Q295.77 21.43 297.85 24.6Q299.93 27.76 300.76 32.05Q301.59 36.34 301.59 41.27Q301.59 45.94 300.82 50.16Q300.06 54.39 297.98 57.59Q295.9 60.79 292.34 62.64Q288.79 64.5 283.29 64.5ZM279.26 54.13Q279.26 55.41 279.9 56.05Q280.54 56.69 281.82 56.69H283.29Q286.55 56.69 288.6 55.25Q290.65 53.81 291.77 51.57Q292.89 49.33 293.24 46.52Q293.59 43.7 293.59 40.88Q293.59 38.26 293.24 35.51Q292.89 32.76 291.8 30.58Q290.71 28.4 288.7 27Q286.68 25.59 283.29 25.59H281.82Q280.54 25.59 279.9 26.23Q279.26 26.87 279.26 28.15Z"/>
+    <path id="letter6" d="M318.04 36.79H333.66Q335.51 36.79 336.38 37.65Q337.24 38.52 337.24 40.31Q337.24 42.16 336.38 43.03Q335.51 43.89 333.66 43.89H318.04V60.92Q318.04 63.09 316.98 64.12Q315.93 65.14 313.82 65.14Q311.64 65.14 310.58 64.12Q309.53 63.09 309.53 60.92V23.35Q309.53 20.53 310.94 19.16Q312.34 17.78 315.1 17.78H335.06Q337.05 17.78 337.98 18.71Q338.9 19.64 338.9 21.56Q338.9 23.48 337.98 24.4Q337.05 25.33 335.06 25.33H320.6Q319.32 25.33 318.68 25.94Q318.04 26.55 318.04 27.89Z"/>
+  </g>
+  <g id="speech" display="none" role="img" pointer-events="none">
+    <g id="bubble">
+      <path id="cloud" fill="#fff" stroke="#111" stroke-linejoin="round" stroke-width="2.8"
+        vector-effect="non-scaling-stroke" d="M-122-45
+        C-113-57-96-58-81-57 Q-62-67-39-61
+        C-17-68-3-64 9-62 Q31-69 52-61 Q73-65 89-57
+        C107-58 120-49 125-40 Q141-32 139-17
+        Q151-2 141 14 C145 26 136 39 124 42
+        Q114 56 93 55 Q78 65 57 60 C39 67 20 64 8 62
+        Q-10 69-31 62 Q-55 67-69 59 Q-91 63-103 53
+        C-120 53-132 43-134 31 Q-148 17-142 5
+        Q-151-12-139-23 C-138-35-133-41-122-45Z"/>
+      <g id="thought" text-anchor="middle" fill="#161616"/>
+    </g>
+    <g id="puff" fill="#111" display="none">
+      <path d="M-38 -22 Q-54 -28 -51 -32 Q-48 -34 -38 -22Z
+        M-9 -34 Q-16 -47 -12 -48 Q-9 -48 -9 -34Z
+        M27 -28 Q34 -41 37 -38 Q38 -35 27 -28Z
+        M44 -3 Q58 -10 59 -6 Q60 -3 44 -3Z
+        M27 26 Q40 32 36 35 Q33 36 27 26Z
+        M-14 32 Q-15 44 -19 43 Q-22 41 -14 32Z
+        M-43 12 Q-56 21 -58 17 Q-60 14 -43 12Z"/>
+      <circle cx="-32" cy="29" r="1.85"/><circle cx="13" cy="-37" r="1.65"/>
+    </g>
+  </g>
+  <style>
+    @font-face {
+      font-family:"Ioom Site Mono"; font-weight:400;
+      src:url("fonts/ioom-regular.woff?v=29") format("woff"); font-display:swap;
+    }
+    #thought { font:15px "Ioom Site Mono","Maple Mono NF CN",monospace }
+    svg { touch-action: pan-x pinch-zoom; overscroll-behavior: none; }
+    #brand { cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+    #brand:hover rect, #brand:focus-visible rect { fill: #000; fill-opacity: .055; }
+    #star {
+      cursor: pointer; color: #191919; text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #star:focus { outline: none; }
+    #star #capsule { fill: white; stroke: #000; stroke-width: 2.8; transition: fill .14s; }
+    #star .key-focus { visibility: hidden; }
+    #star:focus-visible .key-focus { visibility: visible; }
+    #star.docked:focus-visible #gitTarget, #star.docked:hover #gitTarget { fill: #000; fill-opacity: .065; }
+    @media (hover: hover) {
+      #star:hover:not(.resting):not(.docked) { color: white; }
+      #star:hover:not(.resting):not(.docked) #capsule { fill: #000; }
+    }
+    #star.resting #capsule { transition: none; }
+  </style>
+  <a id="star" href="https://github.com/theorionaltas/ioom-pdf" target="_blank" rel="noopener noreferrer"
+     aria-label="Star Ioom PDF on GitHub" display="none">
+    <g id="starLabel">
+    <rect id="capsule" x="-115" y="-25" width="230" height="50" rx="25"/>
+    <path class="key-focus" d="M-68 12 H68" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" pointer-events="none"/>
+    <!-- Maple Mono NF CN SemiBold artwork, including U+F41E and U+2197.
+         Copyright 2022 The Maple Mono Project Authors (SIL OFL 1.1).
+         https://github.com/subframe7536/maple-font -->
+    <g fill="currentColor" aria-hidden="true">
+      <path transform="translate(-96 7.2) scale(.02 -.02)" d="M506 777 624 539 887 500Q904 498 916 485Q928 472 927 454Q927 434 913 420L722 235L767 -27Q768 -29 768 -31Q768 -33 768 -35Q768 -55 754 -69Q740 -83 721 -82Q709 -82 699 -77L464 47L229 -77Q219 -82 207 -82Q188 -83 174 -69Q160 -55 160 -35Q160 -33 160 -31Q160 -29 161 -27L206 235L15 420Q1 434 1 454Q0 472 12 485Q24 498 41 500L304 539L422 777Q436 803 464 803Q492 803 506 777ZM464 650 377 475Q366 452 342 449L149 421L289 285Q303 271 303 251Q302 249 302 247Q302 245 302 243L269 51L442 142Q454 147 464 147Q474 147 486 142L659 51L626 243Q626 245 626 247Q626 249 625 251Q625 271 639 285L779 421L586 449Q562 452 551 475Z"/>
+      <path transform="translate(-69.3 6.05) scale(.0165 -.0165)" d="M398 579Q385 607 359.5 619Q334 631 300 631Q250 631 221.5 606Q193 581 193 541Q193 513 201 495Q209 477 223 466Q237 455 257 448.5Q277 442 300 436Q349 423 392.5 407.5Q436 392 468.5 366.5Q501 341 520 302Q539 263 539 203Q539 154 523 115Q507 76 477 48Q447 20 402.5 5Q358 -10 300 -10Q255 -10 217 0Q179 10 150.5 28.5Q122 47 102.5 74Q83 101 74 134Q63 164 76 184Q89 204 122 204Q141 204 157 196.5Q173 189 185 165Q199 133 228 116Q257 99 300 99Q329 99 352 106Q375 113 391 126Q407 139 415.5 158Q424 177 424 202Q424 234 414.5 254Q405 274 388.5 287.5Q372 301 349 308.5Q326 316 300 323Q254 335 213 349.5Q172 364 142.5 387Q113 410 96 446.5Q79 483 79 540Q79 585 94.5 622Q110 659 139 685.5Q168 712 209 726Q250 740 300 740Q340 740 374 731Q408 722 434 704.5Q460 687 479 662.5Q498 638 507 609Q519 577 507 558Q495 539 461 539Q440 539 425 548Q410 557 398 579ZM1076 530Q1102 530 1115 516Q1128 502 1128 476Q1128 450 1115 435.5Q1102 421 1076 421H908V244Q908 169 927 134Q946 99 984 99Q1002 99 1018.5 102Q1035 105 1055 114Q1080 126 1098 119Q1116 112 1128 90Q1142 66 1136.5 47Q1131 28 1109 16Q1077 0 1041.5 -5Q1006 -10 965 -10Q924 -10 892 4Q860 18 838 47Q816 76 804 120.5Q792 165 792 227V421H690Q665 421 652 435Q639 449 639 475Q639 501 652 515.5Q665 530 691 530H792V647Q792 677 806.5 691Q821 705 850 705Q879 705 893.5 691Q908 677 908 647V530ZM1437 -10Q1401 -10 1368.5 3Q1336 16 1311.5 44.5Q1287 73 1272 118.5Q1257 164 1257 230Q1257 298 1271.5 358.5Q1286 419 1315 463.5Q1344 508 1387 534Q1430 560 1487 560Q1535 560 1563 537Q1585 518 1600 490Q1601 499 1602 507Q1607 535 1623 547.5Q1639 560 1666 560Q1694 560 1705 547Q1716 534 1712 507Q1703 450 1698 395Q1693 340 1694 283.5Q1695 227 1702 167.5Q1709 108 1724 42Q1730 15 1721 2.5Q1712 -10 1684 -10Q1656 -10 1638 3Q1620 16 1614 42Q1606 77 1600 110Q1595 97 1589 85Q1566 41 1528.5 15.5Q1491 -10 1437 -10ZM1456 99Q1482 99 1505 113Q1528 127 1545.5 153Q1563 179 1573.5 216.5Q1584 254 1584 302Q1584 329 1582 355.5Q1580 382 1572 403Q1564 424 1548.5 437.5Q1533 451 1506 451Q1477 451 1452.5 433.5Q1428 416 1410 385.5Q1392 355 1382.5 314Q1373 273 1373 226Q1373 168 1393 133.5Q1413 99 1456 99ZM1955 -10Q1926 -10 1912 4Q1898 18 1898 48V503Q1898 532 1912 546Q1926 560 1955 560Q1984 560 1997.5 546Q2011 532 2011 503V453Q2020 478 2038 498Q2056 518 2079.5 531.5Q2103 545 2132 552.5Q2161 560 2192 560Q2236 560 2265 545Q2294 530 2311.5 503Q2329 476 2336.5 439.5Q2344 403 2344 361V350Q2344 321 2329.5 306.5Q2315 292 2286 292Q2256 292 2242 306.5Q2228 321 2228 350V358Q2228 378 2225 395Q2222 412 2214.5 425Q2207 438 2192.5 445.5Q2178 453 2155 453Q2130 453 2104.5 446Q2079 439 2058 424.5Q2037 410 2024 389Q2011 368 2011 341V48Q2011 18 1997.5 4Q1984 -10 1955 -10ZM3300 -10Q3240 -10 3196.5 12Q3153 34 3124 73Q3095 112 3081 164Q3067 216 3067 276Q3067 335 3080.5 387Q3094 439 3123 477.5Q3152 516 3196 538Q3240 560 3300 560Q3360 560 3404 538Q3448 516 3477 477.5Q3506 439 3519.5 387.5Q3533 336 3533 276Q3533 216 3519 164Q3505 112 3476.5 73Q3448 34 3404 12Q3360 -10 3300 -10ZM3300 95Q3330 95 3352.5 109Q3375 123 3389.5 147Q3404 171 3411 204Q3418 237 3418 276Q3418 314 3411.5 347Q3405 380 3390.5 403.5Q3376 427 3353.5 441Q3331 455 3300 455Q3269 455 3246.5 441Q3224 427 3209.5 403Q3195 379 3188.5 346Q3182 313 3182 275Q3182 237 3189 204Q3196 171 3210.5 147Q3225 123 3247.5 109Q3270 95 3300 95ZM3796 48Q3796 18 3782 4Q3768 -10 3739 -10Q3709 -10 3695 4Q3681 18 3681 48V503Q3681 532 3695 546Q3709 560 3736 560Q3764 560 3779 546Q3794 532 3794 503V453Q3809 504 3843 532Q3877 560 3929 560Q3973 560 4008 545.5Q4043 531 4067.5 505Q4092 479 4105.5 443Q4119 407 4119 364V48Q4119 18 4105 4Q4091 -10 4061 -10Q4032 -10 4018 4Q4004 18 4004 48V336Q4004 358 3998 379Q3992 400 3980.5 416Q3969 432 3951.5 442Q3934 452 3910 452Q3884 452 3863 439Q3842 426 3827.5 406.5Q3813 387 3804.5 363Q3796 339 3796 316ZM5224 261Q5224 281 5214 288Q5204 295 5184 295H5131Q5105 295 5092.5 307.5Q5080 320 5080 346Q5080 372 5092.5 385Q5105 398 5131 398H5234Q5283 398 5307 374Q5331 350 5331 301V203Q5331 152 5314 112.5Q5297 73 5267 46Q5237 19 5195.5 4.5Q5154 -10 5104 -10Q5023 -10 4971 24.5Q4919 59 4890 113Q4861 167 4850 234Q4839 301 4840 365Q4842 432 4852.5 499.5Q4863 567 4890.5 620.5Q4918 674 4968 707.5Q5018 741 5098 741Q5136 741 5169.5 732.5Q5203 724 5230 706.5Q5257 689 5277.5 663.5Q5298 638 5311 603Q5324 567 5310 546.5Q5296 526 5258 526Q5238 526 5227 533Q5216 540 5211 559Q5201 591 5171.5 611Q5142 631 5102 631Q5053 631 5024 602.5Q4995 574 4980 533.5Q4965 493 4960.5 446.5Q4956 400 4955 365Q4954 327 4958 281Q4962 235 4976.5 194.5Q4991 154 5022 126.5Q5053 99 5105 99Q5158 99 5191 125Q5224 151 5224 204ZM5904 109Q5930 109 5943.5 95Q5957 81 5957 55Q5957 29 5943 14.5Q5929 0 5904 0H5532Q5506 0 5492.5 14.5Q5479 29 5479 55Q5479 81 5492.5 95Q5506 109 5532 109H5668V374Q5668 397 5656.5 409Q5645 421 5622 421H5554Q5527 421 5513 435Q5499 449 5499 475Q5499 501 5513 515.5Q5527 530 5554 530H5687Q5736 530 5760 506Q5784 482 5784 433V109ZM5720 624Q5684 624 5662.5 642.5Q5641 661 5641 693Q5641 726 5662.5 745Q5684 764 5720 764Q5756 764 5777.5 745Q5799 726 5799 693Q5799 661 5777.5 642.5Q5756 624 5720 624ZM6476 530Q6502 530 6515 516Q6528 502 6528 476Q6528 450 6515 435.5Q6502 421 6476 421H6308V244Q6308 169 6327 134Q6346 99 6384 99Q6402 99 6418.5 102Q6435 105 6455 114Q6480 126 6498 119Q6516 112 6528 90Q6542 66 6536.5 47Q6531 28 6509 16Q6477 0 6441.5 -5Q6406 -10 6365 -10Q6324 -10 6292 4Q6260 18 6238 47Q6216 76 6204 120.5Q6192 165 6192 227V421H6090Q6065 421 6052 435Q6039 449 6039 475Q6039 501 6052 515.5Q6065 530 6091 530H6192V647Q6192 677 6206.5 691Q6221 705 6250 705Q6279 705 6293.5 691Q6308 677 6308 647V530ZM7003 322H6797V48Q6797 18 6783 4Q6769 -10 6739 -10Q6710 -10 6696 4Q6682 18 6682 48V682Q6682 712 6696 726Q6710 740 6739 740Q6769 740 6783 726Q6797 712 6797 682V433H7003V682Q7003 712 7017 726Q7031 740 7061 740Q7090 740 7104 726Q7118 712 7118 682V48Q7118 18 7104 4Q7090 -10 7061 -10Q7031 -10 7017 4Q7003 18 7003 48ZM7604 502Q7604 532 7618 546Q7632 560 7661 560Q7691 560 7705 546Q7719 532 7719 502V47Q7719 18 7705 4Q7691 -10 7664 -10Q7636 -10 7621 4Q7606 18 7606 47V97Q7591 46 7557 18Q7523 -10 7471 -10Q7427 -10 7392 4.5Q7357 19 7332.5 45.5Q7308 72 7294.5 107.5Q7281 143 7281 186V502Q7281 532 7295 546Q7309 560 7339 560Q7368 560 7382 546Q7396 532 7396 502V214Q7396 192 7402 171Q7408 150 7419.5 134Q7431 118 7448.5 108Q7466 98 7490 98Q7516 98 7537 111Q7558 124 7572.5 143.5Q7587 163 7595.5 187Q7604 211 7604 234ZM7934 -10Q7905 -10 7891 4.5Q7877 19 7877 47V682Q7877 712 7891.5 726Q7906 740 7935 740Q7964 740 7978.5 726Q7993 712 7993 682V457Q8001 504 8037 532Q8073 560 8125 560Q8190 560 8230.5 533.5Q8271 507 8294.5 464.5Q8318 422 8326.5 369Q8335 316 8335 264Q8335 211 8327.5 161.5Q8320 112 8298.5 73.5Q8277 35 8239.5 12.5Q8202 -10 8143 -10Q8111 -10 8087 -1.5Q8063 7 8045 22.5Q8027 38 8014 58.5Q8001 79 7993 104V47Q7993 19 7978.5 4.5Q7964 -10 7934 -10ZM8118 99Q8148 99 8168 113Q8188 127 8199.5 150Q8211 173 8215 203.5Q8219 234 8219 267Q8219 300 8215.5 332.5Q8212 365 8200 391.5Q8188 418 8165.5 434.5Q8143 451 8106 451Q8081 451 8059.5 438Q8038 425 8023.5 404Q8009 383 8001 357.5Q7993 332 7993 307V227Q7993 200 8003 177Q8013 154 8030 136.5Q8047 119 8070 109Q8093 99 8118 99Z"/>
+      <path transform="translate(78 10.05) scale(.021 -.021)" d="M310 632H53L151 730H540V336L435 231V495Q435 514 438 532Q441 550 446 561L115 227L37 303L376 640Q366 635 348.5 633.5Q331 632 310 632Z"/>
+    </g>
+    </g>
+    <g id="gitMark" display="none" fill="#111" aria-hidden="true">
+      <rect id="gitTarget" x="-22" y="-22" width="44" height="44" rx="9" fill="transparent"/>
+      <path transform="scale(.023 -.023) translate(-500 -359)" d="M1000 348Q1000 184 904.0 54.0Q808 -76 659 -127Q642 -130 634.0 -122.0Q626 -114 625 -103Q626 -101 626.0 -53.0Q626 -5 626 35Q626 97 592 127Q628 130 658.0 138.0Q688 146 720.0 164.0Q752 182 772.0 208.0Q792 234 806.0 276.0Q820 318 820 374Q820 452 769 508Q794 568 764 641Q762 642 758.0 642.0Q754 642 743 642Q730 640 716.0 636.0Q702 632 678.0 620.0Q654 608 626 590Q564 607 501.0 607.0Q438 607 376 590Q285 649 239 641Q209 568 234 508Q182 451 182 374Q182 306 201.0 258.0Q220 210 255.0 183.0Q290 156 326.0 144.0Q362 132 410 127Q384 104 378 60Q358 52 336.0 48.0Q314 44 284 56Q253 68 232 102Q201 154 156 153Q142 153 136 149Q130 146 133.0 140.0Q136 134 142.0 129.0Q148 124 156 120Q170 112 186.0 88.0Q202 64 208 49Q238 -35 376 -10V-103Q376 -114 368.0 -122.0Q360 -130 342 -127Q192 -76 96.0 54.0Q0 184 0 348Q0 484 67.0 599.0Q134 714 249.0 781.0Q364 848 500.0 848.0Q636 848 751.0 781.0Q866 714 933.0 599.0Q1000 484 1000 348Z"/>
+    </g>
+  </a>
+  <script><![CDATA[
+  (() => {
+    'use strict';
+    const svg = document.documentElement;
+    const byId = id => document.getElementById(id);
+    const set = (el, attrs) => {
+      for (const k in attrs) el.setAttribute(k,attrs[k]);
+    };
+    const xform = (id, value) => byId(id).setAttribute('transform', value);
+    const visible = (id, on) => byId(id).setAttribute('display', on ? 'inline' : 'none');
+    const S = Math.sin, C = Math.cos, PI = Math.PI;
+    const mix = (a,b,u) => a+(b-a)*u;
+    const clamp = u => Math.max(0, Math.min(1,u));
+    const phase = (t,a,b) => clamp((t-a)/(b-a));
+    const ease = u => u*u*(3-2*u);
+    const ramp = (t,a,b) => ease(phase(t,a,b));
+    const bell = (t,center,width) => Math.exp(-(((t-center)/width)**2));
+    const pivot = (a,x,y) => 'rotate('+a+' '+x+' '+y+')';
+    const move = (x,y) => 'translate('+x+' '+y+')';
+    const size = (x,y=x) => 'scale('+x+' '+y+')';
+    const around = (x,y,transform) => move(x,y)+transform+move(-x,-y);
+    const oval = (id,x,y,rx,ry,opacity=1) =>
+      set(byId(id),{cx:x,cy:y,rx,ry,opacity});
+    // Time the reactions from the previous action, independently of the stride.
+    const third=7.12, vortexStart=third+.44, pop=vortexStart+1.54;
+    const firstLetter=pop+.56, starStart=firstLetter+2.01, duration=12.8;
+    // Each edge is one cubic, listed as a corner and two control points.
+    // Keep the slight bow of the three sheets in the original Ioom mark.
+    const sheets = [
+      {in:.32, hit:2.29, side:-1, edges:[
+        [405,806, 519,755, 561,764], [656,741, 678,833, 690,939],
+        [697,1019, 626,1044, 509,1055], [448,1069, 438,980, 445,925]
+      ]},
+      {in:2.33, hit:4.68, side:1, edges:[
+        [475,818, 531,798, 677,770], [724,760, 732,842, 743,960],
+        [752,1059, 650,1079, 574,1086], [491,1097, 483,999, 494,917]
+      ]},
+      {in:4.75, hit:third, side:-1, edges:[
+        [563,818, 634,815, 620,831], [807,816, 775,917, 753,1041],
+        [738,1087, 635,1080, 603,1065], [514,1059, 524,950, 549,883]
+      ]}
+    ];
+    // Bend the airborne paper in 3D. At the catch each perimeter point
+    // follows the paw to its own position on the same sheet in the bundle.
+    function paper(i,u,flutter,rest,radius,bundle) {
+      const {side,edges} = sheets[i];
+      const pitch = .20 + .89*S(12*u+i*2.2+.7);
+      const yaw = .56*C(9*u+i);
+      const roll = side*(.25+.56*S(11*u-1.2));
+      const a = C(roll), b = S(roll);
+      function vertex(h,v,k,t) {
+        const x=(h-.5)*242, y=(v-.5)*284;
+        const z=49*S(4.4*h+8*u+v*1.8+i)+14*C(4*v+6*u);
+        const px=x*C(yaw)-z*S(yaw), pz=z*C(yaw)+x*S(yaw);
+        const py=y*C(pitch)-pz*S(pitch);
+        const perspective=radius*1050/(1050-y*S(pitch)-pz*C(pitch));
+        const edge=edges[k], next=edges[(k+1)%4], w=1-t;
+        const bezier=j=>w*w*w*edge[j]+3*t*w*w*edge[j+2]+3*t*t*w*edge[j+4]+t*t*t*next[j];
+        const [hx,hy]=bundle(bezier(0),bezier(1));
+        return [mix(hx,rest.x+perspective*(a*px-b*py),flutter),
+                mix(hy,rest.y+perspective*(a*py+b*px),flutter)];
+      }
+      let d='M';
+      for(let k=0;k<4;k++) {
+        for(let j=0;j<16;j++){
+          const t=j/16;
+          const p=vertex([t,1,1-t,0][k],[0,t,1,1-t][k],k,t);
+          d+=p[0].toFixed(2)+' '+p[1].toFixed(2)+' ';
+        }
+      }
+      return d+'Z';
+    }
+    function portal(t,x,y,scale) {
+      const growing=t>=vortexStart && t<pop;
+      visible('vortex',growing);
+      visible('box',t>=pop);
+      const u=phase(t,vortexStart,pop);
+      const power=ramp(u,0,.987);
+      // The bottom corner (61 + 2 units of stroke) touches the sole plane.
+      const cx=x+313*scale, cy=y-63*scale;
+      if(growing){
+        xform('vortex',move(cx,cy)+size(scale*power));
+        xform('whirl',pivot(-230*u-640*u*u,0,0));
+      }
+      if(t>=pop) xform('box',move(cx,cy)+size(scale));
+      oval('boxContact',cx+2*scale,y,124*scale,24*scale,t>=pop?.93:.5*power);
+    }
+    const pageOutlines=sheets.map((_,i)=>paper(i,1,0,{x:0,y:0},1,(x,y)=>[x,y]));
+
+    // Only a viewport resize changes the camera or the runner's route.
+    // Project the title's left-hand mark back onto the ground plane to
+    // find the last catch. The bear, its shadow and the box stay there.
+    const focal=1240;
+    function layout(width) {
+      const aspect=Math.min(1,.000615*width+.2*ramp(width,480,1310));
+      const compact=ramp(width,460,870);
+      const base=.18*(.82+.18*compact);
+      const fit=Math.min(1,width*.84/580);
+      const scale=.16*fit, letters=1.37*fit, gap=44*fit;
+      // Visible bounds exclude the transparent margins in the artwork.
+      const left=-(806*scale+gap+297*letters)/2;
+      const bearX=left+378*scale;
+      const textX=left+806*scale+gap;
+      const centerY=405-44*fit;
+      const floor=centerY+509*scale;
+      const finalPerspective=scale/base;
+      const finishX=bearX/finalPerspective;
+      const finishZ=focal*(1/finalPerspective-1);
+      const groundAt=p=>floor+338*(p-finalPerspective);
+      // Keep the two cross-screen runs comparable on narrow displays.
+      const firstX=Math.min(-369*aspect,1.02*bearX*(focal+514)/focal);
+      const path=[
+        {start:.84, stop:2.31, x:0, z:0, dx:firstX, dz:514, arc:114*aspect, steps:8},
+        {start:2.66, stop:4.71, x:firstX, z:514, dx:269*aspect-firstX, dz:-742, arc:110*aspect, steps:11},
+        {start:5.02, stop:sheets[2].hit, x:269*aspect, z:-228,
+          dx:finishX-269*aspect, dz:finishZ+228, bend:mix(150,265,ramp(width,700,1260)), steps:11}
+      ];
+      // Parameterise the curved return by distance on screen. Equal steps
+      // along a world-space curve otherwise speed up midway through the turn.
+      const last=path[2], distances=[0];
+      let prev=project(last,0);
+      for(let i=1;i<=128;i++){
+        const pt=project(last,i/128);
+        const dy=(338-509*base)*(pt.perspective-prev.perspective);
+        distances.push(distances[i-1]+Math.hypot(pt.x-prev.x,dy));
+        prev=pt;
+      }
+      last.distances=distances;
+      return {width,aspect,compact,base,fit,letters,bearX,textX,centerY,floor,groundAt,path};
+    }
+    function project(p,f) {
+      const x=p.x+(p.bend ? p.dx*ease(f) : p.dx*f+p.arc*S(PI*f));
+      const z=p.z+p.dz*f+(p.bend||0)*S(PI*f);
+      const perspective=focal/(focal+z);
+      return {x:x*perspective,perspective};
+    }
+    function along(distances,f){
+      if(!distances || f<=0 || f>=1) return f;
+      const last=distances.length-1, target=f*distances[last];
+      const i=distances.findIndex(d=>d>=target);
+      return (i-1+phase(target,distances[i-1],distances[i]))/last;
+    }
+    let scene;
+    function track(t) {
+      const {path}=scene;
+      let p=path[0];
+      for(const leg of path) if(t>=leg.start) p=leg;
+      const u=phase(t,p.start,p.stop);
+      // Ease into and out of a constant-speed stride without losing momentum.
+      const s=u<.16?u*u/.32:u>.84?.84-(1-u)**2/.32:u-.08;
+      const f=s/.84;
+      const moving=ramp(u,0,.19)*(1-ramp(u,.78,1));
+      const cycle=PI*p.steps*f;
+      return {...project(p,along(p.distances,f)),cycle,moving};
+    }
+    // Continuous angles: head leads each turn, shoulders follow, hips settle last.
+    const turns=[
+      [0,0],[.49,0],[.86,-36],[1.23,-162],[1.53,-148],[1.92,-116],
+      [2.26,-53],[2.56,-10],[2.91,42],[3.54,49],[4.12,26],[4.64,52],
+      [4.90,19],[5.13,-36],[5.57,-157],[5.96,-130],[6.38,-92],
+      [third-.29,-43],[third,-10],[third+.31,0],[duration,0]
+    ];
+    function heading(t) {
+      for(let i=1;i<turns.length;i++){
+        const [b,y]=turns[i], [a,x]=turns[i-1];
+        if(t>b) continue;
+        const [c,m]=turns[Math.max(0,i-2)], [d,n]=turns[Math.min(turns.length-1,i+1)];
+        const tangentA=(y-x)*(x-m)>0 ? (y-m)/(b-c) : 0;
+        const tangentB=(y-x)*(n-y)>0 ? (n-x)/(d-a) : 0;
+        const v=phase(t,a,b);
+        return (mix(x,y,ease(v)) + (b-a)*v*(1-v)*(tangentA*(1-v)-tangentB*v))*PI/180;
+      }
+      return 0;
+    }
+    function layer(id,parent) {
+      const el=byId(id), group=byId(parent);
+      if(el.parentNode===group) return;
+      // A returning bundle stays behind the newest page, even after a turn.
+      const above=parent==='held' && Array.from(group.children).find(n=>n.id>id);
+      group.insertBefore(el,above||null);
+    }
+    function face(t,yaw,up,see,curious,burst,step,run,lean=0,breath=0,eyes=1) {
+      const sy=S(yaw), cy=C(yaw);
+      const tilt=lean+4*sy+see*14+curious*7-burst*17+run*2.6*S(step-.55);
+      const nod=breath-up*19*cy+see*22+run*10*C(2*step-.62)-burst*22;
+      xform('head',move(18*sy,nod)+pivot(tilt,608,689));
+      xform('skull',around(614,540,size(1-.09*sy*sy,1)));
+      // Ears follow a horizontal orbit, the far ear sinks behind the skull.
+      const blink=eyes*[.3,2.54,4.92,third+.28,vortexStart+.26,pop+.06,pop+.45]
+        .reduce((v,b)=>Math.min(v,1-.97*bell(t,b,.048)),1);
+      for(let j=0;j<2;j++){
+        const side=j*2-1;
+        const front=-side*sy;
+        const ex=624+side*262*cy-58*sy;
+        const ey=281+up*36*cy+front*45-see*23+run*12*S(2*step-1.2+side*.4);
+        const ear=624+side*262;
+        xform('ear'+j,move(ex,ey)+pivot(side*11*(1-cy),0,0)+
+          size(1+.14*front,1+.15*front)+move(-ear,-281));
+        const longitude=yaw+side*.30;
+        const facing=C(longitude);
+        const eyeX=604+99*side*cy+(274-48*up*Math.max(cy,0))*sy;
+        const eyeY=398-84*up*Math.max(0,cy)+see*64-burst*14+22*(1-facing);
+        xform('eye'+j,move(eyeX,eyeY)+size(Math.sqrt(clamp(facing*1.06)),
+          blink*(1+.19*burst+.07*curious))+move(-604-99*side,-398));
+        byId('eye'+j).setAttribute('opacity',ramp(facing,.04,.26));
+      }
+      const snoutScale=.51+.49*Math.max(0,cy);
+      const visibility=ramp(cy,-.18,.13);
+      set(byId('cheeks'),{stroke:'#19191b','stroke-width':10*ramp(Math.abs(sy),.55,.98)});
+      xform('muzzle',move((286-42*up*Math.max(0,cy))*sy,-82*up*Math.max(0,cy)+see*61-burst*14)+
+        around(603,553,size(snoutScale*visibility,(1-.065*up)*(.84+.16*visibility))));
+      xform('nose',move(69*sy,-15*up+see*9)+around(600,490,size(1-.32*sy*sy,1)));
+      byId('muzzle').setAttribute('opacity',visibility);
+    }
+
+    const snoutTint=byId('snout').lastElementChild;
+    const fur=Array.from(svg.querySelectorAll('#coat stop, #paw stop'),stop=>{
+      const rgb=stop.getAttribute('stop-color').slice(1).match(/../g).map(v=>parseInt(v,16));
+      return {stop,rgb};
+    });
+    // A 230-unit capsule flanked by two 50-unit circles with 16-unit gaps.
+    // Share the row's geometry with the HTML controls in CSS pixels.
+    let actionPose;
+    function positionActions(reveal,summary,glide=0,menu){
+      const {width,floor,fit}=scene;
+      const px=Math.max(width/innerWidth,810/innerHeight);
+      const scale=Math.max(1,Math.min(1.45,700/innerHeight));
+      const startY=floor+fit*43+25*scale+12*(1-reveal);
+      const travel=1-(1-glide)**2;
+      const y=mix(startY,menu?.y ?? startY,glide**1.45);
+      const right=menu?.half ?? 0;
+      const themeX=mix(156*scale,right-12*px,travel);
+      // Keep clear of the capsule until it folds into the GitHub mark.
+      const close=ramp(glide,.08,.55);
+      const starX=themeX-mix(156*scale,44*px,close);
+      const langX=starX-mix(156*scale,72*px,close);
+      xform('star',move(starX,y)+size(mix(scale,px,glide)));
+      if(!reveal && actionPose?.opacity===0) return;
+      actionPose={
+        themeX:innerWidth/2+themeX/px, langX:innerWidth/2+langX/px,
+        y:innerHeight/2+(y-405)/px, opacity:reveal, summary,
+        scale:mix(scale/px,36/54,glide), fold:ramp(glide,.13,.68)
+      };
+      svg.dispatchEvent(new Event('actionframe'));
+    }
+    function lockup(t) {
+      const {width,fit,letters,textX,centerY}=scene;
+      // The ink is already solid by the time the third page rests.
+      const ink=ramp(t,third-1.02,third+.29);
+      for(const {stop,rgb} of fur){
+        const color=rgb.map(c=>Math.round(c*(1-ink)));
+        stop.setAttribute('stop-color','rgb('+color.join(',')+')');
+      }
+      const tint=[239,239,241].map(c=>Math.round(mix(c,255,ink)));
+      snoutTint.setAttribute('stop-color','rgb('+tint.join(',')+')');
+      // Rotate each glyph about its own centre, then restore its baseline.
+      visible('signature',t>=firstLetter);
+      const offscreen=Math.max(width/2,405*innerWidth/innerHeight)+46*fit;
+      [55,93.5,132,170,248.5,286.5,324.5].forEach((cx,i)=>{
+        const id='letter'+i, start=firstLetter+.15*i+(i>=4?.08:0);
+        visible(id,t>=start);
+        if(t<start) return;
+        const cy=i>0 && i<4?47:41.5;
+        const u=phase(t,start,start+.99);
+        const travel=(1-u)**2.3;
+        const settle=bell(u,.84,.07)*(1-ramp(u,.84,1));
+        const goal=textX+(cx-42)*letters;
+        // Leave extra rolling room for D and F on portrait screens.
+        const lane=offscreen+.45*(cx-55)*letters*(1-ramp(width,680,1050));
+        const x=mix(goal,lane,travel)-5*fit*settle;
+        const y=centerY+(cy-41.5)*letters-fit*(14*S(PI*u)**2+3*settle);
+        xform(id,move(x,y)+pivot(360*travel-8*settle,0,0)+size(letters)+move(-cx,-cy));
+      });
+      const reveal=ramp(t,starStart,starStart+.55);
+      positionActions(reveal,ramp(t,starStart+.62,duration));
+      set(byId('star'),{display:reveal?'inline':'none',opacity:reveal,
+        'pointer-events':reveal>.5?'auto':'none',tabindex:reveal>.5?'0':'-1'});
+    }
+
+    function draw(t) {
+      visible('happyEyes',false);
+      visible('courtBack',false);
+      visible('courtFront',false);
+      visible('boxContact',true);
+      for(const id of ['arm0','arm1']) byId(id).removeAttribute('transform');
+      visible('speech',false);
+      const {width,aspect,compact,base,groundAt}=scene;
+      const {x,perspective,cycle,moving:run}=track(t);
+      const scale=base*perspective;
+      const depth=groundAt(perspective);
+      lockup(t);
+      const burst=bell(t,pop+.16,.112);
+      const see=ramp(t,vortexStart+.17,vortexStart+.72)-ramp(t,pop+.21,pop+.67);
+      const curious=bell(t,pop-.38,.28);
+      const breath=S(t*3.4)*(1-ramp(t,pop+.37,firstLetter+.23));
+
+      let jump=0, dip=0, up=0, held=0;
+      const reach=[0,0], caught=[0,0,0];
+      sheets.forEach(({hit,side,in:start},i)=>{
+        const p=phase(t,hit-.25,hit+.27);
+        jump+=4*p*(1-p);
+        dip+=bell(t,hit-.27,.085)+bell(t,hit+.31,.09);
+        up+=ramp(t,start,start+.45)*(1-ramp(t,hit-.57,hit));
+        reach[side===1?1:0]+=ramp(t,hit-.42,hit-.035)-ramp(t,hit+.035,hit+.37);
+        caught[i]=ramp(t,hit,hit+.37);
+        held+=caught[i];
+      });
+      const hips=heading(t-.05);
+      const yaw=heading(t)+run*.104*S(cycle+.16);
+      const headYaw=heading(t+.093)-.23*bell(t,.73,.17)+see*.413+curious*.085-.13*burst;
+      const sy=S(yaw), cy=C(yaw);
+      const bounce=run*45*S(cycle)**2;
+      const lift=jump*171+bounce+burst*36;
+      const floorY=depth-scale*lift;
+      const roll=run*(sy*8+2.2*S(cycle-.52));
+      const stretch=1-.076*dip+.036*jump+.009*breath+.03*burst-.026*run*C(2*cycle);
+      const sx=1/Math.sqrt(stretch);
+      const sway=run*17*cy*C(cycle);
+      const pushOff=bell(t,.84,.122)+bell(t,5.01,.108);
+      const rise=run*65+18*jump-28*pushOff;
+      xform('bear',move(x,floorY)+size(scale)+move(-600,-1148));
+      xform('upper',move(600+sway,1060-rise)+pivot(roll,0,0)+size(sx,stretch)+move(-600,-1060));
+      xform('chest',around(603,970,size(1-.14*sy*sy,1)));
+      face(t,headYaw,up,see,curious,burst,cycle,run);
+      const tail=ramp(-cy,-.1,.55);
+      oval('tail',603-193*sy,1010+run*14*S(2*cycle-.7),62*tail,59*tail);
+      visible('tail',tail>0);
+
+      // Rotate each hip, knee and ankle in the direction of travel. Opposite
+      // legs swing a half-cycle apart, with a short flight between contacts.
+      oval('ambient',x+28*scale,depth,735*scale,133*scale,.36);
+      oval('contact',x,depth,343*scale,55*scale,.69-.32*jump-.1*run);
+      const grip=clamp(held);
+      for(let j=0;j<2;j++){
+        const side=j*2-1;
+        const stride=side*S(cycle), folding=Math.max(0,side*C(cycle));
+        const lateral=side*(112+101*jump-20*run);
+        const forward=run*((129+22*aspect)*stride-68*folding)+jump*side*52;
+        const footX=603+lateral*C(hips)+forward*S(hips);
+        const footZ=-lateral*S(hips)+forward*C(hips);
+        const height=run*folding*109+jump*(j?11:37);
+        const footY=1102-height+footZ*.22-6*run;
+        const hipX=603+side*96*C(hips);
+        const kneeX=mix(hipX,footX,.53)+S(hips)*run*(49+folding*46);
+        set(byId('leg'+j),{d:'M'+hipX+' 978 Q'+kneeX+' '+(1051-65*folding*run)+' '+footX+' '+footY});
+        xform('foot'+j,move(footX,footY)+pivot(S(hips)*run*(folding*43-25*stride),0,0)
+          +size(1+.34*run,1+.12*run));
+        oval(j?'rightContact':'leftContact',x+(footX-600)*scale,depth+footZ*.22*scale,
+          110*scale,21*scale,.92*clamp(1-(lift+height)/117));
+
+        // A hand can swing freely, hold the bundle or reach for a loose page.
+        const r=reach[j];
+        const gripX=j?174-84*(grip-caught[2]):-161;
+        const armSwing=-side*run*(145*S(cycle-.33)+22);
+        const lateralHand=mix(mix(side*(259+run*26),gripX,grip),side*222,r);
+        const forwardHand=mix(mix(armSwing,248,grip),343,r);
+        const hx=603+lateralHand*cy+forwardHand*sy;
+        const hy=mix(mix(1013-run*(65+side*50*C(cycle)),954,grip),793,r)
+          -lateralHand*sy*.16-run*side*11*S(cycle)*grip;
+        const elbowX=603+side*(248+28*run)*cy+sy*(forwardHand*.46-36);
+        const shoulder=603+side*140*cy;
+        const far=side*sy>.55 && r<.15;
+        layer('arm'+j,far?'far':'elbows');
+        const hiddenHand=cy<-.12 || (far && grip>.9 && r<.05);
+        layer('hand'+j,hiddenHand?'far':'paws');
+        set(byId('arm'+j),{d:'M'+shoulder+' 854 Q'+elbowX+' '+(971-111*r)+' '+hx+' '+hy,
+          fill:'none',stroke:'#000','stroke-width':119,'stroke-linecap':'round'});
+        set(byId('hand'+j),{fill:'url(#paw)'});
+        const hug=grip*(1-r);
+        xform('hand'+j,move(hx,hy)+pivot(-side*(10*(1-hug)+17*r),0,0)
+          +size(mix(.68,1,hug),mix(1.18,1,hug)));
+      }
+      sheets.forEach(({in:start,hit,side},i)=>{
+        const page=byId('sheet'+i);
+        if(t<start) { page.setAttribute('display','none'); return; }
+        page.removeAttribute('display');
+        const u=phase(t,start,hit), carry=caught[i];
+        const plane=220+10*i;
+        // The settled sheet is a plane. Project its two axes and reuse the outline.
+        const tx=603*(1-cy)+plane*sy, ty=603*sy*.16+run*6*S(cycle+i*.17);
+        const bundle=(h,v)=>[h*cy+tx,v-h*sy*.16+ty];
+        const home=carry===1;
+        layer('sheet'+i,home&&cy<0?'far':'held');
+        if(home) {
+          set(page,{d:pageOutlines[i],transform:'matrix('+[cy,-sy*.16,0,1,tx,ty].join(' ')+')',
+            fill:'#fff',stroke:'#0a0a0b','stroke-width':14});
+          return;
+        }
+        page.removeAttribute('transform');
+        // Free fall takes place at the catch's depth, independent of the
+        // runner. Transform to shoulder coordinates only at the handoff.
+        const dest=track(hit);
+        const fallScale=base*dest.perspective;
+        const landing=dest.x+side*fallScale*397;
+        const drift=side*(.45+.55*compact)*(73*S(11*u+i*.68)+16*S(17*u));
+        const bound=width/2-(i===1?65:Math.min(65,235*fallScale+10));
+        const airX=Math.max(-bound,Math.min(bound,
+          mix(landing*.65+drift,landing+side*22,ramp(u,.28,.91))));
+        const sky=-66-Math.max(0,(460*innerHeight/innerWidth-810)/2);
+        const ground=groundAt(dest.perspective);
+        const airY=mix(sky,ground-590*fallScale,.71*u+.29*u*u)+18*S(13*u+.6)*(1-u);
+        const dx=(airX-x)/scale-sway,dy=88+(airY-floorY)/scale+rise;
+        const angle=-roll*PI/180;
+        const loose=1-ramp(u,.83,1);
+        const center={
+          x:mix(603+side*206*cy+346*sy,600+(dx*C(angle)-dy*S(angle))/sx,loose),
+          y:mix(737,1060+(dx*S(angle)+dy*C(angle))/stretch,loose)
+        };
+        const radius=mix(1,fallScale/scale,loose);
+        set(page,{d:paper(i,u,1-carry,center,radius,bundle),
+          'stroke-width':mix(7*radius,14,carry),stroke:'#0a0a0b',fill:'#fff'});
+      });
+      portal(t,x,depth,scale);
+    }
+    // Draw without replacement. Switching languages keeps the current topic.
+    let thoughts=[], locale, topic=-1, deck=[], bubbleWidth=270;
+    const thought=byId('thought');
+    // Time each glyph on the existing idle clock. Keep the final placement
+    // stable while the contour grows with the longest line typed so far.
+    let rows=[], typingEnd=0;
+    function writeThought(){
+      if(topic<0) return;
+      const lines=thoughts[topic][locale];
+      thought.replaceChildren();
+      set(byId('speech'),{lang:locale,'aria-label':lines.join(locale==='en'?' ':'')});
+      let at=.36;
+      rows=lines.map(line=>{
+        const node=addShape('thought','text',{x:0});
+        const start=at;
+        const glyphs=Array.from(line,char=>{
+          const time=at;
+          // Maple Mono uses a 9-unit cell at 15px and two cells for CJK.
+          const wide=char.codePointAt(0)>255 && !'’…'.includes(char);
+          at+=wide ? .072 : .034;
+          if(/[！？，。!?、,…]/.test(char)) at+=.105;
+          return {char,time,width:wide?18:9};
+        });
+        at+=.085;
+        return {node,start,glyphs,count:0};
+      });
+      typingEnd=at;
+      bubbleWidth=Math.max(222,...rows.map(row=>66+row.glyphs.reduce((w,g)=>w+g.width,0)));
+      typeThought(0);
+    }
+    function typeThought(t){
+      let width=72, lineCount=1;
+      for(const [i,row] of rows.entries()){
+        if(i) lineCount+=ramp(t,row.start-.15,row.start+.13);
+        let count=0, ink=0;
+        for(const glyph of row.glyphs){
+          if(t<glyph.time-.12) break;
+          ink+=glyph.width*ramp(t,glyph.time-.12,glyph.time+.085);
+          if(t>=glyph.time) count++;
+        }
+        width=Math.max(width,ink+66);
+        if(count!==row.count){
+          row.node.textContent=row.glyphs.slice(0,count).map(g=>g.char).join('');
+          row.count=count;
+        }
+      }
+      const progress=(lineCount-1)/2;
+      width=Math.max(width,72+150*progress);
+      for(const [i,row] of rows.entries()){
+        row.node.setAttribute('y',5+(i-progress)*23);
+      }
+      xform('cloud',size(width/290,.49+.51*progress));
+      placeBubble(width,progress);
+    }
+    function newThought(){
+      if(!thoughts.length) return;
+      if(!deck.length) deck=thoughts.map((_,i)=>i);
+      const choices=deck.filter(i=>i!==topic);
+      topic=choices.length?choices[Math.floor(Math.random()*choices.length)]:deck[0];
+      deck.splice(deck.indexOf(topic),1);
+      writeThought();
+    }
+    function setThoughts(messages,language){
+      if(locale===language) return;
+      thoughts=messages;
+      locale=language;
+      if(motion.matches && !pageTime && time===duration){
+        if(topic<0) newThought();
+        else writeThought();
+        stillThought();
+      }else if(pose==='front' && idling){
+        if(topic<0) newThought();
+        else writeThought();
+        if(elapsed<span-2.4){
+          elapsed=Math.min(elapsed,.25);
+          span=Math.max(6.25,typingEnd+3.45);
+        }else typeThought(typingEnd);
+        speechPose();
+      }
+    }
+    function placeBubble(widthNow=bubbleWidth,progress=1){
+      const {width,bearX,centerY,fit}=scene;
+      const px=Math.max(width/innerWidth,810/innerHeight);
+      const edge=innerWidth*px/2;
+      const k=Math.min(1.5,Math.max(.85,px));
+      const radius=bubbleWidth*k/2;
+      // When the left margin runs out, lift the cloud clear of the ears.
+      const x=Math.max(-edge+1.11*radius+12*k,bearX-90*fit-radius);
+      const above=x+1.11*radius>bearX-69*fit;
+      const y=centerY-(above?97*fit+77*k:85*fit);
+      const dx=(bubbleWidth-widthNow)*.32*k;
+      xform('speech',move(x+dx,y+12*k*(1-progress))+size(k));
+    }
+    function stillThought(){
+      visible('speech',true);
+      visible('puff',false);
+      set(byId('bubble'),{display:'inline',opacity:1,transform:size(1)});
+      typeThought(typingEnd);
+    }
+    // Follow each thought with one or two of the original idle gestures.
+    let remaining=[], pose, elapsed=0, span=0, gestures=0;
+    function nextPose(){
+      if(!gestures){
+        pose='front';
+        newThought();
+        gestures=Math.random()<.55?1:2;
+        span=Math.max(6.25,typingEnd+3.45);
+        return;
+      }
+      gestures--;
+      if(!remaining.length) remaining=['left','right','up'];
+      const choices=remaining.filter(item=>item!==pose);
+      pose=choices[Math.floor(Math.random()*choices.length)];
+      remaining.splice(remaining.indexOf(pose),1);
+      span=2.55+Math.random()*.65;
+    }
+    // Preserve the current gaze when scrolling interrupts an idle pose.
+    let gaze=[0,0,0,0,1];
+    function idleFace(yaw,lift,tilt,nod,blink){
+      gaze=[yaw,lift,tilt,nod,blink];
+      face(duration,yaw,lift,0,0,0,0,0,tilt,nod,blink);
+    }
+    function speechPose(){
+      // Negative time leads up to the pop. Finish both shakes before release.
+      const t=elapsed-(span-.5);
+      const bow=ramp(t,-1.88,-1.55)*(1-ramp(t,.035,.42));
+      const u=phase(t,-1.58,-.11);
+      const shake=-S(4*PI*u)*ramp(u,0,.18)*(1-ramp(u,.78,1));
+      const blink=1-.96*bell(elapsed,.19,.054)-.87*bell(t,-1.62,.068);
+      const lift=-.64*bow+.12*bell(t,.35,.075);
+      idleFace(.32*shake,lift,4.5*shake,
+        bow*(16+5*shake*shake),blink*(1-.38*bow));
+
+      const enter=ramp(elapsed,.18,.54);
+      const swell=ramp(t,-.12,0), snap=ramp(t,0,.075);
+      visible('speech',enter>0 && t<.31);
+      visible('bubble',snap<1);
+      if(snap<1){
+        set(byId('bubble'),{
+          opacity:enter*(1-snap*snap),
+          transform:size((.8+.2*enter+.105*swell)*(1-.84*snap))
+        });
+        if(elapsed<=typingEnd+.1) typeThought(elapsed);
+      }
+      const puff=ramp(t,.025,.082)*(1-ramp(t,.12,.31));
+      visible('puff',puff>0);
+      if(puff>0){
+        const travel=1-(1-phase(t,.025,.31))**3;
+        set(byId('puff'),{opacity:puff,transform:size((.64+.55*travel)*bubbleWidth/112,(.64+.55*travel)*1.82)});
+      }
+    }
+    function idlePose(){
+      if(pose==='front') return speechPose();
+      visible('speech',false);
+      const side=pose==='left'?-1:pose==='right'?1:0;
+      const enter=ramp(elapsed,0,.67), exit=1-ramp(elapsed,span-.74,span-.09);
+      const hold=enter*exit;
+      const tilt=side*hold*(16+1.6*bell(elapsed,.61,.16));
+      const look=side*.095*ramp(elapsed,0,.46)*exit;
+      const lift=pose==='up'?hold*1.18:0;
+      const blink=1-.96*bell(elapsed,.19,.054);
+      const nod=hold*(6*S(elapsed*3.1)+4*side*side);
+      idleFace(look,lift,tilt,nod,blink);
+    }
+    function idleTick(now){
+      elapsed+=Math.min(.08,(now-last)/1000);
+      last=now;
+      if(elapsed>=span){
+        elapsed-=span;
+        nextPose();
+      }
+      idlePose();
+      frame=requestAnimationFrame(idleTick);
+    }
+    // The interlude plays only on the way to the demo.
+    const cheerStart=8.235, cheerEnd=8.805, vanish=9.16;
+    const pageLength=vanish+.44;
+    let pageTime=0, entering=false;
+    const ready=()=>time>=duration && !playing && !entering;
+    const notifyPage=()=>svg.dispatchEvent(new Event('pagechange'));
+    function beginIdle(){
+      gaze=[0,0,0,0,1];
+      if(motion.matches){
+        if(thoughts.length){newThought();stillThought()}
+        return;
+      }
+      idling=true;
+      gestures=0;
+      remaining=[];
+      elapsed=0;
+      nextPose();
+      frame=requestAnimationFrame(idleTick);
+    }
+    function resetMenu(){
+      dockPose=null;
+      visible('menu',false);
+      visible('island',false);
+      byId('bear').removeAttribute('filter');
+      visible('gitMark',false);
+      visible('starLabel',true);
+      byId('starLabel').removeAttribute('opacity');
+      byId('starLabel').removeAttribute('transform');
+      byId('signature').removeAttribute('transform');
+      byId('speech').removeAttribute('opacity');
+      byId('brand').setAttribute('tabindex','-1');
+      star.classList.remove('docked');
+      star.setAttribute('aria-label','Star Ioom PDF on GitHub');
+    }
+    // Lay the three menu items out in CSS pixels, even in a letterboxed SVG.
+    function menuLayout(px,edge,top){
+      const compact=ramp(innerWidth,360,780);
+      const outer=Math.max(mix(12,56,compact),(innerWidth-1080)/2);
+      const half=edge-outer*px;
+      const stacked=innerWidth<960;
+      const w=Math.min(448,innerWidth-28), h=86;
+      const islandTop=stacked?72:14;
+      dockPose={width:w,height:h,top:islandTop,radius:32,
+        bx:(innerWidth-w)/2+41,by:islandTop+h/2,bh:54};
+      const islandY=top+dockPose.by*px;
+      return {half,width:w*px,height:h*px,y:stacked?top+34*px:islandY,unit:px,islandY};
+    }
+    function dock(t,px,menu){
+      const {textX,letters,centerY}=scene;
+      const {half,y,unit}=menu;
+      const moveTitle=ramp(t,0,.87), glide=ramp(t,.075,.99);
+      const bar=ramp(t,.24,.82);
+      visible('menu',bar>0);
+      set(byId('menu'),{opacity:bar,transform:move(0,-36*px*(1-bar))});
+      xform('brand',move(-half-8*unit,y)+size(unit));
+      byId('brand').setAttribute('tabindex',moveTitle<1?'-1':'0');
+
+      // Shrink about the wordmark's left edge so the two words stay together.
+      const shrink=mix(1,.312*unit/letters,moveTitle);
+      const titleX=mix(textX,-half,ramp(t,.235,.87));
+      xform('signature',move(titleX,mix(centerY,y,moveTitle))+size(shrink)+move(-textX,-centerY));
+
+      positionActions(1,1-ramp(t,0,.22),glide,menu);
+      const morph=ramp(glide,.08,.44);
+      visible('starLabel',morph<1);
+      set(byId('starLabel'),{transform:size(1-.72*morph),opacity:1-ramp(morph,0,.55)});
+      visible('gitMark',morph>0);
+      set(byId('gitMark'),{opacity:ramp(morph,.34,1),transform:size(1+.42*(1-glide))});
+      star.classList.toggle('docked',morph>.5);
+      set(star,{'aria-label':morph>.5?'GitHub':'Star Ioom PDF on GitHub',
+        'pointer-events':entering?'none':'auto',tabindex:entering?'-1':'0'});
+    }
+
+    // The interlude is measured in stage units relative to the original floor.
+    const takeoff=6.2, shot=6.99, touchdown=7.42, score=7.94;
+    const jumpHeight=t=>128*bump(t,takeoff,touchdown);
+    // Face the rim at both ends. The ball, paws and feet rotate in the
+    // same plane, with a brief wind-up and a smooth stop at release.
+    function jumpTurn(t){
+      const u=phase(t,takeoff,shot-.045);
+      const turn=2*PI*mix(u,ease(u),.72);
+      const yaw=1.06+turn;
+      return {turn,yaw,behind:C(yaw)<0};
+    }
+    const arc=u=>4*u*(1-u);
+    const bump=(t,a,b)=>arc(phase(t,a,b));
+    const pulse=(t,a,b,c,d)=>ramp(t,a,b)*(1-ramp(t,c,d));
+    const lineUp=(u,v,p)=>u.map((n,i)=>mix(n,v[i],p));
+    function addShape(parent,tag,attrs){
+      const shape=document.createElementNS(svg.namespaceURI,tag);
+      set(shape,attrs);
+      byId(parent).append(shape);
+      return shape;
+    }
+
+    // Use the same oblique projection for the shelves and the stowed book.
+    const shelfPlane={x:45,xx:.78,yx:-.13};
+    xform('shelfFace','matrix('+[shelfPlane.xx,shelfPlane.yx,0,1,shelfPlane.x,0].join(' ')+')');
+    for(const y of [-151,-86,-21]){
+      addShape('cubbies','rect',{x:10,y:y-54,width:136,height:58,rx:5});
+      addShape('cubbies','path',{d:'M11 '+(y-41)+'v-8q0-5 5-5h125q5 0 5 5v50l-8-6v-40H19Z',
+        fill:'#dedede',stroke:'none'});
+      addShape('lips','rect',{x:6,y,width:144,height:8,rx:4});
+    }
+    [[-151,13,[16,13,19,15,17,12,18,19]],
+     [-86,13,[16,21,13,17,19,17]],
+     [-21,13,[15,18,13,20]]].forEach(([y,x,widths],row)=>{
+      widths.forEach((w,i)=>{
+        const h=34+(11*i+row*7)%17, ink=(i+row*2)%5;
+        const fill=['#fff','#ddd','#171717','#fff','#eee'][ink];
+        const stroke=ink===2?'#fff':'#111';
+        addShape('spines','rect',{x,y:y-h,width:w,height:h,rx:3.6,fill});
+        const m=x+w*.5;
+        addShape('spines','path',{d:i%3===0?
+          'M'+m+' '+(y-h+7)+'v18M'+(x+3)+' '+(y-7)+'h'+(w-6):
+          'M'+(x+2)+' '+(y-h+6)+'h'+(w-4)+'m0 4h'+(4-w)+'M'+m+' '+(y-13)+'v6',
+          'stroke-width':2.15,stroke});
+        x+=w;
+      });
+    });
+    for(let i=0;i<4;i++){
+      addShape('spines','rect',{x:88+i%2*4,y:-31-i*10,width:52-i%2*3,height:10,
+        fill:i===2?'#222':'#fff',rx:3.5});
+    }
+    addShape('spines','rect',{x:136,y:-131,width:8,height:45,rx:3,fill:'#ddd'});
+    const rays=byId('puff').cloneNode(true);
+    rays.removeAttribute('display');
+    rays.removeAttribute('id');
+    byId('pops').append(rays);
+    function poof(t,at,x,y,r){
+      const u=phase(t,at,at+.32);
+      if(!u || u===1) return;
+      const k=(.62+.72*(1-(1-u)**3))*r;
+      set(byId('pops'),{display:'inline',opacity:ramp(u,0,.12)*(1-ramp(u,.36,1)),
+        transform:move(x,y)+size(k,k*1.14)});
+    }
+
+    // All animated contact points use the same local coordinates as the props.
+    function library(t,b,x,edge,hands){
+      const shelfX=Math.max(-edge+23,b-276);
+      const enter=ramp(t,.075,.29), gone=ramp(t,4.035,4.145);
+      const zoom=enter*(1+.073*bump(t,.2,.39)+.045*bump(t,3.94,4.06))*(1-gone);
+      xform('shelf',move(shelfX+80,-111)+size(zoom)+move(-80,111));
+      const slot=shelfX+80+(shelfPlane.x+126*shelfPlane.xx-80)*zoom;
+      const slotY=-111+126*shelfPlane.yx*zoom;
+      poof(t,4.07,shelfX+80,-115,2.35);
+      const found=pulse(t,1.53,1.61,1.91,2.07);
+      xform('found',move(slot+13,slotY-30)+pivot(36,0,0)+size(.76*found));
+
+      // Pull the spine forward, rotate the closed volume, then hinge its cover
+      // around the binding. The three original sheet paths slip under that cover.
+      const take=ramp(t,1.83,2.19), put=ramp(t,3.53,3.91);
+      const away=take-put, open=pulse(t,2.13,2.49,3.19,3.53);
+      const bx=mix(slot,x-59,away)+6*arc(away);
+      const by=mix(slotY,-53,away)-4*arc(away);
+      const bookAngle=-7*away+6*open;
+      const project=mix(.07,1,away);
+      const plane='matrix('+[mix(shelfPlane.xx,1,away),shelfPlane.yx*(1-away),0,1,0,0].join(' ')+')';
+      const spine=move(bx,by)+plane+pivot(bookAngle,0,0)+size(zoom*mix(.72,1,away));
+      xform('bookBase',spine+size(project,1));
+      xform('bookTop',spine);
+      xform('cover',size(project*C(PI*open),1));
+      visible('inside',open>.5);
+      visible('bookLabel',open<=.5);
+      visible('bookMark',away>.75);
+      const leftReach=pulse(t,.22,.56,1.31,1.61);
+      const grab=pulse(t,1.35,1.83,3.88,4.12);
+      const free=ramp(t,.11,.48);
+      hands[0]=lineUp([-25,-31],[-43,-23],free);
+      // Sight along the shelves with a paw over the eyes, then point at the book.
+      hands[0]=lineUp(hands[0],[-68-23*ramp(t,.77,1.09),-141+90*ramp(t,.73,1.27)-49*ramp(t,1.27,1.61)],leftReach);
+      hands[0]=lineUp(hands[0],[bx-x+2-40*open,by+13*away],grab);
+      hands[1]=lineUp([28,-31],[15,-29],free);
+      // Lift the bundle clear of the fore-edge before sliding each page
+      // underneath it. The clip belongs to the book, not to a moving sheet.
+      const align=ramp(t,1.86,2.37);
+      const tuck=ramp(t,2.16,2.39);
+      byId('paperWindow').setAttribute('x',mix(x-120,bx+51,tuck));
+      const fan=pulse(t,2.19,2.45,2.81,3.18);
+      let hand;
+      for(let i=0;i<3;i++){
+        const id='sheet'+i;
+        layer(id,'inserts');
+        const u=ramp(t,2.42+.192*i,2.82+.192*i);
+        const targetX=bx+28, targetY=by;
+        const cx=600,cy=920;
+        const px=mix(x+align*(25+(i-1)*9)+4*fan,targetX,u);
+        const py=mix(-36-9*align-7*fan,targetY,u)-8*arc(u);
+        const rotation=(i-1)*12*align*(1-u)+bookAngle*u-9*arc(u);
+        const k=mix(.16,.112,u);
+        set(byId(id),{d:pageOutlines[i],display:u<1?'inline':'none',
+          transform:move(px,py)+pivot(rotation,0,0)+size(k)+move(-cx,-cy),
+          'stroke-width':14,stroke:'#111',fill:'white'});
+        // Press the outside sheet with the paw until the stack is inside.
+        if(i===2) hand=[Math.max(bx+50,px+18)-x,py+9];
+      }
+      const file=pulse(t,1.86,2.37,3.31,3.71);
+      hands[1]=lineUp(hands[1],hand,file);
+      hands[1]=lineUp(hands[1],[34,-26],ramp(t,3.59,4.12));
+    }
+
+    // A tapered diamond net. The impact travels down each cord, then the
+    // bottom of the net swings back before the support retracts.
+    function net(t,front){
+      const dt=t-score, columns=6;
+      function knot(i,j){
+        const v=j/5, u=Math.min(1,(i+(j%2)*.5)/columns);
+        const lag=Math.max(0,dt-.095*v);
+        const bounce=v*Math.exp(-lag*5)*S(lag*22);
+        const width=mix(40,24,v)+6*bounce;
+        const x=(2*u-1)*width+19*bounce;
+        const y=56*v+(front?1:-1)*8*S(PI*u)*(1-v)+27*bounce;
+        return x.toFixed(1)+' '+y.toFixed(1);
+      }
+      let d='';
+      for(let row=0;row<5;row++){
+        for(let i=0;i<columns;i++){
+          if(row%2) d+='M'+knot(i,row+1)+'L'+knot(i,row)+' '+knot(i+1,row+1);
+          else d+='M'+knot(i,row)+'L'+knot(i,row+1)+' '+knot(i+1,row);
+        }
+        d+='M'+knot(0,row)+'L'+knot(0,row+1)+'M'+knot(columns,row)+'L'+knot(columns,row+1);
+      }
+      return d;
+    }
+    function basketball(t,b,x,edge,y,hands,spin){
+      const hoopX=edge-139, hoopY=-185;
+      const enter=ramp(t,4.81,5.29), exit=ramp(t,cheerStart,cheerStart+.265);
+      const show=enter*(1-exit);
+      // Both halves of the rim fold away together at the edge of the window.
+      const rim=move(edge+190*(1-enter)-7*bump(t,5.16,5.4),hoopY)+
+        size((1-exit)*(1+.045*bump(t,cheerStart-.065,cheerStart+.045)))+move(-139,0);
+      xform('basket',rim);
+      xform('swish',rim);
+      visible('basket',show>0);
+      visible('swish',show>0);
+      if(show){
+        byId('meshRear').setAttribute('d',net(t,false));
+        byId('meshFront').setAttribute('d',net(t,true));
+        set(byId('scoreLines'),{opacity:pulse(t,score,score+.055,score+.14,score+.29),
+          transform:size(.75+.4*ramp(t,score,score+.23))});
+      }
+
+      const round=ramp(t,4.11,4.44);
+      const squeeze=bump(t,4,4.16);
+      const ballX=b+50.08+24*round;
+      const boxScale=.16*(1-round)*(1+.12*squeeze);
+      visible('box',round<1);
+      xform('box',move(ballX*scene.fit,scene.floor-63*boxScale*scene.fit)+
+        size(boxScale*scene.fit,boxScale*scene.fit*(1-.18*squeeze)));
+      const collect=ramp(t,4.62,4.97);
+      const dribble=phase(t,4.97,6.07)*2;
+      const rise=ramp(t,6.72,shot);
+      // Two full bounces, each made of two ballistic half arcs.
+      const cycle=dribble%1, bounce=(1-2*Math.abs(cycle-.5))**2;
+      const hit=bell(dribble,.5,.046)+bell(dribble,1.5,.046);
+      const ground=44*ramp(t,4.97,6.07);
+      const squash=1-.15*hit;
+      const radius=23*round*(1+.13*bump(t,4.32,4.56));
+      let cx=mix(ballX, x+74+8*S(PI*dribble),collect);
+      let cy=ground-radius*squash-49*collect*(1-bounce);
+      const gatherBall=ramp(t,6.03,takeoff);
+      const orbit=74*S(spin.yaw);
+      cx=mix(cx,x+orbit,gatherBall);
+      cy=mix(cy,y-68+10*bump(t,6.02,takeoff),gatherBall);
+      const shootX=64, shootY=44-186-jumpHeight(shot);
+      cx=mix(cx,x+shootX,rise);
+      cy=mix(cy,y-186,rise);
+      const u=phase(t,shot,score);
+      if(t>=shot){
+        // Continuous forward travel up to the rim, then the net absorbs
+        // the horizontal velocity as the ball drops through it.
+        cx=mix(shootX,hoopX,u);
+        cy=mix(shootY,hoopY,u)-115*arc(u);
+        if(t>score){
+          const dt=t-score;
+          cx+=13*(1-Math.exp(-dt*34));
+          cy+=dt*435+dt*dt*345;
+        }
+      }
+      const hide=ramp(t,8.19,8.32);
+      const k=radius/23*(1-hide);
+      layer('orb',spin.behind?'behindPlayer':'ballFront');
+      const rotation=95*round+160*dribble+spin.turn*180/PI+220*rise-355*u;
+      set(byId('orb'),{display:k?'inline':'none',transform:move(cx,cy)+size(k/squash,k*squash)+pivot(rotation,0,0),
+        fill:'rgb('+Array(3).fill(Math.round(255*ramp(round,.23,.98))).join(',')+')'});
+      const shadow=1-hide;
+      oval('ballShade',cx,ground,20+22*round+hit*7,4+3*round,shadow*(.32+.55/(1+Math.abs(ground-cy-radius)*.08)));
+      set(byId('bounceLines'),{opacity:hit,transform:move(cx,ground)+size(.9+hit*.23)});
+
+      const catchBall=pulse(t,4.36,4.62,4.96,5.13);
+      const control=pulse(t,4.32,4.62,shot,7.43);
+      const gather=pulse(t,5.89,6.11,shot,7.35);
+      const reachX=cx-x, reachY=cy-y;
+      const flick=ramp(t,shot-.07,shot+.13);
+      const lift=1-ramp(t,shot+.17,touchdown+.21);
+      const guide=clamp(catchBall+gather);
+      const push=pulse(t,4.85,5.04,5.95,6.2);
+      const down=24*bump(cycle,0,.68);
+      const leftHand=[reachX-18,reachY+13];
+      const rightHand=[reachX+13-10*push,reachY+14-37*push-43*bounce+down*push];
+      hands[0]=lineUp([-40+14*S(dribble*2*PI),-24-16*push],leftHand,guide);
+      hands[1]=lineUp([40,-23],rightHand,control);
+      if(t>=shot){
+        hands[0]=lineUp([-40,-24],[46,-173],lift);
+        hands[1]=lineUp([40,-23],[77+5*flick,-172-9*flick],lift);
+      }
+    }
+
+    function present(t){
+      const {bearX,floor,fit,width}=scene;
+      const px=Math.max(width/innerWidth,810/innerHeight);
+      const edge=innerWidth*px/2, top=405-innerHeight*px/2;
+      const menu=menuLayout(px,edge,top);
+      dock(t,px,menu);
+      const settle=1-ramp(t,0,.23);
+      byId('speech').setAttribute('opacity',settle);
+      if(!settle) visible('speech',false);
+      const b=bearX/fit;
+      const libraryEnd=4.44;
+      const step=ramp(t,.32,.79), back=ramp(t,3.87,4.42);
+      const run=ramp(t,4.97,6.07);
+      const stride=step*2+back*2+run*6;
+      const walk=Math.sin(stride*PI);
+      const search=pulse(t,.23,.55,3.71,4.2);
+      const scan=ramp(t,.74,1.28);
+      const found=ramp(t,1.28,1.59);
+      const watch=pulse(t,1.92,2.3,3.46,3.81);
+      const stoop=pulse(t,4.23,4.62,4.68,4.99);
+      const bounce=bell(t,5.245,.092)+bell(t,5.795,.092);
+      const spin=jumpTurn(t);
+      const crouch=bump(t,6.01,takeoff);
+      const air=bump(t,takeoff,touchdown);
+      const land=bump(t,touchdown,touchdown+.24);
+      const follow=ramp(t,5.87,6.12)*(1-ramp(t,8.03,8.29));
+      // Compress on the floor, throw both paws up and settle before the pop.
+      const dip=bump(t,cheerStart-.162,cheerStart);
+      const leap=bump(t,cheerStart,cheerEnd);
+      const cheers=pulse(t,cheerStart-.024,cheerStart+.19,cheerEnd-.13,cheerEnd+.095);
+      const landing=bump(t,cheerEnd,cheerEnd+.17);
+      const snap=ramp(t,vanish-.085,vanish+.02);
+      const arrive=ramp(t,vanish+.11,vanish+.31);
+      const home=t>=vanish+.02;
+      const x=mix(b-15*step+17*back,0,run);
+      const ground=44*run;
+      const y=ground-jumpHeight(t)-79*leap-5*walk*walk;
+      const world=move(0,floor)+size(fit);
+      for(const id of ['courtBack','courtFront']){
+        set(byId(id),{transform:world,display:t<vanish+.34?'inline':'none'});
+      }
+      visible('pops',false);
+      const hands=[[-42,-22],[42,-22]];
+      const extent=edge/fit;
+      for(const id of ['bookBase','bookTop','shelf','found','inserts']) visible(id,t<libraryEnd);
+      if(t<libraryEnd) library(t,b,x,extent,hands);
+      else for(let i=0;i<3;i++) visible('sheet'+i,false);
+      const sport=t>=4.05;
+      for(const id of ['basket','swish','orb','bounceLines']) visible(id,sport);
+      if(sport) basketball(t,b,x,extent,y,hands,spin);
+      else{
+        visible('box',true);
+        xform('box',move(bearX+313*.16*fit,floor-63*.16*fit)+size(.16*fit));
+        oval('ballShade',b+50.4,0,20,4,.93);
+      }
+      visible('boxContact',false);
+      const sparkle=pulse(t,cheerStart+.06,cheerStart+.18,cheerEnd-.19,cheerEnd-.04);
+      set(byId('hooray'),{display:sparkle?'inline':'none',opacity:sparkle,
+        transform:move(x,y-166)+size(.82+.22*leap)});
+      poof(t,vanish-.05,0,-38,2.07);
+
+      // A single silhouette snaps out at centre, then pops into the island.
+      const reveal=ramp(t,vanish-.075,vanish+.24);
+      const islandH=menu.height*(.38+.62*reveal);
+      const islandW=mix(islandH,menu.width,reveal)*(1+.018*bump(t,vanish+.17,vanish+.36));
+      visible('island',reveal>0);
+      set(byId('island'),{x:-islandW/2,y:menu.islandY-islandH/2,width:islandW,
+        height:islandH,rx:Math.min(islandH/2,dockPose.radius*px),opacity:reveal});
+      const sizeOut=(1+.09*bump(t,vanish-.17,vanish-.07))*(1-snap);
+      const k=home?dockPose.bh*px/1018*(arrive+.13*bump(t,vanish+.22,vanish+.43)):.16*fit*sizeOut;
+      const posX=home?(dockPose.bx-innerWidth/2)*px-24*k:x*fit;
+      const posY=home?menu.islandY+509*k:floor+(y-81.44)*fit+509*k;
+      if(home) byId('bear').setAttribute('filter','url(#rim)');
+      else byId('bear').removeAttribute('filter');
+      xform('bear',move(posX,posY)+size(k)+move(-600,-1148));
+      const [initialYaw,initialUp,tilt,nod,eyes]=gaze;
+      const faceRight=ramp(t,3.81,4.28);
+      const look=initialYaw*settle-search*(.85-.49*watch)+
+        faceRight*(1.06-.34*stoop)+spin.turn-.94*ramp(t,8.02,8.28)-.12*cheers;
+      const up=initialUp*settle+search*(.86-1.65*scan+.69*found-.65*watch)
+        -1.06*stoop-.46*pulse(t,4.05,4.34,5.65,6.04)-.25*bounce+follow*(.9+.3*bump(t,shot,score));
+      const lean=-4*search-5*(scan-found)+11*stoop+3*bounce+5*walk-7*air-4*leap;
+      const stretch=1-.17*(scan-found)-.20*stoop-.075*bounce-.22*crouch+.06*air-.17*land-.19*dip+.065*leap-.14*landing;
+      const neck=tilt*settle+search*(4-10*scan+10*found)+7*watch+8*stoop-12*follow+9*cheers;
+      const blink=1-.96*(bell(t,.27,.05)+bell(t,1.44,.043)+bell(t,3.48,.05)+bell(t,4.36,.045)+bell(t,touchdown+.055,.05));
+      xform('upper',move(600,1060)+pivot(lean,0,0)+size(1/Math.sqrt(stretch),stretch)+move(-600,-1060));
+      xform('chest',around(603,970,size(1-.13*S(look)**2,1)));
+      face(duration,home ? .12 : look,up,0,0,0,0,0,home?3:neck,nod*settle,mix(1,eyes,settle)*blink);
+      const smile=pulse(t,cheerStart+.065,cheerStart+.135,cheerEnd-.09,cheerEnd+.025);
+      visible('happyEyes',smile>0);
+      if(smile>0){
+        byId('happyEyes').setAttribute('opacity',smile);
+        for(const eye of ['eye0','eye1']) byId(eye).setAttribute('opacity',1-smile);
+      }
+      const rear=ramp(-C(look),0,.5);
+      visible('tail',rear>0);
+      if(rear) oval('tail',603-176*S(look),1010,62*rear,59*rear);
+      const contact=1-snap;
+      const floorY=floor+ground*fit;
+      oval('ambient',x*fit,floorY,117*fit,21*fit,.36*contact);
+      oval('contact',x*fit,floorY,(55+10*air+12*leap)*fit,9*fit,(.69-.54*(air+leap))*contact);
+      for(let j=0;j<2;j++){
+        const side=j*2-1, foot=side*walk;
+        const forward=side*S(run*6*PI-.82)*S(run*PI);
+        const twist=S(spin.turn);
+        const hop=Math.max(0,foot)*113+air*(54-side*42*C(spin.turn))+leap*(j?46:-9);
+        const fx=603+side*((112+74*air)*C(spin.turn)+178*leap)-90*twist+mix(foot*75,forward*169,S(PI*run));
+        const fy=1102-hop;
+        const hip=603+side*96*C(spin.turn);
+        byId('leg'+j).setAttribute('d','M'+hip+' 978 Q'+(mix(hip,fx,.5)+60*air)+' '+(1050-hop*.66)+' '+fx+' '+fy);
+        xform('foot'+j,move(fx,fy)+pivot(foot*19+air*(j?21:-37)-side*48*leap,0,0));
+        oval(j?'rightContact':'leftContact',x*fit+(fx-600)*k,floorY,110*k,21*k,
+          .92*contact*clamp(1-hop/115-(air+leap)*8));
+        const a='arm'+j,h='hand'+j;
+        if(home){
+          layer(a,'elbows'); layer(h,'paws');
+          byId(a).removeAttribute('transform');
+          const hx=603+side*263;
+          set(byId(a),{d:'M'+(603+side*140)+' 854 Q'+(603+side*248)+' 971 '+hx+' 1016','stroke-width':119});
+          xform(h,move(hx,1016)+pivot(-side*13,0,0)+size(.68,1.18));
+        }else{
+          const behind=spin.behind;
+          layer(a,behind || (!j && t>6.76 && t<touchdown+.16)?'behindPlayer':'storyArms');
+          layer(h,behind?'behindPlayer':'storyHands');
+          const armX=x+side*22*C(spin.turn)+lean*.47,armY=y-46*stretch;
+          const [dx,dy]=lineUp(hands[j],[side*(92-8*leap),-106-30*leap+(j?5:-6)],cheers);
+          const hx=x+dx, hy=y+dy;
+          const out=side*(9+16*cheers+6*search+44*(1-j)*pulse(t,.35,.57,1.18,1.48));
+          const extend=pulse(t,6.78,shot,shot+.16,touchdown+.19);
+          const ex=mix(armX,hx,.52)+out+52*extend,ey=mix(armY,hy,.53)+10;
+          const local=move(x,y-81.44)+size(sizeOut)+move(-x,-y+81.44);
+          set(byId(a),{d:'M'+armX+' '+armY+' Q'+ex+' '+ey+' '+hx+' '+hy,
+            transform:local,'stroke-width':18.8,stroke:'#000',fill:'none','stroke-linecap':'round'});
+          xform(h,local+move(hx,hy)+pivot(-side*14*(1-settle)+17*walk,0,0)+size(.16*mix(.76,1,settle),.16));
+        }
+      }
+    }
+    // Share the same presenter and island across the menu and the reader.
+    let dockPose, reader=null;
+    function drawReader(p){
+      reader=p;
+      visible('backdrop',!p);
+      visible('sleeves',!!p?.sleeves);
+      if(p?.sleeves){
+        // Undo the bear's pose to bring screen-space wrist positions into
+        // the same local space as the torso, before the rim is drawn.
+        set(byId('sleeves'),{d:p.sleeves,transform:
+          move(624,639)+size(1018/p.bh)+pivot(-p.tilt,0,0)+move(-p.bx,-p.by)});
+      }
+      byId('island').style.opacity=p?p.cover:'';
+      for(const id of ['menu','signature','star']) byId(id).style.opacity=p?1-p.fade:'';
+      for(let j=0;j<2;j++){
+        const hide=p && (j?p.right:p.left)>.01;
+        for(const id of ['arm'+j,'hand'+j]) byId(id).style.visibility=hide?'hidden':'';
+      }
+      if(!p){
+        present(pageLength);
+        return;
+      }
+      const px=Math.max(scene.width/innerWidth,810/innerHeight);
+      const x=(p.bx-innerWidth/2)*px, y=405+(p.by-innerHeight/2)*px;
+      const k=p.bh*px/1018;
+      set(byId('island'),{x:-p.width*px/2,y:405+(p.top-innerHeight/2)*px,
+        width:p.width*px,height:p.height*px,rx:p.radius*px});
+      xform('bear',move(x,y)+pivot(p.tilt,0,0)+size(k)+move(-624,-639));
+      readerFace(1-.96*bell(standing%4.7,1.87,.063));
+    }
+    function readerFace(blink){
+      const {look,rest,reach,stride}=reader;
+      const yaw=.12+look-.58*rest+rest*(motion.matches?0:.19*S(standing*1.35));
+      face(duration,yaw,-.70*reach-.18*rest,0,0,0,0,0,
+        3+look*8-7*rest+stride*3,6*S(standing*2.6),blink);
+      for(let j=0;j<2;j++){
+        const step=(j*2-1)*stride;
+        const x=603+(j*2-1)*112+step*63, y=1102-90*Math.max(0,step);
+        byId('leg'+j).setAttribute('d','M'+(603+(j*2-1)*96)+' 978 Q'+x+' 1040 '+x+' '+y);
+        xform('foot'+j,move(x,y)+pivot(step*18,0,0));
+      }
+    }
+
+    // Keep the presenter attentive without moving the feet or the menu.
+    let standing=0;
+    function presenterTick(now){
+      standing+=Math.max(0,Math.min(.08,(now-last)/1000));
+      last=now;
+      const blink=1-.96*bell(standing%4.7,1.87,.063);
+      if(reader) readerFace(blink);
+      else face(duration,.12,0,0,0,0,0,0,(3+1.8*S(standing*1.5)),6*S(standing*2.6),blink);
+      frame=requestAnimationFrame(presenterTick);
+    }
+    function finishPage(down){
+      pause();
+      entering=false;
+      pageTime=down?pageLength:0;
+      if(down){
+        present(pageLength);
+        if(!motion.matches){
+          standing=0;
+          last=performance.now();
+          frame=requestAnimationFrame(presenterTick);
+        }
+      }else{
+        resetMenu();
+        draw(duration);
+        beginIdle();
+      }
+      notifyPage();
+    }
+    function pageTick(now){
+      const delta=Math.max(0,Math.min(.08,(now-last)/1000));
+      last=now;
+      pageTime+=delta;
+      if(pageTime>=pageLength) return finishPage(true);
+      present(pageTime);
+      frame=requestAnimationFrame(pageTick);
+    }
+    function navigate(down){
+      if(reader) return;
+      if(!down){
+        if(entering || pageTime) finishPage(false);
+        return;
+      }
+      if(!ready() || pageTime) return;
+      if(motion.matches) return finishPage(true);
+      pause();
+      entering=true;
+      notifyPage();
+      last=performance.now();
+      frame=requestAnimationFrame(pageTick);
+    }
+    let wheelTotal=0, wheelLast=0;
+    function handleWheel(e){
+      if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const now=performance.now();
+      if(now-wheelLast>160) wheelTotal=0;
+      wheelLast=now;
+      if(!ready() || pageTime || e.deltaY<=0){wheelTotal=0;return}
+      wheelTotal+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+      if(wheelTotal>=24){
+        navigate(true);
+        wheelTotal=0;
+      }
+    }
+    function handleKey(e){
+      if(e.altKey||e.metaKey||e.ctrlKey||e.repeat) return;
+      if(e.target.closest('button, #star') && ['Enter','Space'].includes(e.code)) return;
+      if(['PageDown','ArrowDown','End'].includes(e.code)) navigate(true);
+      else if(e.target.closest('#brand') && ['Space','Enter'].includes(e.code)) navigate(false);
+      else if(e.code==='Space' && e.shiftKey) return;
+      else if(e.code==='Space' && ready()) navigate(true);
+      else if(e.code==='Space'||e.code==='Enter') toggle();
+      else return;
+      e.preventDefault();
+    }
+
+    let time=0, frame=0, last=0, playing=false, idling=false;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    function fit() {
+      const w=Math.max(460,Math.min(1440,810*innerWidth/innerHeight));
+      scene=layout(w);
+      svg.setAttribute('viewBox',[-w/2,0,w,810].join(' '));
+      draw(time);
+      placeBubble();
+      if(idling) idlePose();
+      else if(motion.matches && time===duration && topic>=0 && !pageTime) stillThought();
+      if(pageTime || entering) present(pageTime);
+      if(reader) drawReader(reader);
+    }
+    function pause(){
+      cancelAnimationFrame(frame);
+      idling=false;
+      playing=false;
+    }
+    function seek(t){
+      pause();
+      if(pageTime || entering){
+        pageTime=0;
+        entering=false;
+        resetMenu();
+        notifyPage();
+      }
+      time=Math.max(0,Math.min(duration,t));
+      draw(time);
+    }
+    function tick(now){
+      time=Math.min(duration,time+Math.max(0,Math.min(.08,(now-last)/1000)));
+      last=now;
+      draw(time);
+      if(time<duration) frame=requestAnimationFrame(tick);
+      else {
+        playing=false;
+        beginIdle();
+        svg.dispatchEvent(new Event('complete'));
+      }
+    }
+    function play(){
+      if(playing) return;
+      if(time>=duration) seek(0);
+      playing=true;
+      last=performance.now();
+      frame=requestAnimationFrame(tick);
+    }
+    function toggle(){
+      if(!entering && !pageTime) playing?pause():play();
+    }
+    window.ioom={setThoughts,play,pause,seek,toggle,duration,navigate,handleKey,handleWheel,drawReader,get actionPose(){return actionPose},get dockPose(){return dockPose},get settled(){return !entering && pageTime===pageLength},get page(){return pageTime||entering?2:1},get time(){return time},get playing(){return playing}};
+    const star=byId('star');
+    // Returning from GitHub can leave both focus and hover on the link.
+    // Restore the light button immediately, until the pointer leaves it.
+    star.addEventListener('click',event=>{
+      star.classList.add('resting');
+      if(event.detail>0) star.blur();
+    });
+    svg.addEventListener('pointermove',event=>{
+      if(star.classList.contains('resting') && !star.contains(event.target))
+        star.classList.remove('resting');
+    });
+    svg.addEventListener('click',event=>{
+      if(!event.target.closest('#star,#brand')) toggle();
+    });
+    window.addEventListener('resize',fit);
+    window.addEventListener('keydown',handleKey);
+    window.addEventListener('wheel',handleWheel,{passive:false});
+    let swipe;
+    window.addEventListener('touchstart',event=>{
+      const point=event.touches[0];
+      swipe=event.touches.length===1 && ready() && !pageTime ? [point.clientX,point.clientY] : null;
+    },{passive:true});
+    window.addEventListener('touchcancel',()=>{swipe=null});
+    window.addEventListener('touchend',event=>{
+      if(!swipe) return;
+      const point=event.changedTouches[0], dy=swipe[1]-point.clientY;
+      if(dy>36 && dy>Math.abs(swipe[0]-point.clientX)){
+        if(event.cancelable) event.preventDefault();
+        navigate(true);
+      }
+      swipe=null;
+    },{passive:false});
+    byId('brand').addEventListener('click',()=>navigate(false));
+    motion.addEventListener('change',()=>{
+      if(!motion.matches){
+        if(!pageTime && !entering && time===duration){
+          last=performance.now();
+          beginIdle();
+        }else if(pageTime===pageLength && !entering){
+          last=performance.now();
+          frame=requestAnimationFrame(presenterTick);
+        }
+        return;
+      }
+      if(entering) finishPage(true);
+      else if(!pageTime){seek(duration);beginIdle()}
+      else {pause();present(pageLength);if(reader) drawReader(reader)}
+    });
+    fit();
+    if(motion.matches) seek(duration);
+    else play();
+  })();
+  ]]></script>
+</svg>

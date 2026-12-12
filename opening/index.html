@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" data-dark="#000000" data-light="#ffffff">
+<script src="../theme.js?v=24"></script>
+<title>Ioom PDF</title>
+<link rel="icon" href="../favicon.ico?v=11" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="../assets/favicon.png?v=11" type="image/png" sizes="64x64">
+  <link rel="icon" href="../assets/ioom-logo.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=11" sizes="180x180">
+<style>
+  * { box-sizing: border-box; }
+  html, body { overscroll-behavior: none; overflow: hidden; }
+  body { margin: 0; background: white; }
+  object { position: fixed; inset: 0; width: 100%; height: 100%; }
+</style>
+<link rel="preload" href="fonts/ioom-regular.woff?v=29" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ioom-semibold.woff?v=19" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="intro.css?v=29">
+</head>
+<body>
+<div id="talk" hidden>
+  <div id="words" aria-live="polite"><span id="explanation"></span></div>
+</div>
+<object type="image/svg+xml" data="ioom.svg?v=29" aria-label="Ioom PDF"></object>
+<button id="next" type="button" aria-label="下一页" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m5 8.5 7 7 7-7"/>
+  </svg>
+</button>
+<button id="theme-toggle" type="button" data-i18n-aria-label="darkMode" aria-pressed="false" hidden>
+  <svg class="theme-ring" viewBox="-27 -27 54 54" aria-hidden="true">
+    <circle r="25" fill="white" stroke="black" stroke-width="2.8"/>
+  </svg>
+  <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path class="moon" d="M21 14C17 15.6 13.8 14.8 11.5 12.3Q8 8.5 10.1 3C3.8 4.3 1 10.3 4 16.1C7.5 22.7 18.1 22.6 21 14Z"/>
+    <path class="sun" d="M11.8 7.2C5.4 7.1 5.8 17.1 12.2 16.9C18.6 16.7 18.3 7.1 11.8 7.2ZM12 1.4L12.2 3.7M19.6 4.6L18 6.2M22.5 12L20.3 12.2M19.4 19.6L17.8 18M12 22.6L11.9 20.2M4.4 19.4L6 17.8M1.4 12L3.7 11.9M4.7 4.4L6.2 6.1"/>
+  </svg>
+</button>
+<div class="lang" inert>
+  <button id="langToggle" type="button" aria-expanded="false" aria-controls="languages" aria-labelledby="langAction langName">
+    <span id="langAction" class="sr-only" data-i18n="language"></span>
+    <svg class="globe" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13 2.3C6 1 1.5 6.1 2 12.3C2.2 17.8 6.4 22 12.4 21.8C18.6 21.7 22 17.6 21.8 11.4C21.6 6 17.2 2.2 11.7 2.1M11 2.6C6.4 7.3 6.9 17.5 11.6 21.5M13 2.6C17.1 6.5 17.5 17.2 12.8 21.3M2.6 11.8Q10.8 12.6 21 11.3"/>
+    </svg>
+    <span id="langName"></span>
+  </button>
+  <div id="languages" role="group" aria-labelledby="langAction" hidden>
+    <svg class="menu-edge" preserveAspectRatio="none" viewBox="0 0 152 146" aria-hidden="true">
+      <path d="M18 3Q78 .5 136 3Q149 3 149 17Q151 73 149 131Q149 144 134 143Q68 145 15 143Q2 143 3 129Q1 75 3 16Q3 2 21 3Z"/>
+    </svg>
+    <button type="button" data-lang="zh"><span data-i18n="languageZH"></span></button>
+    <button type="button" data-lang="en"><span data-i18n="languageEN"></span></button>
+    <button type="button" data-lang="ja"><span data-i18n="languageJA"></span></button>
+  </div>
+</div>
+<p id="summary" hidden><span></span></p>
+<main id="lesson" hidden>
+  <div id="spread">
+    <figure>
+      <button id="preview" type="button" aria-haspopup="dialog">
+        <span class="stack" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <img id="paper" width="1067" height="1380" alt="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m10-6v6h-6"/></svg>
+      </button>
+      <figcaption><a id="credit" target="_blank" rel="noopener"></a><span> · </span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption>
+    </figure>
+    <svg class="sketch" viewBox="0 0 122 66" aria-hidden="true">
+      <path pathLength="1" d="M3 33C16 45 52 53 63 33C76 9 51 6 47 26C42 56 88 54 112 23"/>
+      <path pathLength="1" d="M92 27Q105 26 113 21Q110 31 108 42"/>
+    </svg>
+    <section id="result">
+      <div class="tools">
+        <button type="button" aria-controls="out" data-format="md" aria-pressed="true">Markdown</button>
+        <button type="button" aria-controls="out" data-format="json" aria-pressed="false">JSON</button>
+      </div>
+      <pre id="out" tabindex="0" lang="en"><code></code></pre>
+      <div id="hint"></div>
+    </section>
+  </div>
+  <footer>
+    <nav id="samples" data-i18n-aria-label="chooseSample">
+      <button type="button" data-sample="fedbat"><span data-i18n="twoColumns"></span></button>
+      <button type="button" data-sample="kass"><span data-i18n="authors"></span></button>
+      <button type="button" data-sample="scan"><span data-i18n="ocr"></span></button>
+      <button type="button" data-sample="table"><span data-i18n="tables"></span></button>
+      <button type="button" data-sample="figure"><span data-i18n="figures"></span></button>
+      <button type="button" data-sample="algorithm"><span data-i18n="pseudocode"></span></button>
+    </nav>
+  </footer>
+</main>
+<dialog id="zoom" aria-labelledby="source" aria-describedby="credits">
+  <div id="leaf" tabindex="0">
+    <button id="magnify" type="button" aria-pressed="false"><img alt="" id="full" draggable="false"></button>
+  </div>
+  <svg id="reach" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g id="leftGrip" opacity="0">
+      <g class="glove" stroke="#101011" fill="#fff" stroke-width="2.8">
+        <path class="palm"/>
+        <path class="creases" fill="none" stroke-width="2.2"/>
+        <path d="M25 4 Q24 -5 18 -7" fill="none"/>
+        <path transform="scale(-1 1)" d="M-29-15Q-32-19-27-24L-10-32Q-5-34-3-29L-2-26Q-1-23-6-21L-23-12Q-27-10-29-15Z"/>
+      </g>
+    </g>
+  </svg>
+  <div id="readerTools" class="tools">
+    <button type="button" data-view="md" aria-controls="reading">Markdown</button>
+    <button type="button" data-view="json" aria-controls="reading">JSON</button>
+  </div>
+  <article id="reading" lang="en" tabindex="0"></article>
+  <div id="remark">
+    <span id="remarkText"></span>
+    <svg viewBox="0 0 20 24" aria-hidden="true">
+      <path d="M5 3Q10 6 14 7M2 12L12 12M6 21L14 17"/>
+    </svg>
+  </div>
+  <button id="dismiss" type="button" autofocus>
+    <svg viewBox="0 0 100 82" aria-hidden="true">
+      <path d="M43 40L57 40L56 78L44 78Z" fill="white" stroke="none"/>
+      <path d="M34 79Q50 76 65 79M39 74L36 71M61 74L65 71" stroke="white" stroke-width="2.3"/>
+      <rect x="3" y="4" width="94" height="43" rx="11" fill="white" stroke="none"/>
+      <rect x="6.5" y="7.5" width="87" height="36" rx="8" stroke="#111" stroke-width="1.7"/>
+      <path d="M34 25H16M23 18L16 25L23 32" stroke="#111" stroke-width="2.5"/>
+    </svg>
+    <span id="backLabel"></span>
+  </button>
+  <p id="credits" class="sr-only"><span id="citation"></span> · <span id="source"></span> · <span id="byline"></span> CC BY 4.0</p>
+</dialog>
+
+<template id="ink">
+  <svg class="ring" aria-hidden="true" viewBox="0 0 160 50" preserveAspectRatio="none">
+    <path pathLength="1" d="M118 5C77 -1 7 3 3 25C-1 48 71 51 120 43C160 37 166 20 146 12C124 2 83 4 65 7"/>
+  </svg>
+</template>
+<template id="extracts">
+<code id="fedbat-md"><span class="demo-token-heading">## 2. Preliminaries</span>
+
+… Denoting the objective function of the <span class="demo-token-math">$k$</span>-th client as <span class="demo-token-math">$F_{k}$</span>, FL can be formulated as
+
+<span class="demo-token-math">$$</span>
+<span class="demo-token-math">\min _{\mathbf{w}}F(\mathbf{w})<wbr>=\sum^{N}_{k=1}p_{k}F_{k}(\mathbf{w}),</span>
+<span class="demo-token-math">\tag{1}</span>
+<span class="demo-token-math">$$</span></code>
+<code id="fedbat-json">{
+  <span class="demo-token-key">"regions": </span>[
+    {
+      <span class="demo-token-key">"bounds": </span>[
+        [55.44, 68.773912],
+        [80.80519680000003, 10.747724800000015]
+      ],
+      <span class="demo-token-key">"pageIndex": </span>2
+    }
+  ],
+  <span class="demo-token-key">"text": </span><span class="demo-token-math">"2. Preliminaries"</span>
+}</code>
+<code id="kass-md"><span class="demo-token-heading"># Ten Simple Rules for Effective Statistical Practice</span>
+
+<span class="demo-token-math">**Authors**</span> Robert E. Kass&lt;sup&gt;1&lt;/sup&gt;, Brian S. Caffo&lt;sup&gt;2&lt;/sup&gt;, Marie Davidian&lt;sup&gt;3&lt;/sup&gt;, Xiao-Li Meng&lt;sup&gt;4&lt;/sup&gt;, Bin Yu&lt;sup&gt;5&lt;/sup&gt;, Nancy Reid&lt;sup&gt;6, \*&lt;/sup&gt;
+
+<span class="demo-token-math">**Affiliations**</span>
+
+- <span class="demo-token-math">**1.**</span> Department of Statistics, Machine Learning Department, and Center for the Neural Basis of Cognition, Carnegie Mellon University, Pittsburgh, Pennsylvania, United States of America</code>
+<code id="kass-json">{
+  <span class="demo-token-key">"title": </span>{
+    <span class="demo-token-key">"regions": </span>[
+      {
+        <span class="demo-token-key">"bounds": </span>[
+          [200.01250000000002, 108.24860939999996],
+          [329.9516497499999, 22.480112400000053]
+        ],
+        <span class="demo-token-key">"pageIndex": </span>0
+      },
+      {
+        <span class="demo-token-key">"bounds": </span>[
+          [200.01250000000002, 133.25073440999995],
+          [65.36032680000002, 22.480112400000053]
+        ],
+        <span class="demo-token-key">"pageIndex": </span>0
+      }
+    ],
+    <span class="demo-token-key">"text": </span><span class="demo-token-math">"Ten Simple Rules for Effective Statistical Practice"</span>
+  }
+}</code>
+<code id="scan-md">They do so for three main reasons: (1) Further information may contribute to a better understanding of the study.</code>
+<code id="scan-json">{
+  <span class="demo-token-key">"index": </span>1,
+  <span class="demo-token-key">"readingBands": </span>[
+    {
+      <span class="demo-token-key">"bounds": </span>[
+        [0, 0],
+        [612, 792]
+      ]
+    }
+  ],
+  <span class="demo-token-key">"size": </span>[612, 792],
+  <span class="demo-token-key">"usedOCR": </span><span class="demo-token-math">true</span>
+}</code>
+<code id="table-md"><span class="demo-token-heading">Table 1. The test accuracy of all methods on four datasets.</span>
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;&lt;/th&gt;
+      &lt;th colspan="3"&gt;N = 30&lt;/th&gt;
+      &lt;th colspan="3"&gt;N = 100&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;&lt;/th&gt;
+      &lt;th&gt;IID&lt;/th&gt;
+      &lt;th&gt;Non-IID-1&lt;/th&gt;
+      &lt;th&gt;Non-IID-2&lt;/th&gt;
+      &lt;th&gt;IID&lt;/th&gt;
+      &lt;th&gt;Non-IID-1&lt;/th&gt;
+      &lt;th&gt;Non-IID-2&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;th colspan=&quot;7&quot;&gt;FMNIST with CNN&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FedAvg (McMahan et al., 2017)&lt;/td&gt;&lt;td&gt;&lt;strong&gt;92.5&lt;/strong&gt; (±0.1)&lt;/td&gt;&lt;td&gt;&lt;u&gt;90.7&lt;/u&gt; (±0.1)&lt;/td&gt;&lt;td&gt;&lt;u&gt;88.9&lt;/u&gt; (±0.2)&lt;/td&gt;&lt;td&gt;&lt;strong&gt;92.0&lt;/strong&gt; (±0.1)&lt;/td&gt;&lt;td&gt;&lt;u&gt;90.5&lt;/u&gt; (±0.2)&lt;/td&gt;&lt;td&gt;&lt;u&gt;88.7&lt;/u&gt; (±0.2)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SignSGD (Bernstein et al., 2018)&lt;/td&gt;&lt;td&gt;91.3 (±0.1)&lt;/td&gt;&lt;td&gt;86.5 (±1.0)&lt;/td&gt;&lt;td&gt;78.9 (±1.3)&lt;/td&gt;&lt;td&gt;90.3 (±0.1)&lt;/td&gt;&lt;td&gt;88.2 (±0.2)&lt;/td&gt;&lt;td&gt;80.5 (±1.0)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;EF-SignSGD (Karimireddy et al., 2019)&lt;/td&gt;&lt;td&gt;&lt;u&gt;92.3&lt;/u&gt; (±0.1)&lt;/td&gt;&lt;td&gt;90.5 (±0.1)&lt;/td&gt;&lt;td&gt;88.6 (±0.2)&lt;/td&gt;&lt;td&gt;91.3 (±0.1)&lt;/td&gt;&lt;td&gt;89.7 (±0.1)&lt;/td&gt;&lt;td&gt;87.4 (±0.1)&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</code>
+<code id="table-json">{
+  <span class="demo-token-key">"kind":</span> "table",
+  <span class="demo-token-key">"table":</span> {
+    <span class="demo-token-key">"columnCount":</span> 7,
+    <span class="demo-token-key">"rows":</span> [
+      {
+        <span class="demo-token-key">"cells":</span> [
+          {
+            <span class="demo-token-key">"columnSpan":</span> 1,
+            <span class="demo-token-key">"runs":</span> []
+          },
+          {
+            <span class="demo-token-key">"columnSpan":</span> 3,
+            <span class="demo-token-key">"runs":</span> [
+              {
+                <span class="demo-token-key">"isBold":</span> false,
+                <span class="demo-token-key">"isUnderlined":</span> false,
+                <span class="demo-token-key">"text":</span> "N = 30"
+              }
+            ]
+          },
+          {
+            <span class="demo-token-key">"columnSpan":</span> 3,
+            <span class="demo-token-key">"runs":</span> [
+              {
+                <span class="demo-token-key">"isBold":</span> false,
+                <span class="demo-token-key">"isUnderlined":</span> false,
+                <span class="demo-token-key">"text":</span> "N = 100"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}</code>
+<code id="figure-md">![<span class="demo-token-heading">Figure 1. An illustration of the t-th round within the FedBAT framework.</span>](li24ca-assets/p2-figure-c79b26e378bfabef33a9c743.svg)
+
+Figure 1. An illustration of the $t$-th round within the FedBAT framework.</code>
+<code id="figure-json">{
+  <span class="demo-token-key">"kind":</span> "figure",
+  <span class="demo-token-key">"bounds":</span> [
+    [
+      70,
+      65
+    ],
+    [
+      454,
+      170
+    ]
+  ],
+  <span class="demo-token-key">"captionBounds":</span> [
+    [
+      54.938,
+      247.7997888000001
+    ],
+    [
+      487.2452248448001,
+      30.421865599999933
+    ]
+  ],
+  <span class="demo-token-key">"text":</span> "Figure 1. An illustration of the t-th round within the FedBAT framework. ① downlink: the server sends model parameters wt to clients; ② local training: clients train the model updates (mt+1 and αt+1) via learnable binarization; ③ uplink: clients upload their binary model updates (¯ mt+1 and αt+1) to the server. ④ model aggregation: the server aggregates binary model updates to generate wt+1."
+}</code>
+<code id="algorithm-md"><span class="demo-token-heading">Algorithm 1 Federated Binarization-Aware Training</span>
+
+<span class="step" style="--indent:5ch">`1:` Input: the iteration rounds $R$; the local steps $\tau$; the local warm-up ratio $\varphi$, the coefficient of the step size $\rho$.
+</span><span class="step" style="--indent:5ch">`2:` function server($R$)
+</span><span class="step" style="--indent:9ch">`3:`     Initialize global model parameters with $\mathbf{w}_{0}$.
+</span><span class="step" style="--indent:9ch">`4:`     for $t=0$ to $R-1$ do
+</span><span class="step" style="--indent:13ch">`5:`         Send global model parameters $\mathbf{w}_{t}$ to clients.
+</span><span class="step" style="--indent:13ch">`6:`         Get model updates ($\bar{\mathbf{m}}_{t+1}$, $\alpha _{t+1}$) from clients.
+</span><span class="step" style="--indent:13ch">`7:`         Aggregate binary model updates by Eq.11.
+</span><span class="step" style="--indent:9ch">`8:`     end for
+</span><span class="step" style="--indent:5ch">`9:` end function</span></code>
+<code id="algorithm-json">{
+  <span class="demo-token-key">"kind":</span> "algorithm",
+  <span class="demo-token-key">"algorithmLines":</span> [
+    {
+      <span class="demo-token-key">"label":</span> "2:",
+      <span class="demo-token-key">"indentation":</span> 0,
+      <span class="demo-token-key">"text":</span> "function server(R)"
+    },
+    {
+      <span class="demo-token-key">"label":</span> "3:",
+      <span class="demo-token-key">"indentation":</span> 1,
+      <span class="demo-token-key">"text":</span> "Initialize global model parameters with w0."
+    },
+    {
+      <span class="demo-token-key">"label":</span> "4:",
+      <span class="demo-token-key">"indentation":</span> 1,
+      <span class="demo-token-key">"text":</span> "for t= 0 to R−1 do"
+    },
+    {
+      <span class="demo-token-key">"label":</span> "5:",
+      <span class="demo-token-key">"indentation":</span> 2,
+      <span class="demo-token-key">"text":</span> "Send global model parameters wt to clients."
+    },
+    {
+      <span class="demo-token-key">"label":</span> "6:",
+      <span class="demo-token-key">"indentation":</span> 2,
+      <span class="demo-token-key">"text":</span> "Get model updates (¯mt+1, αt+1) from clients."
+    },
+    {
+      <span class="demo-token-key">"label":</span> "7:",
+      <span class="demo-token-key">"indentation":</span> 2,
+      <span class="demo-token-key">"text":</span> "Aggregate binary model updates by Eq.11."
+    },
+    {
+      <span class="demo-token-key">"label":</span> "8:",
+      <span class="demo-token-key">"indentation":</span> 1,
+      <span class="demo-token-key">"text":</span> "end for"
+    },
+    {
+      <span class="demo-token-key">"label":</span> "9:",
+      <span class="demo-token-key">"indentation":</span> 0,
+      <span class="demo-token-key">"text":</span> "end function"
+    }
+  ]
+}</code>
+</template>
+<script src="../locales/zh.js?v=17"></script>
+<script src="../locales/en.js?v=17"></script>
+<script src="../locales/ja.js?v=17"></script>
+<script src="../language.js?v=17"></script>
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/katex.min.js"></script>
+<script src="reader.js?v=25"></script>
+<script src="thoughts.js?v=28"></script>
+<script src="intro.js?v=29"></script>
+<script>
+const stage = document.querySelector('object');
+const next = document.getElementById('next');
+let initialized=false;
+function connect(){
+  if(initialized) return;
+  const player = stage.contentWindow.ioom;
+  if (!player) return;
+  initialized=true;
+  setupIntro(stage,player);
+  const update = () => { next.hidden = player.playing || player.time < player.duration || player.page===2; };
+  next.onclick = () => player.navigate(true);
+  stage.contentDocument.documentElement.addEventListener('complete',update);
+  stage.contentDocument.documentElement.addEventListener('pagechange',update);
+  stage.contentWindow.addEventListener('click',update);
+  stage.contentWindow.addEventListener('keyup',update);
+
+  update();
+}
+stage.addEventListener('load',connect);
+if(stage.contentWindow?.ioom) connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+/* Maple Mono NF CN subsets, renamed under the SIL OFL (fonts/OFL.txt). */
+@font-face {
+  font-family:"Ioom Site Mono"; font-style:normal; font-weight:400;
+  src:url("fonts/ioom-regular.woff?v=29") format("woff"); font-display:swap;
+}
+@font-face {
+  font-family:"Ioom Site Mono"; font-style:normal; font-weight:600;
+  src:url("fonts/ioom-semibold.woff?v=19") format("woff"); font-display:swap;
+}
+:root {
+  --mono:"Ioom Site Mono","Maple Mono NF CN","Maple Mono CN","Maple Mono",monospace;
+  font-family:var(--mono); color:#161616;
+}
+[hidden] { display:none!important }
+button { color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent }
+button { border:0; padding:0; background:none }
+a { color:inherit; text-underline-offset:3px }
+:is(main,dialog,#talk,.lang) svg {
+  display:block; width:20px; height:20px; fill:none; stroke:currentColor;
+  stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round;
+}
+#talk {
+  position:fixed; overflow:hidden; color:#eee; z-index:2; pointer-events:none;
+  display:flex; align-items:center; padding:0 22px 0 79px;
+  font:13px/1.52 var(--mono); text-wrap:pretty;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #words .glyph, #zoom.ready #remarkText .glyph { animation:ink 90ms ease-out var(--delay) both }
+  @keyframes ink { from { opacity:0 } to { opacity:1 } }
+}
+#lesson {
+  --top:180px; position:fixed; inset:var(--top) 0 0; overflow-y:auto;
+  display:flex; flex-direction:column; gap:18px; overscroll-behavior:contain;
+  opacity:0; transform:translateY(16px); transition:opacity .18s,transform .22s,top .45s;
+}
+#lesson.shown { opacity:1; transform:none; transition:opacity .55s .22s,transform .65s .16s,top .48s }
+#spread {
+  display:grid; grid-template-columns:42% 14% 44%; align-items:center;
+  width:min(960px,88vw); margin:auto; min-height:340px; flex:1;
+}
+figure { margin:0; text-align:center; min-width:0 }
+#preview {
+  position:relative; display:block; margin:auto;
+  width:min(90%,max(210px,39vh),368px);
+  transform:rotate(-2.8deg); transition:transform .35s;
+}
+#preview .stack, #preview .stack span, #preview .previous {
+  position:absolute; inset:0; pointer-events:none;
+}
+#preview .stack { z-index:-1 }
+#preview .stack span, #paper, #preview .previous {
+  background:#fff; box-shadow:0 0 0 1px #21191116,0 3px 8px #17130c0b;
+}
+#preview .stack span:nth-child(1) { transform:translate(2%,2%) rotate(8deg); box-shadow:0 7px 20px #17130c17,0 0 0 1px #21191112 }
+#preview .stack span:nth-child(2) { transform:translate(-2%,1.4%) rotate(-3deg) }
+#preview .stack span:nth-child(3) { transform:translate(3%,.6%) rotate(4deg) }
+#preview .stack span:nth-child(4) { transform:translate(-1.2%,-1.2%) rotate(7deg) }
+#preview .stack span:nth-child(5) { transform:translate(.7%,1.7%) rotate(.7deg) }
+#preview .stack span:nth-child(6) { transform:translate(1%,-.4%) rotate(3deg) }
+#paper, #preview .previous {
+  display:block; width:100%; height:auto; padding:2.3% 1.3%; pointer-events:none;
+  box-shadow:0 0 0 1px #0d0c0a12,0 8px 24px #19151110,0 2px 5px #17130c0b;
+}
+#paper { position:relative }
+#preview svg {
+  z-index:3; width:34px; height:34px; position:absolute; bottom:7%; right:6%; padding:8px;
+  background:#fff; border-radius:50%; box-shadow:0 1px 8px #0002;
+}
+#preview:hover,#preview:focus-visible { transform:rotate(0) scale(1.022) }
+#preview:hover svg { color:white; background:black }
+figcaption { color:#747474; margin:28px auto 0; font:12px/1.5 var(--mono); text-wrap:balance }
+figcaption a { text-decoration:none }
+figcaption a:hover { text-decoration:underline }
+#spread .sketch path { stroke-dasharray:1 }
+#spread .sketch { width:78%; height:auto; justify-self:center; transform:translate(-5%,-35%) rotate(-7deg); stroke-width:2.5 }
+#result { --read:clamp(168px,39vh,350px); min-height:calc(var(--read) + 94px); font:14px/1.7 var(--mono); min-width:0; padding-left:12px; color:#292929 }
+.tools { position:relative; display:flex; align-items:center; gap:6px; color:#737373; margin-bottom:20px }
+.tools button:first-child { margin-left:-10px }
+.tools button { position:relative; padding:0 10px; height:40px; cursor:pointer; touch-action:manipulation; font-size:16px; font-weight:500 }
+.tools [aria-pressed="true"],.tools button:hover { color:#101010 }
+.tools [aria-pressed="true"]::after {
+  content:""; position:absolute; height:3px; left:7px; right:7px; bottom:2px; pointer-events:none;
+  background:#161616; border-radius:94% 42% 66% 62%; transform:rotate(-1.5deg);
+}
+#out {
+  margin:0; max-height:var(--read); overflow-y:auto;
+  white-space:pre-wrap; overflow-wrap:anywhere; scrollbar-width:thin; scrollbar-color:#ccc transparent;
+}
+#out,#out code { font:inherit; font-variant-ligatures:none }
+#algorithm-md .step {
+  display:block; padding-left:var(--indent); text-indent:calc(-1 * var(--indent));
+}
+#out.more { mask-image:linear-gradient(#000 calc(100% - 32px),transparent) }
+.demo-token-heading,.demo-token-key { color:#000; font-weight:650 }
+.demo-token-math { color:#080808; word-break:break-all }
+#hint { font:12px/1.5 var(--mono); color:#757575; margin-top:20px }
+footer {
+  width:min(1080px,90vw); align-self:center; display:flex; justify-content:center;
+  align-items:center; margin-bottom:max(4vh,16px,env(safe-area-inset-bottom));
+}
+#samples {
+  display:flex; gap:clamp(23px,3.1vw,54px); align-items:center;
+  justify-content:center; flex-wrap:wrap; row-gap:6px;
+}
+#samples button,#languages button {
+  position:relative; font-weight:500; color:#666; white-space:nowrap;
+}
+#samples button { font-size:15px; min-height:42px; min-width:58px; padding-inline:8px }
+#samples button:hover,#samples [aria-pressed="true"],
+#languages button:hover,#languages [aria-pressed="true"] { color:#111 }
+#samples .ring,#languages .ring {
+  position:absolute; pointer-events:none; top:50%; left:50%;
+  width:calc(100% + 18px); height:44px; transform:translate(-50%,-50%) rotate(-3deg);
+  stroke-width:2; display:none;
+}
+#samples [aria-pressed="true"] .ring,#languages [aria-pressed="true"] .ring { display:block }
+#samples button:nth-child(even) .ring { transform:translate(-50%,-50%) rotate(2deg) }
+.sr-only {
+  position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
+}
+.lang { position:fixed; z-index:3; visibility:hidden; opacity:0; font-size:14px; color:#191919 }
+.lang[inert] { pointer-events:none }
+#langToggle {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  gap:calc(7px * var(--expand)); width:100%; height:100%; border-radius:99px;
+}
+#langToggle .theme-ring {
+  position:absolute; left:50%; translate:-50% 0; width:auto; height:100%; stroke:none;
+  pointer-events:none;
+}
+#langName {
+  max-width:calc(64px * var(--expand)); opacity:var(--expand); overflow:hidden; white-space:nowrap;
+}
+#langToggle .globe { flex:none; width:var(--globe); height:var(--globe); transform:rotate(-9deg) }
+#langToggle:hover .globe { transform:rotate(13deg) }
+#languages {
+  position:absolute; top:calc(100% + 6px); left:50%; translate:-50% 0; width:152px; padding:11px 18px;
+  display:grid; justify-items:center; transform-origin:50% 0;
+}
+#languages.above { top:auto; bottom:calc(100% + 6px); transform-origin:50% 100% }
+#languages .menu-edge {
+  position:absolute; inset:0; width:100%; height:100%; fill:white; stroke-width:1.8;
+  filter:drop-shadow(2px 3px 0 #161616); pointer-events:none;
+}
+#languages button { height:41px; width:100%; color:#666 }
+#languages .ring { width:92%; height:36px; stroke-width:2 }
+:is(.lang,#samples) button:focus-visible { outline:1px dashed currentColor; outline-offset:3px }
+@media(prefers-reduced-motion:no-preference) {
+  .lang .globe { transition:transform .22s ease }
+  #languages { animation:unfold .19s cubic-bezier(.2,.8,.3,1.3) }
+  .ring path { stroke-dasharray:1; animation:draw-ring .46s cubic-bezier(.32,.07,.48,.95) both }
+  #languages .ring path { animation-delay:.1s }
+  @keyframes draw-ring { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+  @keyframes unfold { from { opacity:0; transform:translateY(-3px) rotate(-2deg) scale(.88) } }
+}
+@media(min-width:1060px) and (max-width:1230px) {
+  :lang(en) #samples { gap:24px }
+  :lang(en) #samples button { font-size:14px }
+}
+@media(max-width:1059px) {
+  #preview { width:min(88%,max(192px,33vh),318px) }
+  #result { --read:32vh; font-size:13px }
+  #samples { column-gap:20px }
+  #samples button { font-size:14px }
+  footer { margin-bottom:18px }
+}
+@media(max-width:780px) {
+  #spread { grid-template-columns:44% 10% 46%; width:91vw }
+  #samples button { font-size:13px }
+  #result { padding-left:5px }
+  #preview { width:min(90%,max(160px,30vh)) }
+  #samples { gap:4px }
+}
+@media(max-width:660px) {
+  #lesson { gap:16px }
+  #spread {
+    display:flex; flex-direction:column; justify-content:space-evenly; width:88vw;
+    min-height:unset; flex:1 0 auto; gap:17px; padding-top:2px;
+  }
+  #spread .sketch { display:none }
+  #preview { width:clamp(120px,22vh,235px) }
+  figcaption { font-size:10px; margin-top:14px }
+  #preview svg { width:27px; height:27px; padding:6px }
+  #result { min-height:0; width:min(100%,420px); padding:0; font-size:12px; line-height:1.55 }
+  .tools { margin-bottom:9px }
+  .tools button { font-size:14px; height:30px }
+  #out { height:clamp(112px,17vh,190px); max-height:none }
+  #hint { margin-top:7px; font-size:11px }
+  footer { margin-bottom:max(6px,env(safe-area-inset-bottom)) }
+  #samples { width:100%; justify-content:space-evenly; gap:4px }
+  #samples button { font-size:clamp(11px,3.3vw,14px); padding-inline:4px; min-height:36px; text-wrap:balance; line-height:1.2 }
+  #samples .ring { height:39px }
+  .lang { font-size:12px }
+}
+@media(max-height:590px) {
+  #lesson { gap:10px }
+}
+@media(prefers-reduced-motion:reduce) {
+  #lesson,#lesson.shown,#preview { transition:none }
+}
+
+/* The dialog stays clear. The black surface grows from the live SVG beneath it. */
+#zoom {
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  padding:0; margin:0; border:none; background:transparent; color:white; overflow:hidden;
+  overscroll-behavior:none;
+}
+#zoom::backdrop { background:transparent }
+#zoom #reach {
+  position:absolute; inset:0; width:100%; height:100%; stroke:none; stroke-width:0;
+  pointer-events:none; overflow:visible;
+}
+#leaf {
+  position:absolute; top:0; left:0; background:white; overflow:auto; scrollbar-width:none;
+  transform-origin:center; will-change:transform; overscroll-behavior:contain;
+  border-radius:var(--page-radius,0);
+}
+#leaf::-webkit-scrollbar { display:none }
+#magnify { display:block; width:100%; cursor:zoom-in }
+#magnify[aria-pressed=true] { cursor:zoom-out }
+#full { display:block; width:100%; padding:2.3% 1.3%; user-select:none }
+#readerTools {
+  position:absolute; top:var(--tools-top); left:calc(52% + 6px); color:#aaa; margin:0;
+}
+#readerTools button:hover, #readerTools button[aria-pressed=true] { color:white }
+#readerTools button[aria-pressed=true]::after { background:white }
+#reading pre { margin:0; font:inherit; white-space:pre-wrap; overflow-wrap:anywhere }
+#reading pre code { font:inherit }
+#reading pre span { color:#fff }
+#reading {
+  position:absolute; left:52%; right:7%; top:var(--text-center); max-height:var(--text-height);
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#666 transparent;
+  padding:6px; font:clamp(15px,1.24vw,21px)/1.8 var(--mono); color:#e4e4e4;
+  overflow-wrap:anywhere; text-wrap:pretty;
+}
+#reading > :first-child { margin-top:0 }
+#reading > :last-child { margin-bottom:0 }
+#reading :is(h1,h2) {
+  color:white; font-size:clamp(23px,2.16vw,40px); font-weight:600;
+  line-height:1.36; margin:0 0 1.1em; text-wrap:balance;
+}
+#reading sup { font-size:.68em }
+#reading strong { color:white; font-weight:600 }
+#reading ul { padding-left:0; list-style:none }
+#reading math { font-size:1.16em; color:white }
+#reading math[display=block] { margin:1.55em 0 .65em; font-size:1.4em }
+#reading img { aspect-ratio:auto 454 / 170; display:block; width:100%; background:white; padding:14px }
+#reading table { border-collapse:collapse; font-size:clamp(11px,.89vw,16px); width:100%; text-align:center }
+#reading :is(th,td) { padding:.58em .35em; border-bottom:1px solid #444; line-height:1.4 }
+#reading th { color:white; font-weight:600; border-color:#999 }
+#reading td:first-child { text-align:left; min-width:9ch }
+#reading td:not(:first-child) { min-width:7ch; overflow-wrap:normal; text-wrap:wrap }
+#reading :is(th,td):not(:first-child) { padding-inline:.17em }
+#reading .step-line { display:flex; gap:.9em; margin:.42em 0; font-size:.89em }
+#reading .step-line code { font:inherit; color:#aaa; flex:none }
+#reading .step-line > span { padding-left:var(--level) }
+#remark {
+  position:absolute; right:var(--remark-right); bottom:var(--remark-bottom);
+  max-width:calc(49% - var(--remark-right)); transform:translateY(50%);
+  display:flex; align-items:center; gap:10px; pointer-events:none;
+  font:clamp(13px,1.1vw,17px)/1.6 var(--mono); text-align:right; text-wrap:balance;
+}
+#remark svg { flex:none; width:18px; height:22px; stroke-width:2.2 }
+#zoom:not(.ready) #remark { visibility:hidden }
+#dismiss {
+  position:absolute; color:#111; transform-origin:50% 97%;
+  font:600 clamp(13px,1.1vw,17px)/1 var(--mono);
+}
+#dismiss svg { width:100%; height:100%; }
+#backLabel { position:absolute; inset:0 0 38% 22%; display:grid; place-items:center }
+@media(prefers-reduced-motion:no-preference) {
+  #zoom.ready #dismiss:hover { rotate:5deg }
+  #zoom.ready #dismiss { transition:rotate .25s cubic-bezier(.2,.8,.35,1.5) }
+  #zoom.ready #remark svg { animation:speak .36s ease-out both }
+  @keyframes speak {
+    from { opacity:0; transform:translateX(5px) scale(.4) }
+    65% { transform:scale(1.12) }
+  }
+}
+#zoom :focus-visible { outline:1px dashed #ccc; outline-offset:-2px }
+#zoom:not(.ready) :is(#leaf,#reading,#readerTools,#dismiss) { pointer-events:none }
+#preview.taken { visibility:hidden }
+
+/* Behind the transparent SVG, the existing text is occluded by the live silhouette. */
+body:has(#zoom[open]) #talk { z-index:auto; background:#000; border-radius:32px }
+body:has(#zoom[open]) #lesson { transition:none; overflow:visible }
+
+#summary {
+  position:fixed; left:50%; transform:translateX(-50%); margin:clamp(18px,3.5vh,38px) 0 0;
+  width:max-content; max-width:92vw; text-align:center; text-wrap:balance; color:#555;
+  font:clamp(14px,1.08vw,18px)/1.8 var(--mono); white-space:pre-line;
+}
+.lang:has(#langToggle[aria-expanded=true]) + #summary span { opacity:0 }
+@media(prefers-reduced-motion:no-preference) {
+  #summary span { transition:opacity .3s ease }
+  .lang:has(#langToggle[aria-expanded=true]) + #summary span { transition-duration:.09s }
+}
+#next {
+  position:fixed; left:50%; bottom:max(18px,env(safe-area-inset-bottom));
+  transform:translateX(-50%); width:48px; height:48px; border-radius:50%;
+  display:grid; place-items:center; color:#292929;
+}
+#next svg { width:26px; height:26px }
+#next:hover, #next:focus-visible { color:#000; background:#f4f4f4 }
+#theme-toggle {
+  position:fixed; z-index:3; left:0; top:0; width:54px; height:54px;
+  display:grid; place-items:center; border-radius:50%; visibility:hidden;
+}
+#theme-toggle svg { grid-area:1 / 1; pointer-events:none }
+.theme-ring { width:100%; height:100% }
+.theme-icon { width:24px; height:24px }
+:is(#theme-toggle,#next):focus-visible { outline:2px dashed currentColor; outline-offset:3px }
+#theme-toggle[aria-pressed=false] .sun, #theme-toggle[aria-pressed=true] .moon { display:none }
+@media(prefers-reduced-motion:no-preference) {
+  #theme-toggle .theme-icon { transition:rotate .26s ease }
+  #theme-toggle:hover .theme-icon { rotate:-18deg }
+  #next { animation:enter .4s ease-out }
+  #next svg { animation:nudge 2s .35s ease-in-out infinite }
+  @keyframes enter { from { opacity:0; translate:0 -5px } }
+  @keyframes nudge {
+    0%, 48%, 100% { transform:translateY(0) }
+    20% { transform:translateY(6px) }
+    35% { transform:translateY(-1px) }
+  }
+}
+/* Invert each surface, including the transparent top-layer dialog. Keep the
+   original PDF and figure pixels, including their annotation colors. */
+[data-theme=dark] body { background:#000 }
+[data-theme=dark] :is(object, #next, #summary, #talk, .lang, #theme-toggle, #lesson, #zoom),
+[data-theme=dark] :is(#lesson, #zoom) img,
+[data-theme=dark] #preview .stack { filter:invert(1) }
+[data-theme=dark] #leaf { background:#000; outline:1px solid #333; outline-offset:-1px }
+[data-theme=dark] #full { background:white }
+[data-theme=dark] #reading img { outline:1px solid #ddd; outline-offset:-1px }
