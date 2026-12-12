@@ -1,6 +1,30 @@
-# Ioom PDF website
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/ioom-pdf-logo-dark.png">
+    <img src="docs/images/ioom-pdf-logo.png" width="144" height="144" alt="Ioom PDF logo, a black bear holding papers beside a small black cube">
+  </picture>
+</p>
 
-The static website for [Ioom PDF](https://github.com/theorionaltas/ioom-pdf) includes an animated SVG introduction and six PDF extraction examples in Chinese, English and Japanese.
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/ioom-pdf-wordmark-dark.png">
+    <img src="docs/images/ioom-pdf-wordmark.png" width="190" height="45" alt="Ioom PDF">
+  </picture>
+</h1>
+
+<p align="center">
+  <strong>The interactive website for <a href="https://github.com/theorionaltas/ioom-pdf">Ioom PDF</a></strong><br>
+  Follow a paper from its annotated PDF page to Markdown and JSON.<br>
+  <a href="https://github.com/Paper-Ioom/ioom-pdf-site/tree/v0.1">v0.1</a> · <a href="#local-preview">Local preview</a> · <a href="#editing">Editing</a> · <a href="#license">License</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/site.gif" width="864" alt="The bear files three pages, scores a basket and opens a side-by-side paper and Markdown view.">
+</p>
+
+Choose Chinese, English or Japanese on the opening screen. Scroll down or press ↓ to enter the examples. Select a paper, switch between Markdown and JSON, then open the annotated page to compare it with the rendered result.
+
+The six examples cover columns and equations, author affiliations, OCR, tables, figures and pseudocode. Everything runs from bundled examples. The website does not upload or parse visitor files. The animation follows the system preference for reduced motion.
 
 ## Local preview
 
@@ -18,6 +42,12 @@ Open [the homepage](http://127.0.0.1:8000/). To preview a language, add `?lang=z
 - `opening/thoughts.js` holds the bear’s three-line remarks in each language. The benchmark remarks use the engine’s v0.1.9 measurements.
 - `opening/intro.js` and `locales/` contain the homepage and example copy.
 - `opening/reader.js` renders the bundled excerpts with Marked and KaTeX.
+
+## License
+
+Original website materials are covered by the [Ioom PDF Website License](LICENSE). Private, noncommercial evaluation of unmodified copies is permitted. Contact the rights holder before adapting, publishing or distributing them.
+
+The website version is independent of the parser version. The [engine](https://github.com/theorionaltas/ioom-pdf) and the logo and wordmark artwork sourced from it retain their [MIT terms](docs/images/LICENSE).
 
 ## Credits
 
