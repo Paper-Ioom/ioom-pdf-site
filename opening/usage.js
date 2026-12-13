@@ -3,7 +3,7 @@ function setupUsage(stage,say,sound,keyClick,reduced){
   const $=id=>document.getElementById(id);
   const commands=$('commands'), picture=$('usageFigure'), toggle=$('usageToggle');
   const desk=$('desk'), talk=$('talk'), tabs=[...document.querySelectorAll('[data-recipe]')];
-  const repository='https://github.com/theorionaltas/ioom-pdf';
+  const repository='https://github.com/Paper-Ioom/ioom-pdf';
   const cli='.build/release/ioom-pdf ../paper.pdf';
   const shell=[
     ['clone','git clone -b '+engineTag+' '+repository+'.git','folder',1500],

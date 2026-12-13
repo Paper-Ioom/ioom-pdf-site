@@ -246,7 +246,7 @@
     }
     #star.resting #capsule { transition: none; }
   </style>
-  <a id="star" href="https://github.com/theorionaltas/ioom-pdf" target="_blank" rel="noopener noreferrer"
+  <a id="star" href="https://github.com/Paper-Ioom/ioom-pdf" target="_blank" rel="noopener noreferrer"
      aria-label="Star Ioom PDF on GitHub" display="none">
     <g id="starLabel">
     <rect id="capsule" x="-115" y="-25" width="230" height="50" rx="25"/>

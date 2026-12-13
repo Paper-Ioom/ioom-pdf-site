@@ -74,7 +74,7 @@ function drawComparison(topic,delay=0){
   const sheet=$('sheet'), table=sheet.querySelector('table');
   $('benchTitle').textContent=data.title;
   $('conditions').textContent=data.setup;
-  $('method').href='https://github.com/theorionaltas/ioom-pdf/blob/'+engineTag+'/docs/benchmark.md#'+data.anchor;
+  $('method').href='https://github.com/Paper-Ioom/ioom-pdf/blob/'+engineTag+'/docs/benchmark.md#'+data.anchor;
   const dense=data.rows.length>4;
   table.classList.toggle('dense',dense);
   table.classList.toggle('coverage',topic==='coverage');

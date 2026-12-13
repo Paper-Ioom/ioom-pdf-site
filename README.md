@@ -13,7 +13,7 @@
 </h1>
 
 <p align="center">
-  <strong>The interactive website for <a href="https://github.com/theorionaltas/ioom-pdf">Ioom PDF</a></strong><br>
+  <strong>The interactive website for <a href="https://github.com/Paper-Ioom/ioom-pdf">Ioom PDF</a></strong><br>
   Follow a paper from its annotated PDF page to Markdown and JSON.<br>
   <a href="https://paper-ioom.github.io/ioom-pdf-site/">Visit the site</a> · <a href="https://github.com/Paper-Ioom/ioom-pdf-site/tree/v0.5">v0.5</a> · <a href="#local-preview">Local preview</a> · <a href="#editing">Editing</a> · <a href="#license">License</a>
 </p>
@@ -44,7 +44,7 @@ Open [the homepage](http://127.0.0.1:8000/). To preview a language, add `?lang=z
 - `opening/thoughts.js` holds the bear’s three-line remarks in each language. The benchmark remarks use the engine’s v0.2 measurements.
 - `opening/intro.js` and `locales/` contain the homepage and example copy.
 - `opening/reader.js` renders the bundled excerpts with Marked and KaTeX.
-- `opening/comparison.js` holds the engine tag, ODL scores, five rounds of paper regression checks, JSON export timings and the local LiteParse comparison. Update it alongside [the engine benchmark logs](https://github.com/theorionaltas/ioom-pdf/blob/v0.2/docs/benchmark.md).
+- `opening/comparison.js` holds the engine tag, ODL scores, five rounds of paper regression checks, JSON export timings and the local LiteParse comparison. Update it alongside [the engine benchmark logs](https://github.com/Paper-Ioom/ioom-pdf/blob/v0.2/docs/benchmark.md).
 - `opening/comparison.js` and `opening/engine.js` guide the benchmark and architecture tours.
 - `opening/usage.js` runs the terminal simulation and handles command copying.
 - `opening/sound.js` generates the sound effects in the browser.
@@ -53,7 +53,7 @@ Open [the homepage](http://127.0.0.1:8000/). To preview a language, add `?lang=z
 
 Original website materials are covered by the [Ioom PDF Website License](LICENSE). Private, noncommercial evaluation of unmodified copies is permitted. Contact the rights holder before adapting, publishing or distributing them.
 
-The website version is independent of the parser version. The [engine](https://github.com/theorionaltas/ioom-pdf) and the logo and wordmark artwork sourced from it retain their [MIT terms](docs/images/LICENSE).
+The website version is independent of the parser version. The [engine](https://github.com/Paper-Ioom/ioom-pdf) and the logo and wordmark artwork sourced from it retain their [MIT terms](docs/images/LICENSE).
 
 ## Credits
 
