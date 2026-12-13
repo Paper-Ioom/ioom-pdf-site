@@ -16,15 +16,60 @@
   body { margin: 0; background: white; }
   object { position: fixed; inset: 0; width: 100%; height: 100%; }
 </style>
-<link rel="preload" href="fonts/ioom-regular.woff?v=29" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ioom-regular.woff?v=46" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/ioom-semibold.woff?v=19" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="intro.css?v=29">
+<link rel="stylesheet" href="intro.css?v=52">
+<link rel="stylesheet" href="engine.css?v=44">
+<link rel="stylesheet" href="usage.css?v=52">
 </head>
 <body>
 <div id="talk" hidden>
+  <svg id="desk" viewBox="-11 0 154 92" aria-hidden="true">
+    <!-- The head paths are shared with the opening bear. -->
+    <g stroke="white" stroke-width="2.55" fill="black">
+      <!-- Oblique projection: across (1, 3/8), away (1, -1/8).
+           The desk is 22 units above the floor, the chair seat 12. -->
+      <g stroke-width="2.4">
+        <path d="M100 55V66M76 58V69M100 69V79.5M127 66V76" stroke-width="3.5"/>
+        <path d="M98 54L102 28Q103 23 108 25L130 33Q135 35 134 41L131 65Z" fill="#444"/>
+        <path d="M111 32L125 37Q129 38 128 43L126 56" fill="none" stroke="#aaa" stroke-width="2"/>
+        <path d="M72 56.5L99 53.125L131 65.125V69.125L104 72.5L72 60.5Z"/>
+        <path d="M72 56.5L104 68.5L131 65.125M104 68.5V72.5" fill="none"/>
+      </g>
+      <path d="M83 54Q71 53 70 62L69 68C68 76 79 76 80 69L81 64L87 64Z"/>
+      <path d="M78 37C72 44 72 53 72 58Q72 64 86 65L83 71C82 79 91 80 92 72L93 67C110 67 111 51 98 38Z"/>
+      <path d="M8 58V77H13V59M40.5 72V89H45.5V72M97 64V82H102V63"/>
+      <path d="M104 60L107 61V65L43 73L3 58V54L67 46L71 47.5"/>
+      <path d="M3 54L43 69L107 61M43 69V73"/>
+      <path d="M50 54L67 52L91 61L74 63Z" fill="white" stroke-width="3.5"/>
+      <path d="M55 54L77 62M62 53L84 61M68 55L58 56M75 58L65 59M82 60L72 61" stroke="black" stroke-width="1.4"/>
+      <path class="far-paw" d="M83 41Q77 45 68 45C60 45 59 55 68 55Q75 56 80 51"/>
+      <g class="desk-head">
+        <g transform="translate(53 -2.5) scale(.053)">
+          <g class="bear-shape" stroke-width="69" paint-order="stroke"/>
+          <g class="bear-face" stroke="none"/>
+        </g>
+      </g>
+      <path class="near-paw" d="M97 51Q93 55 86 53C80 52 76 53 76 58C76 62 81 63 87 63Q99 65 102 55"/>
+      <path class="enter-lines" d="M60 41L57 38M64 39L63 35" fill="none" stroke-width="2.2"/>
+      <!-- The iMac faces the bear. The viewer sees the curved shell, vents and handle. -->
+      <g transform="translate(-5 0) scale(.92 1)">
+        <path d="M24 53L22 56L45 64L60 62L58 50Z"/>
+        <path d="M45 57L45 64M51 56L52 60" stroke-width="1.8"/>
+        <path d="M27 17C26 9 33 8 42 10L48 13L46 18"/>
+        <path d="M27 16L39 13Q43 12 48 14L61 18Q66 20 66 26L64 51Q64 56 59 57L46 60L26 54Z" fill="white"/>
+        <path d="M43 59L61 53L62 24Q61 21 57 20L40 16Z" stroke="#222" stroke-width="2"/>
+        <path d="M10 39C11 21 22 12 36 15L53 19Q59 20 58 27L54 53Q53 60 47 60L26 55Q8 51 10 39Z" fill="#777"/>
+        <path d="M53 19C40 16 30 28 30 43Q30 54 40 58" fill="none" stroke="#ddd" stroke-width="2"/>
+        <path d="M19 27L27 29M17 31L25 33M16 35L24 37M16 39L23 41" stroke="#222" stroke-width="1.9"/>
+        <path d="M40 29L51 32M39 33L50 36M38 37L49 40" stroke="#222" stroke-width="1.8"/>
+        <circle class="power-light" cx="43" cy="45" r="2.5" fill="white" stroke="none"/>
+      </g>
+    </g>
+  </svg>
   <div id="words" aria-live="polite"><span id="explanation"></span></div>
 </div>
-<object type="image/svg+xml" data="ioom.svg?v=29" aria-label="Ioom PDF"></object>
+<object type="image/svg+xml" data="ioom.svg?v=52" aria-label="Ioom PDF"></object>
 <button id="next" type="button" aria-label="下一页" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="m5 8.5 7 7 7-7"/>
@@ -37,6 +82,13 @@
   <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
     <path class="moon" d="M21 14C17 15.6 13.8 14.8 11.5 12.3Q8 8.5 10.1 3C3.8 4.3 1 10.3 4 16.1C7.5 22.7 18.1 22.6 21 14Z"/>
     <path class="sun" d="M11.8 7.2C5.4 7.1 5.8 17.1 12.2 16.9C18.6 16.7 18.3 7.1 11.8 7.2ZM12 1.4L12.2 3.7M19.6 4.6L18 6.2M22.5 12L20.3 12.2M19.4 19.6L17.8 18M12 22.6L11.9 20.2M4.4 19.4L6 17.8M1.4 12L3.7 11.9M4.7 4.4L6.2 6.1"/>
+  </svg>
+</button>
+<button id="sound-toggle" type="button" data-i18n-aria-label="soundEffects" aria-pressed="false" hidden>
+  <svg class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 9 7 8.8 12.1 4.2Q11.8 12 12 19.8L7 15.2 3 15Z"/>
+    <path class="waves" d="M15.6 8.4Q19.1 12 15.5 15.7M18.6 5.3Q25 12 18.5 18.8"/>
+    <path class="mute" d="m16.4 9.6 4.9 5m-.1-5.1-4.8 5.1"/>
   </svg>
 </button>
 <div class="lang" inert>
@@ -58,41 +110,137 @@
 </div>
 <p id="summary" hidden><span></span></p>
 <main id="lesson" hidden>
-  <div id="spread">
-    <figure>
-      <button id="preview" type="button" aria-haspopup="dialog">
-        <span class="stack" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-        </span>
-        <img id="paper" width="1067" height="1380" alt="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m10-6v6h-6"/></svg>
+  <section class="slide" id="demo" data-i18n-aria-label="examples" tabindex="-1">
+    <div id="spread">
+      <figure>
+        <button id="preview" type="button" aria-haspopup="dialog">
+          <span class="stack" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <img id="paper" width="1067" height="1380" alt="">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m10-6v6h-6"/></svg>
+        </button>
+        <figcaption><a id="credit" target="_blank" rel="noopener"></a><span> · </span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption>
+      </figure>
+      <svg class="sketch" viewBox="0 0 122 66" aria-hidden="true">
+        <path pathLength="1" d="M3 33C16 45 52 53 63 33C76 9 51 6 47 26C42 56 88 54 112 23"/>
+        <path pathLength="1" d="M92 27Q105 26 113 21Q110 31 108 42"/>
+      </svg>
+      <section id="result">
+        <div class="tools">
+          <button type="button" aria-controls="out" data-format="md" aria-pressed="true">Markdown</button>
+          <button type="button" aria-controls="out" data-format="json" aria-pressed="false">JSON</button>
+        </div>
+        <pre id="out" tabindex="0" lang="en"><code></code></pre>
+        <div id="hint"></div>
+      </section>
+    </div>
+    <footer>
+      <nav id="samples" class="choices" data-i18n-aria-label="chooseSample">
+        <button type="button" data-sample="fedbat"><span data-i18n="twoColumns"></span></button>
+        <button type="button" data-sample="kass"><span data-i18n="authors"></span></button>
+        <button type="button" data-sample="scan"><span data-i18n="ocr"></span></button>
+        <button type="button" data-sample="table"><span data-i18n="tables"></span></button>
+        <button type="button" data-sample="figure"><span data-i18n="figures"></span></button>
+        <button type="button" data-sample="algorithm"><span data-i18n="pseudocode"></span></button>
+      </nav>
+      <button id="toBench" class="page-turn" type="button" data-i18n-aria-label="benchmarks" aria-controls="benchmarks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8.5 7 7 7-7"/></svg>
       </button>
-      <figcaption><a id="credit" target="_blank" rel="noopener"></a><span> · </span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption>
-    </figure>
-    <svg class="sketch" viewBox="0 0 122 66" aria-hidden="true">
-      <path pathLength="1" d="M3 33C16 45 52 53 63 33C76 9 51 6 47 26C42 56 88 54 112 23"/>
-      <path pathLength="1" d="M92 27Q105 26 113 21Q110 31 108 42"/>
-    </svg>
-    <section id="result">
-      <div class="tools">
-        <button type="button" aria-controls="out" data-format="md" aria-pressed="true">Markdown</button>
-        <button type="button" aria-controls="out" data-format="json" aria-pressed="false">JSON</button>
+    </footer>
+  </section>
+  <section class="slide" id="benchmarks" data-i18n-aria-label="benchmarks" tabindex="-1" hidden>
+    <button id="toDemo" class="page-turn" type="button" data-i18n-aria-label="viewExamples" aria-controls="demo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8.5 7 7 7-7"/></svg>
+    </button>
+    <div id="sheet">
+      <header>
+        <h2 id="benchTitle"></h2>
+        <span id="conditions"></span>
+        <a id="method" target="_blank" rel="noopener">
+          <span data-i18n="rawData"></span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15Q9 8 15 3M5 4L15 3 14 13"/></svg>
+        </a>
+      </header>
+      <table aria-labelledby="benchTitle conditions" aria-describedby="benchNote"></table>
+      <p id="benchNote"></p>
+    </div>
+    <footer>
+      <nav class="choices" data-i18n-aria-label="benchmarks">
+        <button type="button" data-bench="quality"><span data-i18n="quality"></span></button>
+        <button type="button" data-bench="exports"><span data-i18n="exports"></span></button>
+        <button type="button" data-bench="local"><span data-i18n="local"></span></button>
+      </nav>
+      <button id="toEngine" class="page-turn" type="button" data-i18n-aria-label="inside" aria-controls="engine">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8.5 7 7 7-7"/></svg>
+      </button>
+    </footer>
+  </section>
+  <section class="slide" id="engine" data-i18n-aria-label="inside" tabindex="-1" hidden>
+    <button id="backToBench" class="page-turn" type="button" data-i18n-aria-label="benchmarks" aria-controls="benchmarks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8.5 7 7 7-7"/></svg>
+    </button>
+    <div id="studio">
+      <div id="diagram" role="group"></div>
+    </div>
+    <footer>
+      <nav class="choices" data-i18n-aria-label="inside">
+        <button type="button" aria-controls="diagram" data-map="frameworks"><span data-i18n="frameworks"></span></button>
+        <button type="button" aria-controls="diagram" data-map="architecture"><span data-i18n="architecture"></span></button>
+        <button type="button" aria-controls="diagram" data-map="workflow"><span data-i18n="workflow"></span></button>
+      </nav>
+      <button id="toUsage" class="page-turn" type="button" data-i18n-aria-label="usage" aria-controls="usage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8.5 7 7 7-7"/></svg>
+      </button>
+    </footer>
+  </section>
+  <section class="slide" id="usage" data-i18n-aria-label="usage" tabindex="-1" hidden>
+    <button id="backToEngine" class="page-turn" type="button" data-i18n-aria-label="inside" aria-controls="engine">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8.5 7 7 7-7"/></svg>
+    </button>
+    <div id="workbench">
+      <div id="terminal">
+        <svg class="window-ink" aria-hidden="true" viewBox="0 0 640 320" preserveAspectRatio="none">
+          <path pathLength="1" d="M22 4Q295 1 620 4Q636 4 636 21L637 298Q638 316 619 316Q302 314 21 317Q3 317 4 299L3 20Q3 3 22 4Z"/>
+        </svg>
+        <header>
+          <svg class="window-dots" aria-hidden="true" viewBox="0 0 54 16">
+            <path d="M9 3Q15 3 14 9Q13 14 8 13Q3 13 4 8Q4 2 9 3Z" fill="currentColor"/>
+            <path d="M27 3Q33 3 32 8Q32 13 27 13Q22 14 22 8Q22 3 27 3Z" fill="#ccc"/>
+            <path d="M45 3Q50 2 50 8Q50 13 45 13Q40 13 40 8Q40 3 45 3Z"/>
+          </svg>
+          <span id="terminalTitle"></span>
+          <button id="usageToggle" type="button" aria-controls="commands" aria-pressed="false">
+            <svg viewBox="170 80 910 870" aria-hidden="true">
+              <g stroke="none"><g class="bear-shape" fill="#000"/><g class="bear-face"/></g>
+            </svg>
+          </button>
+          <svg class="window-rule" aria-hidden="true" viewBox="0 0 640 5" preserveAspectRatio="none">
+            <path pathLength="1" d="M4 2Q158 4 336 2T636 3"/>
+          </svg>
+        </header>
+        <div id="commands"></div>
+        <span id="copyStatus" role="status" class="sr-only"></span>
       </div>
-      <pre id="out" tabindex="0" lang="en"><code></code></pre>
-      <div id="hint"></div>
-    </section>
-  </div>
-  <footer>
-    <nav id="samples" data-i18n-aria-label="chooseSample">
-      <button type="button" data-sample="fedbat"><span data-i18n="twoColumns"></span></button>
-      <button type="button" data-sample="kass"><span data-i18n="authors"></span></button>
-      <button type="button" data-sample="scan"><span data-i18n="ocr"></span></button>
-      <button type="button" data-sample="table"><span data-i18n="tables"></span></button>
-      <button type="button" data-sample="figure"><span data-i18n="figures"></span></button>
-      <button type="button" data-sample="algorithm"><span data-i18n="pseudocode"></span></button>
-    </nav>
-  </footer>
+      <div id="usageMeta">
+        <span id="runtime"></span>
+        <a id="usageDocs" target="_blank" rel="noopener"><span data-i18n="docs"></span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15Q9 8 15 3M5 4L15 3 14 13"/></svg>
+        </a>
+      </div>
+      <div id="usageFigure"></div>
+    </div>
+    <footer>
+      <nav class="choices" data-i18n-aria-label="usage">
+        <button type="button" data-recipe="json" aria-controls="commands"><span data-i18n="useJson"></span></button>
+        <button type="button" data-recipe="markdown" aria-controls="commands"><span data-i18n="useMarkdown"></span></button>
+        <button type="button" data-recipe="latex" aria-controls="commands"><span data-i18n="useLatex"></span></button>
+        <button type="button" data-recipe="swift" aria-controls="commands"><span data-i18n="swift"></span></button>
+      </nav>
+    </footer>
+  </section>
 </main>
+<svg id="walker" aria-hidden="true"></svg>
 <dialog id="zoom" aria-labelledby="source" aria-describedby="credits">
   <div id="leaf" tabindex="0">
     <button id="magnify" type="button" aria-pressed="false"><img alt="" id="full" draggable="false"></button>
@@ -345,15 +493,19 @@ Figure 1. An illustration of the $t$-th round within the FedBAT framework.</code
   ]
 }</code>
 </template>
-<script src="../locales/zh.js?v=17"></script>
-<script src="../locales/en.js?v=17"></script>
-<script src="../locales/ja.js?v=17"></script>
+<script src="../locales/zh.js?v=46"></script>
+<script src="../locales/en.js?v=46"></script>
+<script src="../locales/ja.js?v=46"></script>
 <script src="../language.js?v=17"></script>
 <script src="vendor/marked.min.js"></script>
 <script src="vendor/katex.min.js"></script>
-<script src="reader.js?v=25"></script>
+<script src="sound.js?v=42"></script>
+<script src="reader.js?v=52"></script>
 <script src="thoughts.js?v=28"></script>
-<script src="intro.js?v=29"></script>
+<script src="comparison.js?v=43"></script>
+<script src="engine.js?v=44"></script>
+<script src="usage.js?v=46"></script>
+<script src="intro.js?v=52"></script>
 <script>
 const stage = document.querySelector('object');
 const next = document.getElementById('next');

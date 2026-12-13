@@ -15,7 +15,7 @@
 <p align="center">
   <strong>The interactive website for <a href="https://github.com/theorionaltas/ioom-pdf">Ioom PDF</a></strong><br>
   Follow a paper from its annotated PDF page to Markdown and JSON.<br>
-  <a href="https://github.com/Paper-Ioom/ioom-pdf-site/tree/v0.1">v0.1</a> · <a href="#local-preview">Local preview</a> · <a href="#editing">Editing</a> · <a href="#license">License</a>
+  <a href="https://paper-ioom.github.io/ioom-pdf-site/">Visit the site</a> · <a href="https://github.com/Paper-Ioom/ioom-pdf-site/tree/v0.5">v0.5</a> · <a href="#local-preview">Local preview</a> · <a href="#editing">Editing</a> · <a href="#license">License</a>
 </p>
 
 <p align="center">
@@ -25,6 +25,8 @@
 Choose Chinese, English or Japanese on the opening screen. Scroll down or press ↓ to enter the examples. Select a paper, switch between Markdown and JSON, then open the annotated page to compare it with the rendered result.
 
 The six examples cover columns and equations, author affiliations, OCR, tables, figures and pseudocode. Everything runs from bundled examples. The website does not upload or parse visitor files. The animation follows the system preference for reduced motion.
+
+Continue down to compare benchmark results and explore the engine architecture. Select a highlighted score or a diagram component to read the bear’s explanation. On the usage page, select the bear icon in the terminal to switch from the simulation to annotated commands you can copy one line at a time.
 
 ## Local preview
 
@@ -42,6 +44,9 @@ Open [the homepage](http://127.0.0.1:8000/). To preview a language, add `?lang=z
 - `opening/thoughts.js` holds the bear’s three-line remarks in each language. The benchmark remarks use the engine’s v0.1.9 measurements.
 - `opening/intro.js` and `locales/` contain the homepage and example copy.
 - `opening/reader.js` renders the bundled excerpts with Marked and KaTeX.
+- `opening/comparison.js` and `opening/engine.js` guide the benchmark and architecture tours.
+- `opening/usage.js` runs the terminal simulation and handles command copying.
+- `opening/sound.js` generates the sound effects in the browser.
 
 ## License
 

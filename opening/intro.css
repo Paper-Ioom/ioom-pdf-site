@@ -1,7 +1,7 @@
 /* Maple Mono NF CN subsets, renamed under the SIL OFL (fonts/OFL.txt). */
 @font-face {
   font-family:"Ioom Site Mono"; font-style:normal; font-weight:400;
-  src:url("fonts/ioom-regular.woff?v=29") format("woff"); font-display:swap;
+  src:url("fonts/ioom-regular.woff?v=46") format("woff"); font-display:swap;
 }
 @font-face {
   font-family:"Ioom Site Mono"; font-style:normal; font-weight:600;
@@ -95,26 +95,35 @@ figcaption a:hover { text-decoration:underline }
 .demo-token-math { color:#080808; word-break:break-all }
 #hint { font:12px/1.5 var(--mono); color:#757575; margin-top:20px }
 footer {
-  width:min(1080px,90vw); align-self:center; display:flex; justify-content:center;
+  width:min(1120px,94vw); align-self:center; display:flex; flex-direction:column;
   align-items:center; margin-bottom:max(4vh,16px,env(safe-area-inset-bottom));
 }
-#samples {
+:is(#demo,#benchmarks,#engine) footer { gap:5px; margin-bottom:max(1.5vh,8px,env(safe-area-inset-bottom)) }
+@media(min-width:661px) {
+  #samples { flex-wrap:nowrap }
+  #samples:lang(en) { column-gap:clamp(10px,calc(8vw - 55px),42px) }
+  #samples:lang(en) button {
+    font-size:clamp(11px,1.5vw,15px); min-width:0;
+    padding-inline:clamp(3px,calc(2vw - 12px),8px);
+  }
+}
+.choices {
   display:flex; gap:clamp(23px,3.1vw,54px); align-items:center;
   justify-content:center; flex-wrap:wrap; row-gap:6px;
 }
-#samples button,#languages button {
+.choices button,#languages button {
   position:relative; font-weight:500; color:#666; white-space:nowrap;
 }
-#samples button { font-size:15px; min-height:42px; min-width:58px; padding-inline:8px }
-#samples button:hover,#samples [aria-pressed="true"],
+.choices button { font-size:15px; min-height:42px; min-width:58px; padding-inline:8px }
+.choices button:hover,.choices [aria-pressed="true"],
 #languages button:hover,#languages [aria-pressed="true"] { color:#111 }
-#samples .ring,#languages .ring {
+#lesson .choices .ring,#languages .ring {
   position:absolute; pointer-events:none; top:50%; left:50%;
   width:calc(100% + 18px); height:44px; transform:translate(-50%,-50%) rotate(-3deg);
   stroke-width:2; display:none;
 }
-#samples [aria-pressed="true"] .ring,#languages [aria-pressed="true"] .ring { display:block }
-#samples button:nth-child(even) .ring { transform:translate(-50%,-50%) rotate(2deg) }
+#lesson .choices [aria-pressed="true"] .ring,#languages [aria-pressed="true"] .ring { display:block }
+.choices button:nth-child(even) .ring { transform:translate(-50%,-50%) rotate(2deg) }
 .sr-only {
   position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
 }
@@ -144,7 +153,7 @@ footer {
 }
 #languages button { height:41px; width:100%; color:#666 }
 #languages .ring { width:92%; height:36px; stroke-width:2 }
-:is(.lang,#samples) button:focus-visible { outline:1px dashed currentColor; outline-offset:3px }
+:is(.lang,.choices) button:focus-visible { outline:1px dashed currentColor; outline-offset:3px }
 @media(prefers-reduced-motion:no-preference) {
   .lang .globe { transition:transform .22s ease }
   #languages { animation:unfold .19s cubic-bezier(.2,.8,.3,1.3) }
@@ -154,22 +163,22 @@ footer {
   @keyframes unfold { from { opacity:0; transform:translateY(-3px) rotate(-2deg) scale(.88) } }
 }
 @media(min-width:1060px) and (max-width:1230px) {
-  :lang(en) #samples { gap:24px }
-  :lang(en) #samples button { font-size:14px }
+  :lang(en) .choices { gap:24px }
+  :lang(en) .choices button { font-size:14px }
 }
 @media(max-width:1059px) {
   #preview { width:min(88%,max(192px,33vh),318px) }
   #result { --read:32vh; font-size:13px }
-  #samples { column-gap:20px }
-  #samples button { font-size:14px }
+  .choices { column-gap:20px }
+  .choices button { font-size:14px }
   footer { margin-bottom:18px }
 }
 @media(max-width:780px) {
   #spread { grid-template-columns:44% 10% 46%; width:91vw }
-  #samples button { font-size:13px }
+  .choices button { font-size:13px }
   #result { padding-left:5px }
   #preview { width:min(90%,max(160px,30vh)) }
-  #samples { gap:4px }
+  .choices { gap:4px }
 }
 @media(max-width:660px) {
   #lesson { gap:16px }
@@ -187,9 +196,9 @@ footer {
   #out { height:clamp(112px,17vh,190px); max-height:none }
   #hint { margin-top:7px; font-size:11px }
   footer { margin-bottom:max(6px,env(safe-area-inset-bottom)) }
-  #samples { width:100%; justify-content:space-evenly; gap:4px }
-  #samples button { font-size:clamp(11px,3.3vw,14px); padding-inline:4px; min-height:36px; text-wrap:balance; line-height:1.2 }
-  #samples .ring { height:39px }
+  .choices { width:100%; justify-content:space-evenly; gap:4px }
+  .choices button { font-size:clamp(11px,3.3vw,14px); padding-inline:4px; min-height:36px; text-wrap:balance; line-height:1.2 }
+  #lesson .choices .ring { height:39px }
   .lang { font-size:12px }
 }
 @media(max-height:590px) {
@@ -282,7 +291,7 @@ footer {
 #preview.taken { visibility:hidden }
 
 /* Behind the transparent SVG, the existing text is occluded by the live silhouette. */
-body:has(#zoom[open]) #talk { z-index:auto; background:#000; border-radius:32px }
+body:has(#zoom[open]) #talk { z-index:auto; background:#000 }
 body:has(#zoom[open]) #lesson { transition:none; overflow:visible }
 
 #summary {
@@ -302,20 +311,23 @@ body:has(#zoom[open]) #lesson { transition:none; overflow:visible }
 }
 #next svg { width:26px; height:26px }
 #next:hover, #next:focus-visible { color:#000; background:#f4f4f4 }
-#theme-toggle {
+#sound-toggle[aria-pressed=false] .waves, #sound-toggle[aria-pressed=true] .mute { display:none }
+#theme-toggle, #sound-toggle {
   position:fixed; z-index:3; left:0; top:0; width:54px; height:54px;
   display:grid; place-items:center; border-radius:50%; visibility:hidden;
 }
-#theme-toggle svg { grid-area:1 / 1; pointer-events:none }
+#theme-toggle svg, #sound-toggle svg { grid-area:1 / 1; pointer-events:none }
 .theme-ring { width:100%; height:100% }
-.theme-icon { width:24px; height:24px }
-:is(#theme-toggle,#next):focus-visible { outline:2px dashed currentColor; outline-offset:3px }
+.theme-icon, .sound-icon { width:24px; height:24px; scale:var(--icon-scale,1) }
+:is(#theme-toggle,#next,#sound-toggle):focus-visible { outline:2px dashed currentColor; outline-offset:3px }
 #theme-toggle[aria-pressed=false] .sun, #theme-toggle[aria-pressed=true] .moon { display:none }
 @media(prefers-reduced-motion:no-preference) {
   #theme-toggle .theme-icon { transition:rotate .26s ease }
+  .sound-icon { transition:transform .2s ease }
+  #sound-toggle:hover .sound-icon { transform:scale(1.1) }
   #theme-toggle:hover .theme-icon { rotate:-18deg }
   #next { animation:enter .4s ease-out }
-  #next svg { animation:nudge 2s .35s ease-in-out infinite }
+  #next svg,.page-turn svg { animation:nudge 2s .35s ease-in-out infinite }
   @keyframes enter { from { opacity:0; translate:0 -5px } }
   @keyframes nudge {
     0%, 48%, 100% { transform:translateY(0) }
@@ -326,9 +338,118 @@ body:has(#zoom[open]) #lesson { transition:none; overflow:visible }
 /* Invert each surface, including the transparent top-layer dialog. Keep the
    original PDF and figure pixels, including their annotation colors. */
 [data-theme=dark] body { background:#000 }
-[data-theme=dark] :is(object, #next, #summary, #talk, .lang, #theme-toggle, #lesson, #zoom),
+[data-theme=dark] :is(object, #sound-toggle, #next, #summary, #talk, .lang, #theme-toggle, #lesson, #zoom),
 [data-theme=dark] :is(#lesson, #zoom) img,
 [data-theme=dark] #preview .stack { filter:invert(1) }
 [data-theme=dark] #leaf { background:#000; outline:1px solid #333; outline-offset:-1px }
 [data-theme=dark] #full { background:white }
 [data-theme=dark] #reading img { outline:1px solid #ddd; outline-offset:-1px }
+
+/* Only the contents below the presenter move between pages. */
+.slide { flex:1 0 auto; display:flex; flex-direction:column; gap:inherit; outline:none }
+.slide.leaving { position:absolute; inset:0 }
+#lesson:has(.leaving) { overflow:hidden }
+.page-turn {
+  align-self:center; flex:none; height:42px; width:42px; border-radius:50%;
+  display:grid; place-items:center; color:#292929;
+}
+.page-turn:hover,.page-turn:focus-visible { background:#f4f4f4 }
+.page-turn:focus-visible { outline:1px dashed currentColor }
+#lesson .page-turn svg { width:26px; height:26px; stroke-width:3.1 }
+#toDemo,#backToBench,#backToEngine { transform:rotate(180deg) }
+#benchmarks,#engine,#usage { gap:clamp(2px,calc(6vh - 40px),18px) }
+
+#sheet { width:min(944px,88vw); margin:auto; padding:5px 0 }
+#sheet header { display:flex; align-items:baseline; gap:18px; margin-bottom:19px }
+#benchTitle { font-size:20px; font-weight:600; margin:0 }
+#conditions,#method,#benchNote { color:#636363; font-size:13px; line-height:1.6 }
+#method { display:flex; align-items:center; gap:6px; margin-left:auto; text-decoration:none }
+#method:hover { color:#111 }
+#method svg { width:14px; height:14px; stroke-width:2 }
+#benchNote { margin:17px 0 0; text-wrap:pretty }
+#sheet table {
+  width:100%; table-layout:fixed; border-spacing:0; font-size:clamp(13px,1.22vw,16px);
+  font-variant-numeric:tabular-nums; line-height:1.4;
+}
+#sheet tr { position:relative }
+#sheet :is(th,td) {
+  height:clamp(44px,7.9vh,68px); padding:6px; text-align:center; font-weight:400;
+}
+#sheet .dense :is(th,td) { height:clamp(34px,5.2vh,48px) }
+#sheet th:first-child { width:38%; text-align:left; padding-left:14px }
+#sheet thead th { font-size:.9em; color:#555 }
+#sheet .featured :is(th,td) { font-weight:600; color:#000 }
+#sheet .rule {
+  position:absolute; left:0; top:-5px; width:100%; height:10px;
+  color:#181818; stroke-width:1.35; opacity:.74; pointer-events:none;
+}
+#sheet .edge { stroke-width:2.2; opacity:1 }
+#sheet .base { top:calc(100% - 5px) }
+#sheet .value { display:inline-block; position:relative }
+#sheet button.value {
+  font:inherit; color:inherit; text-align:inherit; cursor:pointer;
+  max-width:100%; border-radius:3px;
+}
+#sheet th button.value { width:100% }
+#sheet button.value::after { content:""; position:absolute; inset:-5px -8px }
+#sheet button.value:focus-visible { outline:1.5px dashed currentColor; outline-offset:4px }
+#sheet button.value:is(:hover,[aria-pressed=true]) { color:#000; -webkit-text-stroke:.35px }
+@media(prefers-reduced-motion:no-preference) {
+  #sheet button.value { transition:translate .18s ease }
+  #sheet button.value:hover { translate:0 -2px }
+  #sheet button.value:active { translate:0 1px }
+}
+/* A chisel tip leaves uneven edges and a little more ink along the bottom. */
+#sheet .marked { isolation:isolate }
+#sheet .marked::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  inset:7% -.56em 3%; transform:rotate(-2deg);
+  background:linear-gradient(178deg,#ddd 4%,#c6c6c6 14%,#d5d5d5 24%,#cdcdcd 80%,#b6b6b6 87%,#ddd);
+  clip-path:polygon(5% 6%,28% 4%,54% 6%,82% 2%,98% 5%,97% 13%,100% 10%,94% 94%,70% 93%,46% 98%,23% 95%,0 100%,2% 80%,0 82%);
+}
+#sheet tr:nth-child(even) .marked::before { transform:rotate(1deg) skewX(-4deg) }
+#sheet td:nth-child(even) .marked::before { top:10%; bottom:1%; rotate:.9deg }
+#walker {
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:1;
+}
+#walker:empty { display:none }
+[data-theme=dark] #walker { filter:invert(1) }
+#talk.away { padding-inline:24px; justify-content:center; text-align:center; text-wrap:balance }
+@media(prefers-reduced-motion:no-preference) {
+  #sheet .rule path { stroke-dasharray:1; animation:draw-ring var(--duration) ease-in-out var(--at) both }
+  #sheet .value,#benchNote { animation:fill-cell .16s ease-out var(--at) backwards }
+  #sheet .marked::before {
+    mask:linear-gradient(103deg,#000 47%,transparent 48%) 0 0 / 240% 100% no-repeat;
+    animation:swipe-marker .32s cubic-bezier(.35,.1,.28,1) var(--mark-at) backwards;
+  }
+  @keyframes swipe-marker { from { mask-position:100% 0 } to { mask-position:0 0 } }
+  @keyframes fill-cell {
+    from { opacity:0; clip-path:inset(0 100% 0 0); transform:translateY(2px) }
+    to { opacity:1; clip-path:inset(0); transform:none }
+  }
+}
+@media(max-height:700px) {
+  #sheet { padding:4px 0 }
+  #sheet header { margin-bottom:12px }
+  #benchNote { margin-top:11px; font-size:12px }
+  #benchmarks .page-turn { height:34px }
+}
+@media(max-width:900px) {
+  #sheet { width:94vw }
+  #sheet header { flex-wrap:wrap; gap:6px 14px }
+  #sheet table { font-size:clamp(11px,1.6vw,14px); overflow-wrap:anywhere }
+  #sheet th:first-child { width:34%; padding-left:clamp(6px,56px - 3vw,36px) }
+  #conditions,#method,#benchNote { font-size:12px }
+}
+/* On short windows the island may sit below the menu. Keep both cues in view. */
+@media(min-width:661px) and (max-height:700px) and (max-width:960px) {
+  #demo { gap:10px }
+  :is(#demo,#benchmarks,#engine) footer { gap:2px }
+  .page-turn { height:34px }
+  #sheet :is(th,td) { height:7.25vh }
+  #sheet .dense :is(th,td) { height:27px; padding-block:3px }
+  #sheet header { gap:6px }
+  #benchTitle { font-size:16px }
+  #conditions,#method { font-size:11px }
+}

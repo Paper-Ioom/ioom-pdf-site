@@ -1,0 +1,71 @@
+/* One scalable sheet of sketches. The text remains selectable by screen readers. */
+#studio {
+  flex:1 0 285px; display:grid; place-items:center;
+  container-type:size;
+}
+#diagram {
+  position:relative; width:min(1020px,96cqw,254cqh); aspect-ratio:1000/390;
+  container-type:inline-size;
+}
+#diagram svg {
+  fill:none; stroke:currentColor; stroke-width:2.75; stroke-linecap:round;
+  stroke-linejoin:round; overflow:visible; pointer-events:none;
+}
+#diagram .wires { position:absolute; inset:0; width:100%; height:100%; stroke-width:2.35 }
+#diagram .drawing {
+  position:absolute; transform:translate(-50%,-50%); width:26%; color:#161616;
+  line-height:1.45; gap:.6cqw;
+}
+/* Scale the illustration and its labels without moving its hit area. */
+#diagram .node-ink {
+  display:flex; flex-direction:column; align-items:center; gap:inherit; pointer-events:none;
+  width:max-content; max-width:100%; margin-inline:auto;
+}
+#diagram .drawing[aria-pressed=true] { z-index:1 }
+/* Reserve the caption line so the drawing and the bear stay on their marks. */
+#diagram .drawing:not(.explained) .node-caption { visibility:hidden }
+#diagram .drawing[aria-pressed=false] .node-ink { opacity:.82 }
+@media(prefers-reduced-motion:reduce) {
+  #diagram [aria-pressed=true] .node-ink { transform:scale(1.12) }
+}
+#diagram .drawing:focus-visible { outline:1px dashed; outline-offset:3px; border-radius:12px }
+#diagram .sketch-icon { width:10.8cqw; height:8.64cqw; margin-bottom:.45cqw }
+#diagram .hub .sketch-icon { width:21.5cqw; height:15.25cqw; stroke-width:3.2 }
+#diagram .hub { gap:.9cqw }
+#diagram .ink { fill:currentColor }
+#diagram .shade { fill:#dedede; stroke:none }
+#diagram .paper { fill:white }
+#diagram .keys { stroke:white; stroke-width:1.4 }
+#diagram .node-name {
+  font-weight:600; font-size:clamp(13px,1.76cqw,18px);
+  white-space:nowrap;
+}
+#diagram .hub .node-name { font-size:clamp(16px,2.2cqw,23px) }
+#diagram .node-caption { color:#616161; font-size:clamp(11px,1.36cqw,14px) }
+#diagram[data-topic=workflow] .drawing { width:19%; gap:.9cqw }
+#diagram[data-topic=workflow] .sketch-icon { width:11cqw; height:8.8cqw }
+#diagram[data-topic=workflow] .node-caption { font-size:clamp(10px,1.32cqw,14px) }
+@media(prefers-reduced-motion:no-preference) {
+  #diagram .wires g:not(.drawn) { visibility:hidden }
+  #diagram .drawn path {
+    stroke-dasharray:1;
+    animation:trace-wire .46s cubic-bezier(.34,.1,.35,1) .16s backwards;
+  }
+  #diagram .drawn .tip { animation-delay:.59s; animation-duration:.15s }
+  #diagram[data-topic=workflow] .drawn .shaft { animation-duration:.31s }
+  #diagram[data-topic=workflow] .drawn .tip { animation-delay:.45s }
+  @keyframes trace-wire {
+    0% { stroke-dashoffset:1; opacity:0 }
+    2% { opacity:1 }
+    100% { stroke-dashoffset:0 }
+  }
+  #diagram .drawing { animation:sketch-in .35s cubic-bezier(.2,.58,.34,1.26) var(--wait) backwards }
+  #diagram .node-ink { transition:opacity .3s ease }
+  #diagram .explained .node-caption { animation:caption-in .34s ease-out .1s backwards }
+  @keyframes caption-in { from { opacity:0; translate:0 3px } }
+  #diagram .sketch-icon { transition:translate .2s ease,rotate .2s ease }
+  #diagram .drawing:hover .sketch-icon { translate:0 -4px; rotate:-3deg }
+  #diagram .drawing:is(:hover,[aria-pressed=true]) .scan { animation:scan 1.45s ease-in-out infinite alternate }
+  @keyframes scan { from { translate:0 -14px } to { translate:0 14px } }
+  @keyframes sketch-in { from { opacity:0; translate:0 6px } }
+}

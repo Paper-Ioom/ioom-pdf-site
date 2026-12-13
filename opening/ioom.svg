@@ -42,7 +42,7 @@
     </filter>
   </defs>
   <rect id="backdrop" x="-5000" y="-5000" width="10000" height="10000" fill="#fff"/>
-  <rect id="island" display="none" fill="#000" aria-hidden="true"/>
+  <path id="island" display="none" fill="#000" aria-hidden="true"/>
   <g id="stage">
     <g id="floor" fill="url(#shadow)">
       <ellipse id="ambient" rx="1" ry="1"/>
@@ -144,25 +144,18 @@
     </g>
     <g id="courtFront" display="none" pointer-events="none" fill="#fff" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
       <g id="storyArms"/>
-      <g id="bookBase" stroke-width="2.8">
-        <path d="M-2-34Q25-38 53-34L55 34Q25 31-2 36Z" fill="#111"/>
-        <path d="M0-31Q19-37 51-32L52 30Q29 26 0 33Z"/>
-        <path d="M8-25Q24-29 45-26M9-20L36-22M9 23Q25 20 44 22" fill="none" stroke-width="1.3"/>
-        <path id="bookMark" d="M38 27L39 45L43 41L48 44L47 28Z" fill="#111" stroke-width="1.4"/>
-      </g>
+      <!-- From the audience side the covers hide the inside pages. -->
+      <path id="bookBase" d="M0-34Q25-38 53-34L54 34Q25 31 0 36Z" fill="#000" stroke-width="2.6"/>
       <g id="inserts" clip-path="url(#pageEdge)"/>
       <g id="bookTop" stroke-width="2.6">
-        <g id="cover">
-          <path d="M0-34Q24-38 53-34L54 34Q28 31 0 36Z" fill="#161616"/>
-          <g id="bookLabel" stroke="white">
-            <path d="M8-29L9 29M13-22Q28-24 46-22M14 23Q28 20 46 22" fill="none" stroke-width="1.6"/>
-            <path d="M21-6L29-7L32-14L35-7L43-6L37 0L39 8L32 4L25 8L26 0Z" stroke-width="1"/>
-          </g>
-          <g id="inside" stroke-width="2">
-            <path d="M1-30Q29-37 50-31L50 31Q26 27 1 34Z"/>
-            <path d="M7-21Q23-26 42-23M7-15Q25-19 43-17M8-9L32-12M8 0Q24-4 42-2M8 6L39 4M8 12L32 10" fill="none" stroke-width="1.6"/>
-          </g>
+        <path id="bookMark" d="M38 27L39 45L43 41L48 44L47 28Z" fill="#111" stroke-width="1.4"/>
+        <path d="M0-34Q24-38 53-34L54 34Q28 31 0 36Z" fill="#000"/>
+        <g id="bookLabel" stroke="white">
+          <path d="M8-29L9 29M13-22Q28-24 46-22M14 23Q28 20 46 22" fill="none" stroke-width="1.6"/>
+          <path d="M21-6L29-7L32-14L35-7L43-6L37 0L39 8L32 4L25 8L26 0Z" stroke-width="1"/>
         </g>
+      </g>
+      <g id="bookSpine">
         <path id="binding" d="M-5-34Q0-37 6-34L7 35Q-1 37-6 34Z" fill="#181818"/>
         <path d="M-3-26H4M-3-22H4M-3 26H4" stroke="white" stroke-width="1.8"/>
       </g>
@@ -172,7 +165,7 @@
           <path d="M-23 0H23M0-23V23M-15-17C-5-10-5 10-15 17M15-17C5-10 5 10 15 17" fill="none" stroke-width="2.6"/>
         </g>
       </g>
-      <g id="storyHands"/>
+      <g id="storyHands" stroke="white" stroke-width="0"/>
       <g id="swish" fill="none">
         <path id="meshFront" stroke-width="2.7"/>
         <path d="M-43 0C-43 14 43 14 43 0" stroke-width="8"/>
@@ -454,7 +447,9 @@
       const above=parent==='held' && Array.from(group.children).find(n=>n.id>id);
       group.insertBefore(el,above||null);
     }
-    function face(t,yaw,up,see,curious,burst,step,run,lean=0,breath=0,eyes=1) {
+    function face(t,yaw,up,see,curious,burst,step,run,lean=0,breath=0,eyes=1,root=svg) {
+      const byId=id=>root.getElementById(id);
+      const xform=(id,value)=>byId(id).setAttribute('transform',value);
       const sy=S(yaw), cy=C(yaw);
       const tilt=lean+4*sy+see*14+curious*7-burst*17+run*2.6*S(step-.55);
       const nod=breath-up*19*cy+see*22+run*10*C(2*step-.62)-burst*22;
@@ -493,7 +488,7 @@
       const rgb=stop.getAttribute('stop-color').slice(1).match(/../g).map(v=>parseInt(v,16));
       return {stop,rgb};
     });
-    // A 230-unit capsule flanked by two 50-unit circles with 16-unit gaps.
+    // Center the capsule and three 50-unit circles as a row, with 16-unit gaps.
     // Share the row's geometry with the HTML controls in CSS pixels.
     let actionPose;
     function positionActions(reveal,summary,glide=0,menu){
@@ -504,14 +499,17 @@
       const travel=1-(1-glide)**2;
       const y=mix(startY,menu?.y ?? startY,glide**1.45);
       const right=menu?.half ?? 0;
-      const themeX=mix(156*scale,right-12*px,travel);
+      const soundInset=12, iconGap=44;
+      const themeX=mix(123*scale,right-(soundInset+iconGap)*px,travel);
       // Keep clear of the capsule until it folds into the GitHub mark.
       const close=ramp(glide,.08,.55);
-      const starX=themeX-mix(156*scale,44*px,close);
+      const soundX=themeX+mix(66*scale,iconGap*px,close);
+      const starX=themeX-mix(156*scale,iconGap*px,close);
       const langX=starX-mix(156*scale,72*px,close);
       xform('star',move(starX,y)+size(mix(scale,px,glide)));
       if(!reveal && actionPose?.opacity===0) return;
       actionPose={
+        soundX:innerWidth/2+soundX/px,
         themeX:innerWidth/2+themeX/px, langX:innerWidth/2+langX/px,
         y:innerHeight/2+(y-405)/px, opacity:reveal, summary,
         scale:mix(scale/px,36/54,glide), fold:ramp(glide,.13,.68)
@@ -532,7 +530,7 @@
       visible('signature',t>=firstLetter);
       const offscreen=Math.max(width/2,405*innerWidth/innerHeight)+46*fit;
       [55,93.5,132,170,248.5,286.5,324.5].forEach((cx,i)=>{
-        const id='letter'+i, start=firstLetter+.15*i+(i>=4?.08:0);
+        const id='letter'+i, start=firstLetter+.15*i+(i>=4 ? .08 : 0);
         visible(id,t>=start);
         if(t<start) return;
         const cy=i>0 && i<4?47:41.5;
@@ -692,12 +690,13 @@
     const thought=byId('thought');
     // Time each glyph on the existing idle clock. Keep the final placement
     // stable while the contour grows with the longest line typed so far.
-    let rows=[], typingEnd=0;
+    let rows=[], typingEnd=0, lastKey=-1;
     function writeThought(){
       if(topic<0) return;
       const lines=thoughts[topic][locale];
       thought.replaceChildren();
       set(byId('speech'),{lang:locale,'aria-label':lines.join(locale==='en'?' ':'')});
+      lastKey=-1;
       let at=.36;
       rows=lines.map(line=>{
         const node=addShape('thought','text',{x:0});
@@ -717,7 +716,7 @@
       bubbleWidth=Math.max(222,...rows.map(row=>66+row.glyphs.reduce((w,g)=>w+g.width,0)));
       typeThought(0);
     }
-    function typeThought(t){
+    function typeThought(t,typing=false){
       let width=72, lineCount=1;
       for(const [i,row] of rows.entries()){
         if(i) lineCount+=ramp(t,row.start-.15,row.start+.13);
@@ -729,6 +728,15 @@
         }
         width=Math.max(width,ink+66);
         if(count!==row.count){
+          // Only sound newly typed glyphs. Static redraws and instant translations
+          // stay quiet, and fast Latin text never stacks clicks on the same beat.
+          if(typing && count>row.count){
+            const glyph=row.glyphs[count-1];
+            if(glyph.time-lastKey>=.058 && glyph.char.trim()){
+              cue('key',-.18);
+              lastKey=glyph.time;
+            }
+          }
           row.node.textContent=row.glyphs.slice(0,count).map(g=>g.char).join('');
           row.count=count;
         }
@@ -829,7 +837,7 @@
           opacity:enter*(1-snap*snap),
           transform:size((.8+.2*enter+.105*swell)*(1-.84*snap))
         });
-        if(elapsed<=typingEnd+.1) typeThought(elapsed);
+        if(elapsed<=typingEnd+.1) typeThought(elapsed,true);
       }
       const puff=ramp(t,.025,.082)*(1-ramp(t,.12,.31));
       visible('puff',puff>0);
@@ -895,15 +903,29 @@
       star.classList.remove('docked');
       star.setAttribute('aria-label','Star Ioom PDF on GitHub');
     }
-    // Lay the three menu items out in CSS pixels, even in a letterboxed SVG.
+    // Two mirrored cubics per corner. Collinear controls ease curvature
+    // in from zero at the straight edges. The HTML overlay uses the same path.
+    function islandOutline(w,h,radius){
+      const r=Math.min(radius,w/2,h/2);
+      const a=.18*r, b=.48*r, c=.74*r, d=.26*r;
+      return [
+        'M',r,0,'H',w-r, 'c',a,0,b,0,c,d, 'S',w,r-a,w,r,
+        'V',h-r, 'c',0,a,0,b,-d,c, 'S',w-r+a,h,w-r,h,
+        'H',r, 'c',-a,0,-b,0,-c,-d, 'S',0,h-r+a,0,h-r,
+        'V',r, 'c',0,-a,0,-b,d,-c, 'S',r-a,0,r,0,'Z'
+      ].join(' ');
+    }
+    // Lay the menu items out in CSS pixels, even in a letterboxed SVG.
     function menuLayout(px,edge,top){
       const compact=ramp(innerWidth,360,780);
-      const outer=Math.max(mix(12,56,compact),(innerWidth-1080)/2);
-      const half=edge-outer*px;
       const stacked=innerWidth<960;
+      const margin=Math.max(mix(12,56,compact),(innerWidth-1080)/2);
+      // Allow the language label and all three icons to clear the island.
+      const outer=stacked?margin:Math.min(margin,innerWidth/2-224-242);
+      const half=edge-outer*px;
       const w=Math.min(448,innerWidth-28), h=86;
       const islandTop=stacked?72:14;
-      dockPose={width:w,height:h,top:islandTop,radius:32,
+      dockPose={width:w,height:h,top:islandTop,radius:h/2,outline:islandOutline(w,h,h/2),
         bx:(innerWidth-w)/2+41,by:islandTop+h/2,bh:54};
       const islandY=top+dockPose.by*px;
       return {half,width:w*px,height:h*px,y:stacked?top+34*px:islandY,unit:px,islandY};
@@ -1017,22 +1039,22 @@
       const bx=mix(slot,x-59,away)+6*arc(away);
       const by=mix(slotY,-53,away)-4*arc(away);
       const bookAngle=-7*away+6*open;
-      const project=mix(.07,1,away);
+      const project=mix(.07,1,away), rearWidth=C(PI*open);
       const plane='matrix('+[mix(shelfPlane.xx,1,away),shelfPlane.yx*(1-away),0,1,0,0].join(' ')+')';
       const spine=move(bx,by)+plane+pivot(bookAngle,0,0)+size(zoom*mix(.72,1,away));
-      xform('bookBase',spine+size(project,1));
-      xform('bookTop',spine);
-      xform('cover',size(project*C(PI*open),1));
-      visible('inside',open>.5);
-      visible('bookLabel',open<=.5);
+      // Only the plain rear board swings around the spine.
+      xform('bookBase',spine+size(project*rearWidth,1));
+      xform('bookTop',spine+size(project,1));
+      xform('bookSpine',spine);
       visible('bookMark',away>.75);
+      byId('storyHands').setAttribute('stroke-width',12*pulse(t,1.84,2.08,3.65,3.91));
       const leftReach=pulse(t,.22,.56,1.31,1.61);
       const grab=pulse(t,1.35,1.83,3.88,4.12);
       const free=ramp(t,.11,.48);
       hands[0]=lineUp([-25,-31],[-43,-23],free);
       // Sight along the shelves with a paw over the eyes, then point at the book.
       hands[0]=lineUp(hands[0],[-68-23*ramp(t,.77,1.09),-141+90*ramp(t,.73,1.27)-49*ramp(t,1.27,1.61)],leftReach);
-      hands[0]=lineUp(hands[0],[bx-x+2-40*open,by+13*away],grab);
+      hands[0]=lineUp(hands[0],[bx-x+2+42*Math.min(0,rearWidth),by+13*away],grab);
       hands[1]=lineUp([28,-31],[15,-29],free);
       // Lift the bundle clear of the fore-edge before sliding each page
       // underneath it. The clip belongs to the book, not to a moving sheet.
@@ -1169,6 +1191,7 @@
       }
     }
 
+    const storyStride=t=>2*ramp(t,.32,.79)+2*ramp(t,3.87,4.42)+6*ramp(t,4.97,6.07);
     function present(t){
       const {bearX,floor,fit,width}=scene;
       const px=Math.max(width/innerWidth,810/innerHeight);
@@ -1182,7 +1205,7 @@
       const libraryEnd=4.44;
       const step=ramp(t,.32,.79), back=ramp(t,3.87,4.42);
       const run=ramp(t,4.97,6.07);
-      const stride=step*2+back*2+run*6;
+      const stride=storyStride(t);
       const walk=Math.sin(stride*PI);
       const search=pulse(t,.23,.55,3.71,4.2);
       const scan=ramp(t,.74,1.28);
@@ -1213,7 +1236,7 @@
       visible('pops',false);
       const hands=[[-42,-22],[42,-22]];
       const extent=edge/fit;
-      for(const id of ['bookBase','bookTop','shelf','found','inserts']) visible(id,t<libraryEnd);
+      for(const id of ['bookBase','bookTop','bookSpine','shelf','found','inserts']) visible(id,t<libraryEnd);
       if(t<libraryEnd) library(t,b,x,extent,hands);
       else for(let i=0;i<3;i++) visible('sheet'+i,false);
       const sport=t>=4.05;
@@ -1235,8 +1258,9 @@
       const islandH=menu.height*(.38+.62*reveal);
       const islandW=mix(islandH,menu.width,reveal)*(1+.018*bump(t,vanish+.17,vanish+.36));
       visible('island',reveal>0);
-      set(byId('island'),{x:-islandW/2,y:menu.islandY-islandH/2,width:islandW,
-        height:islandH,rx:Math.min(islandH/2,dockPose.radius*px),opacity:reveal});
+      if(reveal) set(byId('island'),{
+        d:islandOutline(islandW,islandH,dockPose.radius*px),
+        transform:move(-islandW/2,menu.islandY-islandH/2),opacity:reveal});
       const sizeOut=(1+.09*bump(t,vanish-.17,vanish-.07))*(1-snap);
       const k=home?dockPose.bh*px/1018*(arrive+.13*bump(t,vanish+.22,vanish+.43)):.16*fit*sizeOut;
       const posX=home?(dockPose.bx-innerWidth/2)*px-24*k:x*fit;
@@ -1331,8 +1355,8 @@
       const px=Math.max(scene.width/innerWidth,810/innerHeight);
       const x=(p.bx-innerWidth/2)*px, y=405+(p.by-innerHeight/2)*px;
       const k=p.bh*px/1018;
-      set(byId('island'),{x:-p.width*px/2,y:405+(p.top-innerHeight/2)*px,
-        width:p.width*px,height:p.height*px,rx:p.radius*px});
+      set(byId('island'),{d:islandOutline(p.width,p.height,p.radius),
+        transform:move(-p.width*px/2,405+(p.top-innerHeight/2)*px)+size(px)});
       xform('bear',move(x,y)+pivot(p.tilt,0,0)+size(k)+move(-624,-639));
       readerFace(1-.96*bell(standing%4.7,1.87,.063));
     }
@@ -1347,6 +1371,55 @@
         byId('leg'+j).setAttribute('d','M'+(603+(j*2-1)*96)+' 978 Q'+x+' 1040 '+x+' '+y);
         xform('foot'+j,move(x,y)+pivot(step*18,0,0));
       }
+    }
+
+    // A foreground SVG lets the same silhouette walk over the HTML table.
+    // Only the bear and its rim cover the ink. The table stays selectable.
+    function createWalker(surface){
+      const docked=byId('bear');
+      surface.replaceChildren(svg.querySelector('defs').cloneNode(true),
+        docked.cloneNode(true),byId('puff').cloneNode(true));
+      const part=id=>surface.getElementById(id);
+      const pose=(id,value)=>part(id).setAttribute('transform',value);
+      part('held').remove();
+      docked.style.display='none';
+
+      function draw({x,y,h,scale,turn,walk,cycle,look,burst,island}){
+        const k=h*scale/1018;
+        const lean=walk*(4*S(turn)+3*S(cycle));
+        const bob=walk*(1+C(2*cycle))*35;
+        const cy=C(turn),sy=S(turn);
+        pose('bear',move(x,y)+size(k)+move(-624,-639));
+        pose('upper',move(603,1060-bob)+pivot(lean,0,0)+move(-603,-1060));
+        pose('chest',around(603,970,size(1-.13*sy*sy,1)));
+        face(duration,look,island?0:-.34,0,0,0,cycle,walk,3+1.5*S(standing*2),
+          6*S(standing*2.6),1-.96*bell(standing%4.7,1.87,.063),surface);
+        set(part('tail'),{display:cy<0?'inline':'none',cx:603-176*sy,
+          cy:1010,rx:58,ry:56});
+        for(let j=0;j<2;j++){
+          // Opposite arms and legs swing together. Lift only the advancing foot.
+          const side=j*2-1, stride=side*walk*(.32*S(cycle)+.68*2/PI*Math.asin(S(cycle)));
+          const lift=Math.max(0,side*C(cycle))*walk;
+          const footX=603+side*112*cy+sy*268*stride;
+          const footY=1102-132*lift+42*cy*stride;
+          const knee=603+side*106*cy+sy*(86*stride+60*lift);
+          part('leg'+j).setAttribute('d','M'+(603+side*96*cy)+' 978 Q'+knee+' '+(1050-lift*60)+' '+footX+' '+footY);
+          pose('foot'+j,move(footX,footY)+pivot(sy*(lift*30-18*stride),0,0));
+          const hx=603+side*263*cy-243*sy*stride;
+          const hy=1016-walk*58-46*lift;
+          part('arm'+j).setAttribute('d','M'+(603+side*140*cy)+' 854 Q'+
+            (603+side*248*cy-80*sy*stride)+' 971 '+hx+' '+hy);
+          pose('hand'+j,move(hx,hy)+pivot(-side*13+22*stride,0,0)+size(.68,1.18));
+        }
+        const flash=part('puff');
+        set(flash,{display:burst>0?'inline':'none',fill:island?'white':'#111',
+          opacity:1-ramp(burst,.34,1),transform:move(x,y)+size((.3+.55*burst)*h/54)});
+      }
+
+      return {draw,remove(){
+        docked.style.display='';
+        surface.replaceChildren();
+      }};
     }
 
     // Keep the presenter attentive without moving the feet or the menu.
@@ -1377,9 +1450,55 @@
       }
       notifyPage();
     }
+    // Trigger contacts only while advancing a scene, never during layout,
+    // seeking or reduced-motion jumps to the final pose.
+    function cue(name,pan=0,level=1){
+      svg.dispatchEvent(new CustomEvent('foley',{detail:{name,pan,level}}));
+    }
+    function openingSound(from,to){
+      const {x,perspective,cycle,moving}=track(to);
+      const pan=x/scene.width;
+      const crossed=at=>from<at && to>=at;
+      const airborne=sheets.some(({hit})=>to>=hit-.25 && to<hit+.27);
+      const step=Math.floor(cycle/PI);
+      if(!airborne && moving>.1 && step>Math.floor(track(from).cycle/PI)){
+        cue('step',pan,perspective*(step%2 ? .82 : .68));
+      }
+      for(const {hit} of sheets){
+        if(crossed(hit-.25)) cue('jump',pan,perspective);
+        if(crossed(hit)) cue('paper',pan,perspective);
+        if(crossed(hit+.27)) cue('land',pan,.77*perspective);
+      }
+      if(crossed(vortexStart+.46)) cue('vortex',pan,.85);
+      if(crossed(pop)) cue('pop',pan);
+      for(let i=0;i<7;i++){
+        if(crossed(firstLetter+.15*i+(i>=4 ? .08 : 0)+.84)) cue('tap',i*.05,.39);
+      }
+    }
+    const storySounds=[
+      [.18,'pop',-.4,.74], [1.94,'paper',-.35,.66], [2.19,'paper',-.3],
+      ...[0,1,2].map(i=>[2.5+.192*i,'paper',-.22,.64]),
+      [3.49,'book',-.3], [3.88,'tap',-.38], [4.07,'pop',-.4],
+      [4.41,'bounce',-.18,.45], [4.73,'slap',-.16,.56],
+      [4.97,'slap',-.12], [5.245,'bounce',-.08],
+      [5.52,'slap',-.04], [5.795,'bounce',.02], [6.07,'slap',.05,.83],
+      [takeoff,'jump'], [takeoff+.2,'throw',0,.56], [shot,'throw',.2],
+      [touchdown,'land'], [score,'net',.65], [cheerStart,'jump',0,.68],
+      [cheerStart+.06,'cheer'], [cheerEnd,'land',0,.7], [vanish,'pop']
+    ];
+    function storySound(from,to){
+      for(const [at,name,pan,level] of storySounds){
+        if(from<at && to>=at) cue(name,pan,level);
+      }
+      const stride=storyStride(to);
+      if(Math.floor(stride)>Math.floor(storyStride(from))){
+        cue('step',-.2*(1-ramp(to,4.97,6.07)),.38);
+      }
+    }
     function pageTick(now){
       const delta=Math.max(0,Math.min(.08,(now-last)/1000));
       last=now;
+      storySound(pageTime,pageTime+delta);
       pageTime+=delta;
       if(pageTime>=pageLength) return finishPage(true);
       present(pageTime);
@@ -1455,7 +1574,9 @@
       draw(time);
     }
     function tick(now){
+      const before=time;
       time=Math.min(duration,time+Math.max(0,Math.min(.08,(now-last)/1000)));
+      openingSound(before,time);
       last=now;
       draw(time);
       if(time<duration) frame=requestAnimationFrame(tick);
@@ -1475,7 +1596,7 @@
     function toggle(){
       if(!entering && !pageTime) playing?pause():play();
     }
-    window.ioom={setThoughts,play,pause,seek,toggle,duration,navigate,handleKey,handleWheel,drawReader,get actionPose(){return actionPose},get dockPose(){return dockPose},get settled(){return !entering && pageTime===pageLength},get page(){return pageTime||entering?2:1},get time(){return time},get playing(){return playing}};
+    window.ioom={setThoughts,play,pause,seek,toggle,duration,navigate,handleKey,handleWheel,drawReader,createWalker,get actionPose(){return actionPose},get dockPose(){return dockPose},get settled(){return !entering && pageTime===pageLength},get page(){return pageTime||entering?2:1},get time(){return time},get playing(){return playing}};
     const star=byId('star');
     // Returning from GitHub can leave both focus and hover on the link.
     // Restore the light button immediately, until the pointer leaves it.
@@ -1488,7 +1609,7 @@
         star.classList.remove('resting');
     });
     svg.addEventListener('click',event=>{
-      if(!event.target.closest('#star,#brand')) toggle();
+      if(!event.defaultPrevented && !event.target.closest('#star,#brand')) toggle();
     });
     window.addEventListener('resize',fit);
     window.addEventListener('keydown',handleKey);
@@ -1521,7 +1642,11 @@
         return;
       }
       if(entering) finishPage(true);
-      else if(!pageTime){seek(duration);beginIdle()}
+      else if(!pageTime){
+        seek(duration);
+        beginIdle();
+        svg.dispatchEvent(new Event('complete'));
+      }
       else {pause();present(pageLength);if(reader) drawReader(reader)}
     });
     fit();

@@ -27,7 +27,7 @@ function renderExcerpt(article, sample, source) {
   }
 }
 
-function setupReader(player, label, prepareReading, revealReading) {
+function setupReader(player, label, sound, prepareReading, revealReading) {
   const $=id=>document.getElementById(id);
   const dialog=$('zoom'), preview=$('preview'), leaf=$('leaf'), article=$('reading');
   const magnify=$('magnify'), full=$('full'), close=$('dismiss');
@@ -41,8 +41,8 @@ function setupReader(player, label, prepareReading, revealReading) {
     const u=Math.min(1,Math.max(0,(t-a)/(b-a)));
     return u*u*(3-2*u);
   };
-  const fade=[...document.querySelectorAll('figcaption,.sketch,footer,.lang,#theme-toggle')];
-  let time=0, goal=0, frame=0, last=0, start, code, page, margin, bearSize, bearInset;
+  const fade=[...document.querySelectorAll('figcaption,.sketch,footer,.lang,#theme-toggle,#sound-toggle')];
+  let time=0, goal=0, frame=0, last=0, start, code, page, margin, expandedRadius, bearSize, bearInset;
   let detail=0, enlarged=false, textCenter;
 
   function bounds(){
@@ -58,6 +58,7 @@ function setupReader(player, label, prepareReading, revealReading) {
     const paperStyle=getComputedStyle($('paper'));
     const ratio=parseFloat(paperStyle.height)/parseFloat(paperStyle.width);
     margin=Math.max(18,Math.min(36,innerWidth*.022,innerHeight*.038));
+    expandedRadius=Math.max(54,Math.min(86,Math.min(innerWidth,innerHeight)*.095));
     bearSize=Math.min(98,innerHeight*.115,innerWidth*.071);
     const w=.92*Math.min(innerWidth*.397,(innerHeight-margin*2-56)/ratio);
     page={w,h:w*ratio,x:innerWidth*.267,y:innerHeight/2};
@@ -165,7 +166,7 @@ function setupReader(player, label, prepareReading, revealReading) {
     const height=mix(home.height,h-2*margin,grow);
     const top=mix(home.top,margin,grow);
     const p={
-      width,height,top,radius:mix(home.radius,42,grow),
+      width,height,top,radius:mix(home.radius,expandedRadius,grow),
       bx:mix(home.bx,w/2,walk)+grow*(w/2-bearInset),
       by:top+height-bh/2-mix((home.height-home.bh)/2,24,grow)+reach*4-2*Math.abs(stride),
       bh,stride,reach,look,left:leftReach,right:rightReach,
@@ -237,7 +238,14 @@ function setupReader(player, label, prepareReading, revealReading) {
     leaf.scrollLeft=(zoom-1)*page.w*anchorX;
     leaf.scrollTop=(zoom-1)*page.h*anchorY;
     if(!detail || goal){
+      const before=time;
       time=reduced.matches?goal:time+Math.sign(goal-time)*Math.min(dt/amount,Math.abs(goal-time));
+      if(!reduced.matches){
+        if(before<.405 && time>=.405) sound('paper',-.35,.65);
+        if(before<.6 && time>=.6) sound('paper',.35,.65);
+        if(before<.815 && time>=.815) sound('throw',0,.65);
+        if(before>.8 && time<=.8) sound('paper',0,.68);
+      }
       paint();
     }
     frame=0;

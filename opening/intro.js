@@ -60,6 +60,8 @@ function setupIntro(stage, player) {
   const $=id=>document.getElementById(id);
   const svg=stage.contentDocument.documentElement;
   const lesson=$('lesson'), talk=$('talk');
+  const speaker=$('sound-toggle');
+  const sound=setupSound(stage,speaker);
   const samples=[...document.querySelectorAll('[data-sample]')];
   const formats=[...document.querySelectorAll('[data-format], [data-view]')];
   const languages=[...document.querySelectorAll('[data-lang]')];
@@ -70,7 +72,11 @@ function setupIntro(stage, player) {
     kass:['https://doi.org/10.1371/journal.pcbi.1004961','Ten Simple Rules for Effective Statistical Practice'],
     scan:['https://doi.org/10.1371/journal.pcbi.1014419','Ten simple rules for making the supplement increase your paper’s impact']
   };
-  let sample='fedbat', format='md';
+  const demo=$('demo'), bench=$('benchmarks'), engine=$('engine'), usage=$('usage');
+  const pages=[demo,bench,engine,usage];
+  let current=demo;
+  const topics=[...bench.querySelectorAll('[data-bench]')];
+  let sample='fedbat', format='md', topic='quality';
   const messages=()=>talks[siteLanguage.locale];
   const label=(el,key)=>el.setAttribute('aria-label',el.title=messages()[key]);
 
@@ -83,30 +89,65 @@ function setupIntro(stage, player) {
   function measure(){
     if(lesson.hidden || !player.dockPose) return;
     updateFade();
-    const {width,top,height}=player.dockPose;
-    Object.assign(talk.style,{width:width+'px',height:height+'px',
+    const {width,top,height,outline}=player.dockPose;
+    Object.assign(talk.style,{clipPath:'path("'+outline+'")',width:width+'px',height:height+'px',
       left:((innerWidth-width)/2)+'px',top:top+'px'});
     lesson.style.setProperty('--top',(top+height+22)+'px');
   }
 
+  // Follow the actual ink animation, including its punctuation delays. Merge
+  // near-simultaneous glyphs and output rows into a single key strike.
+  let lastKey=-Infinity;
+  function keyClick(pan,level){
+    const now=performance.now();
+    if(now-lastKey<52) return;
+    lastKey=now;
+    sound('key',pan,level);
+  }
+  for(const line of [$('explanation'),$('remarkText')]){
+    line.addEventListener('animationstart',event=>{
+      if(event.animationName!=='ink' || !event.target.textContent.trim() || reduced.matches) return;
+      const remark=line.id==='remarkText';
+      if(remark ? !zoom.classList.contains('ready') : talk.hidden || zoom.open || current===usage) return;
+      keyClick(remark ? .28 : 0,.85);
+    });
+  }
+
   function typeLine(node,text,pace=1){
     let delay=0;
-    node.replaceChildren(...Array.from(text,char=>{
+    const glyphs=Array.from(text,char=>{
       const glyph=document.createElement('span');
       glyph.className='glyph';
       glyph.textContent=char;
       glyph.style.setProperty('--delay',Math.round(delay*pace)+'ms');
       delay+=/[。，、.?!]/.test(char)?94:/[ -~]/.test(char)?18:39;
       return glyph;
-    }));
+    });
+    // Keep a score or duration on one line while typing each character.
+    if(current===bench && node.id==='explanation'){
+      const line=document.createDocumentFragment();
+      let i=0;
+      for(const [token] of text.matchAll(/v?\d+(?:\.\d+)+(?: s)?|./gu)){
+        if(token.length===1) line.append(glyphs[i++]);
+        else{
+          const number=document.createElement('span');
+          number.style.whiteSpace='nowrap';
+          number.append(...glyphs.slice(i,i+token.length));
+          line.append(number);
+          i+=token.length;
+        }
+      }
+      node.replaceChildren(line);
+    }else node.replaceChildren(...glyphs);
+    return delay*pace;
   }
 
   function writeIntro(){
-    typeLine($('explanation'),messages()[sample]);
+    if(current===demo) typeLine($('explanation'),messages()[sample]);
   }
 
   // Each option owns its stroke. A new selection draws locally, with no moving frame.
-  for(const button of [...samples,...languages]){
+  for(const button of [...samples,...topics,...engine.querySelectorAll('[data-map]'),...usage.querySelectorAll('[data-recipe]'),...languages]){
     button.append($('ink').content.cloneNode(true));
   }
   function placeLanguages(){
@@ -148,24 +189,27 @@ function setupIntro(stage, player) {
   document.addEventListener('focusin',e=>{
     if(!langMenu.contains(e.target)) showLanguages(false);
   });
-  const ring=theme.querySelector('.theme-ring'), icon=theme.querySelector('.theme-icon');
+  const ring=theme.querySelector('.theme-ring'), speakerRing=ring.cloneNode(true);
+  speaker.prepend(speakerRing);
   const langRing=ring.cloneNode(true), summary=$('summary');
   trigger.prepend(langRing);
   function positionActions(){
     const pose=player.actionPose;
-    const {themeX,langX,y,scale,fold,opacity}=pose;
+    const {themeX,soundX,langX,y,scale,fold,opacity}=pose;
     const busy=player.page===2 && !player.settled;
-    for(const el of [theme,langMenu]){
+    for(const el of [theme,speaker,langMenu]){
       el.style.visibility=opacity?'visible':'hidden';
-      el.inert=opacity<.5 || busy;
+      el.inert=opacity<.5 || (busy && el!==speaker);
       if(!zoom.open) el.style.opacity=opacity;
     }
     summary.hidden=!pose.summary;
     if(!opacity) return;
     theme.style.transform='translate('+(themeX-27)+'px,'+(y-27)+'px) scale('+scale+')';
-    ring.style.opacity=1-fold;
+    speaker.style.transform='translate('+(soundX-27)+'px,'+(y-27)+'px) scale('+scale+')';
+    ring.style.opacity=speakerRing.style.opacity=1-fold;
     langRing.style.opacity=Math.max(0,1-fold*2);
-    icon.style.scale=1+.3125*fold;
+    theme.style.setProperty('--icon-scale',1+.3125*fold);
+    speaker.style.setProperty('--icon-scale',1+.3125*fold);
 
     // The globe starts inside the same circle as the theme icon. As the
     // outline fades, make room for the current language beside the globe.
@@ -187,6 +231,7 @@ function setupIntro(stage, player) {
     showLanguages(false);
     talk.inert=!player.settled;
     if(player.settled){
+      if(!reduced.matches) sound('page',-.16,.8);
       lesson.hidden=talk.hidden=false;
       lesson.inert=false;
       lesson.scrollTop=0;
@@ -196,14 +241,25 @@ function setupIntro(stage, player) {
       drawFlow(280);
     }else{
       stopFlow();
+      current=demo;
+      distance=0;
+      demo.hidden=demo.inert=false;
+      usage.hidden=engine.hidden=bench.hidden=true;
       lesson.classList.remove('shown');
       lesson.inert=true;
       talk.hidden=true;
-      if(player.page===1) lesson.hidden=true;
+      if(player.page===1){
+        if(!lesson.hidden && !reduced.matches) sound('page',.16,.8);
+        lesson.hidden=true;
+      }
     }
   });
 
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const say=text=>typeLine($('explanation'),text);
+  const tour=setupTour(player,say,sound,reduced);
+  const maps=setupEngine(tour,say,sound,reduced);
+  const recipes=setupUsage(stage,say,sound,keyClick,reduced);
   const paper=$('paper'), preview=$('preview'), hint=$('hint');
   const arrow=document.querySelector('.sketch');
   const sourceFor=key=>'../assets/demo-'+key+'.webp';
@@ -221,13 +277,22 @@ function setupIntro(stage, player) {
     return motion;
   }
   function stopFlow(){
+    recipes.stop();
+    maps.stop();
+    tour.stop();
     for(const motion of flow) motion.cancel();
     flow.clear();
     preview.querySelector('.previous')?.remove();
   }
-  reduced.addEventListener('change',stopFlow);
+  reduced.addEventListener('change',()=>{
+    stopFlow();
+    if(current===bench) updateTable(0);
+    if(current===engine) maps.render();
+    if(current===usage) recipes.render();
+  });
 
   function turnPage(previous){
+    sound('paper',-.26,.86);
     previous.removeAttribute('id');
     previous.className='previous';
     previous.alt='';
@@ -308,7 +373,19 @@ function setupIntro(stage, player) {
     const frames=[0,...edges].map(y=>({
       clipPath:'inset(0 0 calc(100% - '+y+'px) 0)',easing:'steps(1,end)'
     }));
-    play(pane,frames,duration,delay);
+    const reveal=play(pane,frames,duration,delay);
+    // Follow the same stepped animation clock as the ink. If a frame skips
+    // several rows, play just one keystroke instead of a burst of late clicks.
+    let lastRow=0;
+    function keyOnRow(){
+      if(reveal.playState==='idle' || (pane===article && !zoom.classList.contains('ready'))) return;
+      const elapsed=reveal.currentTime-delay;
+      const row=Math.floor(Math.max(0,elapsed)*edges.length/duration);
+      if(row>lastRow) keyClick(.16,.9);
+      lastRow=row;
+      if(reveal.playState!=='finished') requestAnimationFrame(keyOnRow);
+    }
+    requestAnimationFrame(keyOnRow);
     if(pane===out) play(hint,[{opacity:0},{opacity:1}],160,delay+duration);
   }
 
@@ -324,6 +401,7 @@ function setupIntro(stage, player) {
     const citation=Object.hasOwn(papers,sample)?sample:'fedbat';
     const [url,title]=papers[citation];
     label($('next'),'next');
+    speaker.title=siteLanguage.catalog.soundEffects;
     summary.firstElementChild.textContent=messages().summary;
     player.setThoughts(bearThoughts,siteLanguage.locale);
     for(const el of languages){
@@ -332,6 +410,9 @@ function setupIntro(stage, player) {
       if(selected) $('langName').textContent=el.querySelector('span').textContent;
     }
     trigger.title=$('langName').textContent;
+    if(current===bench) tour.localize();
+    if(current===engine) maps.render(0,true);
+    if(current===usage) recipes.localize();
     if(player.settled) writeIntro();
     typeLine($('remarkText'),messages().remarks[sample],1.9);
     $('backLabel').textContent=messages().dismiss;
@@ -383,19 +464,118 @@ function setupIntro(stage, player) {
       revealOutput(0,article);
     }else revealOutput();
   };
-  setupReader(player,label,()=>{
+  setupReader(player,label,sound,()=>{
     stopFlow();
     renderReading();
   },()=>revealOutput(0,article));
+  // Keep the SVG presenter docked while paging below it. A return to
+  // examples is explicit so trackpad bounce never reverses the page.
+  let sliding=false, distance=0, lastWheel=0, coasting=false;
+  function changePage(to){
+    if(!player.settled || zoom.open || sliding || current===to) return;
+    tour.switchTo(()=>slidePage(to));
+  }
+  function slidePage(to){
+    stopFlow();
+    showLanguages(false);
+    const from=current;
+    current=to;
+    distance=0;
+    const moveFocus=from.contains(document.activeElement);
+    lesson.scrollTop=0;
+    from.inert=true;
+    from.classList.add('leaving');
+    to.hidden=false;
+    to.inert=true;
+    if(to===bench) updateTable(440);
+    else if(to===engine) maps.render(440);
+    else if(to===usage) recipes.render(440);
+    else measure();
+    writeIntro();
+    const finish=()=>{
+      from.classList.remove('leaving');
+      sliding=false;
+      if(!player.settled) return;
+      from.hidden=true;
+      to.inert=false;
+      if(moveFocus && document.activeElement===document.body) to.focus({preventScroll:true});
+    };
+    if(reduced.matches) return finish();
+    sliding=true;
+    const offset=Math.sign(pages.indexOf(to)-pages.indexOf(from));
+    sound('page',-.16*offset);
+    const slide=(el,start,end)=>play(el,[
+      {transform:'translateY('+start+'%)',easing:'cubic-bezier(.65,0,.23,1)'},
+      {transform:'translateY('+end+'%)'}
+    ],520);
+    slide(from,0,-100*offset);
+    slide(to,100*offset,0).finished.then(finish,finish);
+  }
+  function updateTable(delay){
+    for(const el of topics) el.setAttribute('aria-pressed',String(el.dataset.bench===topic));
+    tour.start(topic,delay);
+  }
+  for(const button of lesson.querySelectorAll('.page-turn')){
+    button.onclick=()=>changePage($(button.getAttribute('aria-controls')));
+  }
+  for(const el of topics) el.onclick=()=>{
+    if(topic===el.dataset.bench || sliding) return;
+    sound('tap',0,.56);
+    tour.switchTo(()=>{
+      topic=el.dataset.bench;
+      updateTable(0);
+    });
+  };
+  bench.addEventListener('animationstart',event=>{
+    if(current===bench && event.animationName==='fill-cell' && event.target.matches('td .value')){
+      keyClick(.12,.7);
+    }
+  });
+  function canAdvance(){
+    return player.settled && current!==pages.at(-1) && !sliding && !zoom.open && list.hidden &&
+      lesson.scrollTop+lesson.clientHeight>=lesson.scrollHeight-2;
+  }
+  function advanceKey(event){
+    if(!canAdvance() || event.repeat || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if(event.target===out || event.target.closest('.lang') ||
+      (event.code==='Space' && event.target.closest('a,button,#brand'))) return;
+    if(['PageDown','ArrowDown','End','Space'].includes(event.code)){
+      event.preventDefault();
+      changePage(pages[pages.indexOf(current)+1]);
+    }
+  }
+  function advanceWheel(event){
+    // Ignore the tail of a trackpad gesture that started the previous slide.
+    const now=performance.now(), continuous=now-lastWheel<180;
+    lastWheel=now;
+    if(!continuous) coasting=false;
+    if(sliding || coasting){ distance=0; return; }
+    if(!canAdvance() || event.ctrlKey || event.metaKey || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+    // Never let momentum in a scrollable code sample dismiss the example.
+    if(out.contains(event.target) && out.scrollHeight>out.clientHeight+1) return;
+    if(!continuous || event.deltaY<=0) distance=0;
+    if(event.deltaY<=0) return;
+    distance+=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
+    if(distance>=48){
+      coasting=true;
+      distance=0;
+      event.preventDefault();
+      changePage(pages[pages.indexOf(current)+1]);
+    }
+  }
+  // The SVG object has its own event window, including around the island.
+  for(const surface of [window,stage.contentWindow]){
+    surface.addEventListener('wheel',advanceWheel,{capture:true,passive:false});
+    surface.addEventListener('keydown',advanceKey,{capture:true});
+  }
   window.addEventListener('popstate',render);
   window.addEventListener('resize',measure);
   document.fonts.ready.then(measure);
   document.addEventListener('keydown',event=>{
-    if(zoom.open || (!list.hidden && langMenu.contains(event.target))) return;
+    if(event.defaultPrevented || zoom.open || (!list.hidden && langMenu.contains(event.target))) return;
     if(event.target===out && ['PageDown','PageUp','ArrowDown','ArrowUp','Home','End','Space'].includes(event.code)) return;
     if(!event.target.closest('a,button') || !['Space','Enter'].includes(event.code)) player.handleKey(event);
   });
-  // On the demo page scrolling belongs to the document preview and code panes.
   window.addEventListener('wheel',event=>{
     if(player.page===1) player.handleWheel(event);
   },{passive:false});
