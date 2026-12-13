@@ -3,10 +3,10 @@ function setupUsage(stage,say,sound,keyClick,reduced){
   const $=id=>document.getElementById(id);
   const commands=$('commands'), picture=$('usageFigure'), toggle=$('usageToggle');
   const desk=$('desk'), talk=$('talk'), tabs=[...document.querySelectorAll('[data-recipe]')];
-  const repository='https://github.com/theorionaltas/ioom-pdf', version='0.1.9';
+  const repository='https://github.com/theorionaltas/ioom-pdf';
   const cli='.build/release/ioom-pdf ../paper.pdf';
   const shell=[
-    ['clone','git clone -b v'+version+' '+repository+'.git','folder',1500],
+    ['clone','git clone -b '+engineTag+' '+repository+'.git','folder',1500],
     ['cd','cd ioom-pdf','folder',350],
     ['build','swift build -c release','binary',1850]
   ];
@@ -75,7 +75,7 @@ function setupUsage(stage,say,sound,keyClick,reduced){
     toggle.setAttribute('aria-pressed',String(listing));
     $('terminalTitle').textContent=(swift()?'main.swift':'Terminal')+' · '+text()[listing?'listTitle':'demoTitle'];
     $('runtime').textContent='macOS 13+ · Swift 5.9+'+(mode==='latex'?' · Python 3.11+':'');
-    $('usageDocs').href=repository+'/tree/v'+version+(swift()?'#swift-integration':'#quick-start');
+    $('usageDocs').href=repository+'/tree/'+engineTag+(swift()?'#swift-integration':'#quick-start');
   }
 
   // Keep the actual file list separate from the temporary build/processing sketch.

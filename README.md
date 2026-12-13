@@ -41,9 +41,10 @@ Open [the homepage](http://127.0.0.1:8000/). To preview a language, add `?lang=z
 ## Editing
 
 - `opening/ioom.svg` contains the character, scenes and timing.
-- `opening/thoughts.js` holds the bear’s three-line remarks in each language. The benchmark remarks use the engine’s v0.1.9 measurements.
+- `opening/thoughts.js` holds the bear’s three-line remarks in each language. The benchmark remarks use the engine’s v0.2 measurements.
 - `opening/intro.js` and `locales/` contain the homepage and example copy.
 - `opening/reader.js` renders the bundled excerpts with Marked and KaTeX.
+- `opening/comparison.js` holds the engine tag, ODL scores, five rounds of paper regression checks, JSON export timings and the local LiteParse comparison. Update it alongside [the engine benchmark logs](https://github.com/theorionaltas/ioom-pdf/blob/v0.2/docs/benchmark.md).
 - `opening/comparison.js` and `opening/engine.js` guide the benchmark and architecture tours.
 - `opening/usage.js` runs the terminal simulation and handles command copying.
 - `opening/sound.js` generates the sound effects in the browser.

@@ -56,11 +56,11 @@ const bearThoughts = [
     en: ['One header, three columns.','A little HTML keeps them','together in Markdown.'],
     ja: ['見出しが 3 列にまたがる！','Markdown に HTML を','入れて結合を残そう。']
   },
-  // Local v0.1.9 measurements in docs/benchmark.md and the README.
+  // Local v0.2 measurements in docs/benchmark.md and the README.
   {
-    zh: ['在 M2 Pro 上，','FedBAT 的 22 页转 JSON','中位耗时 0.389 秒！'],
-    en: ['FedBAT to JSON on M2 Pro','took a median of 0.389 s','for all 22 pages!'],
-    ja: ['M2 Pro で FedBAT の','全 22 ページを JSON に。','中央値は 0.389 秒！']
+    zh: ['在 M2 Pro 上，','FedBAT 的 22 页转 JSON','中位耗时 0.275 秒！'],
+    en: ['FedBAT to JSON on M2 Pro','took a median of 0.275 s','for all 22 pages!'],
+    ja: ['M2 Pro で FedBAT の','全 22 ページを JSON に。','中央値は 0.275 秒！']
   },
   {
     zh: ['数字有没有读错？','FedBAT 表 1 里抽查的','12 个数都对上了！'],

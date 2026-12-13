@@ -377,6 +377,8 @@ body:has(#zoom[open]) #lesson { transition:none; overflow:visible }
 }
 #sheet .dense :is(th,td) { height:clamp(34px,5.2vh,48px) }
 #sheet th:first-child { width:38%; text-align:left; padding-left:14px }
+#sheet .coverage th:first-child { width:34% }
+#sheet .coverage :is(th,td):last-child { width:22% }
 #sheet thead th { font-size:.9em; color:#555 }
 #sheet .featured :is(th,td) { font-weight:600; color:#000 }
 #sheet .rule {
@@ -437,10 +439,40 @@ body:has(#zoom[open]) #lesson { transition:none; overflow:visible }
 }
 @media(max-width:900px) {
   #sheet { width:94vw }
+  #sheet .coverage th:first-child { width:28%; padding-left:4px }
+  #sheet .coverage :is(th,td):last-child { width:24% }
+  #sheet .coverage :is(th,td) { padding-inline:2px }
+  #benchmarks .choices { gap:clamp(2px,1vw,10px) }
   #sheet header { flex-wrap:wrap; gap:6px 14px }
   #sheet table { font-size:clamp(11px,1.6vw,14px); overflow-wrap:anywhere }
   #sheet th:first-child { width:34%; padding-left:clamp(6px,56px - 3vw,36px) }
   #conditions,#method,#benchNote { font-size:12px }
+}
+@media(max-width:660px) {
+  #benchmarks .choices { flex-wrap:nowrap; justify-content:space-around }
+  #benchmarks .choices button { min-width:0; font-size:clamp(11px,3vw,13px); padding-inline:2px }
+  #sheet header { gap:4px 10px; margin-bottom:12px }
+  #benchTitle { font-size:16px }
+  #conditions { order:1; flex-basis:100% }
+  #sheet th:first-child { padding-left:4px }
+  #sheet :is(th,td) { padding-inline:3px; height:clamp(35px,5vh,45px) }
+  #sheet .dense :is(th,td) { padding-block:3px; height:clamp(30px,4.7vh,40px) }
+  #sheet .coverage :is(th,td):last-child { width:26%; white-space:normal }
+  #benchNote { margin-top:10px; line-height:1.45 }
+}
+@media(max-width:660px) and (max-height:740px) {
+  #benchmarks .page-turn { height:28px }
+  #sheet { padding:0 }
+  #sheet header { margin-bottom:6px }
+  #conditions,#method,#benchNote { font-size:11px; line-height:1.35 }
+  #benchmarks footer { gap:0 }
+  #sheet :is(th,td) { padding-block:3px; line-height:1.25 }
+}
+@media(max-width:375px) {
+  #langName { display:none }
+  #langToggle { gap:0 }
+  #talk { font-size:11px; line-height:1.32; padding-right:14px }
+  #sheet .coverage :is(th,td):last-child { font-size:10px }
 }
 /* On short windows the island may sit below the menu. Keep both cues in view. */
 @media(min-width:661px) and (max-height:700px) and (max-width:960px) {

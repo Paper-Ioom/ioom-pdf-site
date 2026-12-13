@@ -31,12 +31,12 @@ const zhMessages = {
     "markdownLabel": "导出 Markdown 和版面标注",
     "workerLabel": "安装公式识别工具",
     "latexLabel": "识别公式并导出 JSON",
-    "packageLabel": "在 Xcode 添加 Swift 包 · 0.1.9",
+    "packageLabel": "在 Xcode 添加 Swift 包 · v0.2",
     "importsLabel": "导入模块",
     "openLabel": "打开本地 PDF",
     "parseLabel": "解析全文并编码为 JSON",
     "cloneRun": "下载源码",
-    "cloneDone": "已下载 ioom-pdf v0.1.9",
+    "cloneDone": "已下载 ioom-pdf v0.2",
     "cdRun": "进入目录",
     "cdDone": "~/Papers/ioom-pdf",
     "buildRun": "正在编译",
@@ -50,16 +50,16 @@ const zhMessages = {
     "latexRun": "识别公式",
     "latexDone": "已写入 paper-latex.json",
     "packageRun": "解析包依赖",
-    "packageDone": "IoomPDF 0.1.9",
+    "packageDone": "IoomPDF v0.2",
     "parseRun": "运行 Swift 示例",
     "parseDone": "已将全文编码为 JSON",
-    "clone": "先下载 v0.1.9 的源码。终端会在 paper.pdf 旁新建 ioom-pdf 文件夹。",
+    "clone": "先下载 v0.2 的源码。终端会在 paper.pdf 旁新建 ioom-pdf 文件夹。",
     "build": "进入项目目录，用 Swift 编译发行版。编译好的工具在 .build/release 里。",
     "json": "现在从上一级目录读取 paper.pdf。默认会在原文件旁写入 paper.json。",
     "markdown": "用 -o 指定 .md 文件。插图保存在 paper-assets 里，打开 layout.pdf 就能看版面标注。",
     "worker": "编译后运行安装脚本。首次安装会下载模型权重，之后公式识别在本机完成。",
     "latex": "加上 --latex，行内和独立公式的识别结果就会写进 paper-latex.json。",
-    "package": "在 Xcode 里用这个仓库地址添加 Swift 包，选择 0.1.9，并给应用链接 IoomPDF。",
+    "package": "在 Xcode 添加这个仓库，选择提交规则并填入标签 v0.2，再链接 IoomPDF。",
     "open": "把示例路径换成你的 PDF 路径。用这个 URL 打开文档，就能读取单页或全文。",
     "parse": "parseArticle() 把各页组装成全文。再用 JSONEncoder 把结果编码为 JSON 数据。",
     "jsonIntro": "在 paper.pdf 所在的文件夹打开终端。点右上角熊头可以逐行复制命令。",
@@ -109,25 +109,25 @@ const zhMessages = {
   qualityNote: "阅读顺序测了 200 页，表格 42 页，标题 107 页。我们也用这批页面调试过解析器。",
   qualityRows: [
     "这张表比较四组解析结果。每页先对适用的指标取平均，再对 200 页取平均，得到综合得分。",
-    "Ioom PDF v0.1.9 的综合得分是 {1}。这一版的标题得分是 {4}，在这四组结果中最高。",
-    "这是旧版 v0.1.5。它的阅读顺序得分已有 {2}，表格和标题还有提升空间。",
+    "v0.2 综合分为 {1}。两轮耗时 78.56 秒和 24.81 秒，首轮有一页 OCR 用了 51.02 秒。",
+    "我们用同一评估器重评了 v0.1.9 的存档输出，综合得分为 {1}。",
     "这是 OpenDataLoader 公开的标准版结果。阅读顺序得分是 {2}，表格得分是 {3}。",
     "这是 OpenDataLoader 公开的混合模式结果。它的综合得分为 {1}，在这四组中最高。"
   ],
   qualityDetails: [
-    "v0.1.5 的表格得分是 {3}。这项测试对照了 42 页里的表格结构和单元格文字。",
-    "v0.1.9 的表格得分是 {3}。在同样的 42 页上，旧版得分是 0.2705。",
-    "v0.1.5 的标题得分是 {4}。这里既看标题文字，也看章节层级。",
-    "v0.1.9 的标题得分是 {4}。在这 107 页上，比旧版提高了 0.5319。"
+    "v0.1.9 在 42 页表格上的得分为 {3}。",
+    "v0.2 得分为 {3}。这项检查同时看单元格文字和表格结构。",
+    "v0.1.9 在 107 页标题上的得分为 {4}。",
+    "v0.2 得分为 {4}。标题文字和章节层级都会影响得分。"
   ],
   qualityGuide: [
-    "同一批页面，两个版本。咱们看看表格和标题识别分别进步了多少。",
-    "先看 v0.1.5。表格得分是 {n}，这一项还有不少提升空间。",
-    "换到 v0.1.9，表格得分升到了 {n}。",
-    "再看标题。旧版的标题得分是 {n}。",
-    "新版的标题得分到了 {n}，比旧版提高了 0.5319。"
+    "同一批页面，看看两个版本的表格和标题得分。",
+    "表格一项，v0.1.9 得分为 {n}。",
+    "同样的 42 页，v0.2 得分为 {n}。",
+    "标题一项，v0.1.9 得分为 {n}。",
+    "同样的 107 页，v0.2 得分为 {n}。"
   ],
-  qualityTalk: "在同一批页面上，表格得分从 0.2705 提高到 0.7799，标题得分从 0.3449 提高到 0.8768。",
+  qualityTalk: "200 页都已导出。表格核对了 42 页，标题核对了 107 页。点击行名可以看评分方法。",
   exportsHead: ["论文", "页数", "次数", "耗时中位数", "峰值内存"],
   exportsTitle: "本地导出 JSON",
   nash: "Nash（扫描件）",
@@ -138,27 +138,27 @@ const zhMessages = {
     "还是这 {1} 页 FedBAT。这次加上 LaTeX 识别，导出耗时中位数是 {3}，公式也可以编辑了。",
     "这份 Nash 扫描件只有图像。我需要识别两页文字，{2} 次导出的耗时中位数是 {3}。",
     "还记得示例里的作者和机构吗？这篇 PLOS 论文共 {1} 页，导出耗时中位数为 {3}。",
-    "Mask R-CNN 和 FedBAT 都有 {1} 页。这次导出 Mask R-CNN 的耗时中位数是 {3}。",
+    "Mask R-CNN 共 {1} 页。{2} 次导出的耗时中位数为 {3}。",
     "这篇 Attention Is All You Need 共 {1} 页。跑了 {2} 次，主进程峰值内存是 {4}。",
     "BERT 共 {1} 页，导出耗时中位数是 {3}。右边的 {4} 是主进程峰值内存。"
   ],
   exportsDetails: [
     "这是关闭 LaTeX 识别后，导出 22 页 FedBAT 的耗时中位数。共测了 {2} 次，结果是 {3}。",
-    "开启 LaTeX 识别后，FedBAT 导出耗时中位数为 {3}，比关闭时多了约一秒。"
+    "开启 LaTeX 后，{2} 次导出 FedBAT 的耗时中位数为 {3}。"
   ],
   exportsGuide: [
     "同一篇 22 页的 FedBAT，打开 LaTeX 识别后，导出要多花多久？",
     "不开 LaTeX 识别，导出整篇论文的耗时中位数是 {n}。",
-    "打开后是 {n}。多花了约一秒，换来了可编辑的公式。"
+    "开启后是 {n}，包含本地公式识别的时间。"
   ],
-  exportsTalk: "还记得刚才那篇 FedBAT 吗？导出 22 页需要 0.389 秒。打开 LaTeX 识别后，耗时是 1.347 秒。",
+  exportsTalk: "前两行用的是同一份 22 页 FedBAT。第二行的耗时包含本地 LaTeX 识别。",
   localTitle: "本地解析器对比",
   localSetup: "每项 3 次 · 本地导出 JSON",
   localMetrics: ["测试项", "FedBAT 耗时", "FedBAT 峰值内存", "FedBAT 阅读顺序", "FedBAT 表 1 数值单元格", "PLOS 扫描件耗时", "PLOS 扫描件峰值内存", "PLOS 扫描件字符错误率"],
   localNote: "独立计时，取耗时中位数和最高内存占用。横杠表示输出中没有可供核对的表格单元格。",
   localRows: [
     "这里用同一台 Mac 分别跑两个解析器。每份文件各测三次，耗时看中位数，内存看峰值。",
-    "这轮单独计时，两款工具都关闭了 OCR。导出 FedBAT 的耗时中位数都是 {1}。",
+    "关闭 OCR 导出 FedBAT，Ioom PDF 的耗时中位数为 {1}，LiteParse 为 {2}。",
     "导出 FedBAT 时，Ioom PDF 的峰值内存是 {1}，LiteParse 是 {2}。",
     "我在第 3 页选了 10 处文字，两两核对先后顺序。45 对里，Ioom PDF 答对 45 对，LiteParse 答对 34 对。",
     "这里核对表 1 里的 12 个数字和所在单元格。Ioom PDF 全部匹配，横杠表示没有结构化单元格可供核对。",
@@ -168,18 +168,56 @@ const zhMessages = {
   ],
   localDetails: [
     "Ioom PDF 导出 FedBAT 的耗时中位数是 {1}。这是和 LiteParse 单独对比的三次计时。",
-    "LiteParse 导出 FedBAT 的耗时中位数是 {2}。按这次计时的精度，两款工具用时相同。",
+    "LiteParse 导出 FedBAT 的耗时中位数为 {2}，两款工具各跑了三次。",
     "Ioom PDF 用 Vision 识别两页 PLOS 扫描件并导出 JSON，耗时中位数是 {1}。",
     "LiteParse 用 Tesseract 识别这两页并导出 JSON，耗时中位数是 {2}。"
   ],
   localGuide: [
     "同样导出 JSON，先比双栏论文，再试试没有文字层的扫描件。",
     "先看 FedBAT。Ioom PDF 导出的耗时中位数是 {n}。",
-    "LiteParse 也是 {n}，两者在这次计时中打平。",
+    "LiteParse 的中位耗时为 {n}。",
     "换成两页 PLOS 扫描件，Ioom PDF 用了 {n}。",
-    "LiteParse 用了 {n}。这份扫描件上，Ioom PDF 快了 0.43 秒。"
+    "LiteParse 用 Tesseract 识别同样两页，耗时为 {n}。"
   ],
-  localTalk: "两个工具导出 FedBAT 都用了 0.31 秒。换成两页 PLOS 扫描件，Ioom PDF 用了 0.94 秒，LiteParse 用了 1.37 秒。",
+  localTalk: "两款工具各跑三次。FedBAT 检查阅读顺序和表格，PLOS 扫描件检查 OCR。",
+  coverage: "泛型测试",
+  coverageTitle: "五轮论文泛型测试",
+  coverageSetup: "154 份输入 · 3,096 页 · 含 26 份变体",
+  coverageHead: [
+    "轮次与重点",
+    "PDF",
+    "页数",
+    "有序名单",
+    "机构配对"
+  ],
+  coverageLabels: [
+    "1　扫描与去重",
+    "2　语言与基金",
+    "3　跨页署名",
+    "4　跨页机构表",
+    "5　复杂署名"
+  ],
+  coverageNote: "这批样本用于调试，分母只含已标注项，横杠表示未评分。154 份均导出 JSON 和 Markdown，单路与四路并发的 JSON 逐字节一致。",
+  coverageRows: [
+    "作者名单按整份文件核对顺序。最后一列按作者与机构的配对逐条核对。",
+    "14 份原件和 6 份变体。原件的标题和作者均匹配，核对了 413 个参考文献编号。",
+    "13 份原件覆盖五种语言。核对的 20 个基金号和 133 个文献编号全部匹配。",
+    "26 份个人署名按顺序核对了 342 人。另 3 份团队名单按贡献组单独检查。",
+    "29 份原件加 12 份重排版。作者名单均匹配，标题匹配 38/41。两条关系的地址拼写有差异。",
+    "核对了 3,043 人和 881 条机构地址。25 份无上标，10 份的机构表跨页，类别有重叠。"
+  ],
+  coverageDetails: [
+    "有序名单匹配 {3}。另外 3 份按团队贡献组核对。",
+    "严格匹配 {4}。两条差异来自同一份论文的地址变音符号。",
+    "去重后匹配 {4}。另有 7 人缺少可靠的机构证据，结果留空。"
+  ],
+  coverageGuide: [
+    "从核对作者顺序，到逐条核对作者和机构的对应关系。",
+    "第三轮按整份名单计分，结果是 {n}。",
+    "第四轮匹配了 {n} 条关系。两条地址的变音符号有差异。",
+    "第五轮去重后匹配 {n}。另有 7 人证据不足，未分配机构。"
+  ],
+  coverageTalk: "第五轮核对了 49 份论文的 3,446 条唯一关系。还有 7 人缺少机构证据，保留为空。",
   quickStart: "快速开始",
   heroIntro: "在 Mac 上\n解析学术论文。",
   heroExport: "识别正文、图表与公式，导出 Markdown 或 JSON。",

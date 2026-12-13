@@ -31,12 +31,12 @@ const enMessages = {
     "markdownLabel": "Export Markdown and annotate the PDF",
     "workerLabel": "Install math recognition",
     "latexLabel": "Export JSON with LaTeX",
-    "packageLabel": "Add the Swift package in Xcode · 0.1.9",
+    "packageLabel": "Add the Swift package in Xcode · v0.2",
     "importsLabel": "Import modules",
     "openLabel": "Open a local PDF",
     "parseLabel": "Parse and encode JSON",
     "cloneRun": "Cloning repository",
-    "cloneDone": "Cloned ioom-pdf v0.1.9",
+    "cloneDone": "Cloned ioom-pdf v0.2",
     "cdRun": "Entering folder",
     "cdDone": "~/Papers/ioom-pdf",
     "buildRun": "Building for production",
@@ -50,16 +50,16 @@ const enMessages = {
     "latexRun": "Recognizing equations",
     "latexDone": "Wrote paper-latex.json",
     "packageRun": "Resolving package",
-    "packageDone": "IoomPDF 0.1.9",
+    "packageDone": "IoomPDF v0.2",
     "parseRun": "Running Swift example",
     "parseDone": "Article encoded as JSON",
-    "clone": "Clone v0.1.9. Git creates an ioom-pdf folder next to paper.pdf.",
+    "clone": "Clone v0.2. Git creates an ioom-pdf folder next to paper.pdf.",
     "build": "Enter the project folder and build in release mode. Swift puts the CLI in .build/release.",
     "json": "Read paper.pdf from the parent folder. The CLI writes paper.json beside the original PDF.",
     "markdown": "The .md extension selects Markdown. Find figures in paper-assets and check the layout in layout.pdf.",
     "worker": "After building, run the installer. It downloads model weights once, then math recognition runs locally.",
     "latex": "Use --latex to include inline and display equations in paper-latex.json.",
-    "package": "Add this repository in Xcode, select version 0.1.9 and link the IoomPDF product to your app.",
+    "package": "Add this repository in Xcode. Choose Commit, enter the tag v0.2 and link IoomPDF.",
     "open": "Replace the example path with your PDF path. Open it once to read a page or the whole article.",
     "parse": "parseArticle() assembles the pages. JSONEncoder turns that article into JSON data.",
     "jsonIntro": "Open Terminal beside paper.pdf. Click the bear in the toolbar to copy individual commands.",
@@ -101,33 +101,33 @@ const enMessages = {
     ["Assemble", "Text & references", "I join paragraphs split across columns or pages and link footnotes and figures when I can identify the target."],
     ["Export", "JSON / Markdown", "JSON keeps structure and coordinates. Markdown links to separate figure files. Both can include recognized LaTeX."]
   ],
-  quality: "Parsing quality",
-  exports: "Paper exports",
-  local: "Local comparison",
+  quality: "Quality",
+  exports: "Exports",
+  local: "LiteParse",
   qualityHead: ["Parser", "Overall", "Reading order", "Tables", "Headings"],
   qualitySetup: "200 pages · Higher is better",
   qualityNote: "Reading order covers 200 pages, tables 42 and headings 107. We also used these pages to tune the parser.",
   qualityRows: [
     "Each page gets the mean of its applicable scores. The overall score averages those results across 200 pages.",
-    "Ioom PDF v0.1.9 scored {1} overall. Its heading score of {4} was the highest of the four runs.",
-    "This is v0.1.5. Reading order already scored {2}, while tables and headings left more room to improve.",
+    "v0.2 scored {1}. Runs took 78.56 s and 24.81 s. One OCR page took 51.02 s on the first pass.",
+    "The same evaluator scored the archived v0.1.9 output at {1} overall.",
     "The published OpenDataLoader results scored {2} for reading order and {3} for tables.",
     "OpenDataLoader Hybrid scored {1} overall, the highest of these four results."
   ],
   qualityDetails: [
-    "On 42 pages, v0.1.5 scored {3} for tables. The test checks both structure and cell text.",
-    "On the same 42 pages, v0.1.9 scored {3} for tables, up from 0.2705 in the earlier version.",
-    "Version 0.1.5 scored {4} for headings. The test checks both the text and the section hierarchy.",
-    "Version 0.1.9 scored {4} for headings on 107 pages, a gain of 0.5319 over the earlier version."
+    "v0.1.9 scored {3} across 42 pages with tables.",
+    "v0.2 scored {3} for cell text and table structure.",
+    "v0.1.9 scored {4} across 107 pages with headings.",
+    "v0.2 scored {4} for heading text and hierarchy."
   ],
   qualityGuide: [
-    "Let’s compare the two Ioom PDF versions on the same pages, starting with tables and then headings.",
-    "On tables, v0.1.5 scored {n}. That’s our starting point.",
-    "With v0.1.9, the table score rose to {n}.",
-    "Now for headings. The earlier version scored {n}.",
-    "The new heading score is {n}, a gain of 0.5319."
+    "Compare tables and headings across two releases on the same pages.",
+    "For tables, v0.1.9 scored {n}.",
+    "On the same 42 pages, v0.2 scored {n}.",
+    "For headings, v0.1.9 scored {n}.",
+    "On those 107 pages, v0.2 scored {n}."
   ],
-  qualityTalk: "On the same pages, Ioom PDF’s table score rose from 0.2705 to 0.7799 and its heading score from 0.3449 to 0.8768.",
+  qualityTalk: "All 200 pages exported. The evaluator scored tables on 42 pages and headings on 107. Select a row for details.",
   exportsHead: ["Paper", "Pages", "Runs", "Median time", "Peak RSS"],
   exportsTitle: "Local JSON export",
   nash: "Nash (scan)",
@@ -138,27 +138,27 @@ const enMessages = {
     "Same {1} pages, this time with LaTeX recognition. The median export took {3} and included editable equations.",
     "The Nash scan has two image-only pages. With OCR, the median of {2} exports was {3}.",
     "Remember the authors and affiliations example? The full {1}-page PLOS paper took {3} to export at the median.",
-    "Mask R-CNN and FedBAT both have {1} pages. The median export time for Mask R-CNN was {3}.",
+    "The {1}-page Mask R-CNN paper took {3} at the median over {2} runs.",
     "Attention Is All You Need has {1} pages. Across {2} runs, the main process peaked at {4}.",
     "The {1}-page BERT paper took {3} to export at the median. The main process peaked at {4}."
   ],
   exportsDetails: [
     "With LaTeX off, exporting all 22 pages of FedBAT took {3} at the median over {2} runs.",
-    "With LaTeX on, the median FedBAT export took {3}, about one second longer than without it."
+    "With LaTeX, the median for FedBAT was {3} across {2} runs."
   ],
   exportsGuide: [
     "How much time does LaTeX recognition add when exporting the same 22 pages of FedBAT?",
     "Without LaTeX recognition, the median export took {n}.",
-    "With LaTeX it took {n}. About one extra second gave us editable equations."
+    "With LaTeX it took {n}, including local formula recognition."
   ],
-  exportsTalk: "Remember FedBAT? Exporting all 22 pages took 0.389 seconds, or 1.347 seconds with LaTeX recognition on.",
+  exportsTalk: "The first two rows use the same 22-page FedBAT paper. The second includes local LaTeX recognition.",
   localTitle: "Local parsers",
   localSetup: "3 runs each · Local JSON export",
   localMetrics: ["Metric", "FedBAT time", "FedBAT peak RSS", "FedBAT reading order pairs", "FedBAT Table 1 numeric cells", "PLOS scan time", "PLOS scan peak RSS", "PLOS scan character error rate"],
   localNote: "Separate runs, median time and maximum RSS. A dash means the output had no typed table cells to check.",
   localRows: [
     "Both parsers ran three times per file on the same Mac. We report the median time and peak memory use.",
-    "Both tools ran with OCR off. In this separate comparison, each exported FedBAT in {1} at the median.",
+    "With OCR off on FedBAT, median time was {1} for Ioom PDF and {2} for LiteParse.",
     "For FedBAT, Ioom PDF peaked at {1} of memory and LiteParse at {2}.",
     "I checked 45 pairs of passages on page 3. Ioom PDF ordered all 45 correctly and LiteParse got 34 right.",
     "I checked 12 numbers at their positions in Table 1. All 12 matched in Ioom PDF. A dash means no structured cells to check.",
@@ -168,18 +168,56 @@ const enMessages = {
   ],
   localDetails: [
     "Ioom PDF exported FedBAT in {1} at the median over three runs in this separate comparison.",
-    "LiteParse exported FedBAT in {2} at the median. Both tools tied at this timer’s precision.",
+    "LiteParse took {2} at the median on FedBAT. Each tool ran three times.",
     "Ioom PDF used Vision on the two PLOS scan pages. Including JSON export, the median time was {1}.",
     "LiteParse used Tesseract on the same two pages. Including JSON export, the median time was {2}."
   ],
   localGuide: [
     "Let’s compare local JSON exports on a two-column paper, then on an image-only scan.",
     "Ioom PDF exported FedBAT in {n} at the median.",
-    "LiteParse also took {n}. A tie at this timer’s precision.",
+    "The median for LiteParse was {n}.",
     "On the two-page PLOS scan, Ioom PDF took {n}.",
-    "LiteParse took {n}. Ioom PDF was 0.43 seconds faster on this scan."
+    "LiteParse took {n} using Tesseract on the same pages."
   ],
-  localTalk: "Both parsers took 0.31 s on FedBAT. On the two-page PLOS scan, Ioom PDF took 0.94 s and LiteParse took 1.37 s.",
+  localTalk: "Each tool ran three times. FedBAT tests reading order and table cells. The PLOS scan tests OCR.",
+  coverage: "Paper tests",
+  coverageTitle: "Five rounds of paper tests",
+  coverageSetup: "154 PDFs · 3,096 pages · 26 variants",
+  coverageHead: [
+    "Round and focus",
+    "PDFs",
+    "Pages",
+    "Ordered lists",
+    "Matched links"
+  ],
+  coverageLabels: [
+    "1　Scans and duplicates",
+    "2　Languages and grants",
+    "3　Long bylines",
+    "4　Affiliation tables",
+    "5　Mixed layouts"
+  ],
+  coverageNote: "Development set. A dash means unscored. All 154 exported JSON and Markdown. JSON matched byte for byte with 1 and 4 workers.",
+  coverageRows: [
+    "Lists score name order per PDF. Links score each author and affiliation pair.",
+    "14 originals and 6 variants. Titles and bylines matched on the originals, along with 413 reference labels.",
+    "13 originals covered five languages. All 20 checked grant IDs and 133 reference labels matched.",
+    "26 individual lists covered 342 people. Three group rosters were checked separately by contribution group.",
+    "29 originals and 12 reflows. All lists matched, as did 38 of 41 titles. Two links differed in address spelling.",
+    "We checked 3,043 people and 881 addresses. Of these PDFs, 25 lacked superscripts and 10 had multi-page addresses. Groups overlap."
+  ],
+  coverageDetails: [
+    "Ordered lists matched in {3}. Three team rosters were scored separately.",
+    "Strict matches came to {4}. Two links differ on a diacritic in the same address.",
+    "We matched {4} distinct links. Seven people without clear evidence were left unassigned."
+  ],
+  coverageGuide: [
+    "First check name order, then check who belongs to each institution.",
+    "In round three, {n} ordered bylines matched.",
+    "Round four matched {n} links. Two differed on a diacritic in an address.",
+    "Round five matched {n} distinct links. Seven people had no clear affiliation."
+  ],
+  coverageTalk: "In round five, 3,446 links matched. Seven people had no clear affiliation.",
   quickStart: "Quick start",
   heroIntro: "Parse research papers on your Mac.",
   heroExport: "Extract text, figures, tables and equations as Markdown or JSON.",
